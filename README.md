@@ -6,11 +6,26 @@
 [![Links](https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml/badge.svg)](https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-> What changed, who checked it, and what broke, for systems said to improve themselves.
+> A field guide to building and evaluating self-improving agents: the improvement loop, domain benchmarks, and receipts for what actually held up.
 
-[One tuned harness](receipts/flashrsi-gepa.md) gained **12.34 points** on its home test and **10.83** on one transfer set, then lost **14.00** on another. [One self-improving agent](receipts/darwin-godel-machine.md) went from 20% to 50%, on 200 of 500 tasks. [One improver](receipts/stop.md) got better at improving with a strong model and worse with a weak one. Each of these is a real result. None of them means what the headline alone suggests.
+**A higher score on a fixed benchmark is a start. Can the agent find what that benchmark missed, add useful tests or data, and still improve on tasks it did not choose?**
 
-This list collects the evidence behind claims of recursive self-improvement (RSI) in AI agents and reads each claim the same way. It is not a leaderboard, and it does not run any agent.
+A human can supply the initial benchmark and acceptance rules. The agent can then discover failures, expand development coverage and propose changes. An independent gate checks whether the system improved. We use **recursive** for the stronger claim: the improved system gets better at producing subsequent improvements, not just at passing the current exam.
+
+<a name="rsi-framework"></a>
+
+## The RSI framework
+
+**Seed benchmark → observe failures → add tests or data → change the system → verify independently → repeat.**
+
+| Explore by domain | Start with |
+| --- | --- |
+| Model weights and training data | [PostTrainBench](https://arxiv.org/abs/2603.08640v2) |
+| Online maintenance and recovery | [AIOpsLab](https://github.com/microsoft/AIOpsLab) |
+| Serving latency, caching and kernel performance | [KernelBench](https://github.com/ScalingIntelligence/KernelBench) for kernels; matched traffic replay for serving |
+| Inference prompts, tools and harnesses | [GEPA](https://github.com/gepa-ai/gepa) for optimization; [Terminal-Bench](https://github.com/harbor-framework/terminal-bench) for terminal tasks |
+
+Read the [framework, benchmark map and starter kit](docs/rsi-framework.md), including a worked cache-router design. Use the [evidence ledger](#receipts) to separate measured results from claims. This repo curates evidence; it does not run an agent.
 
 **Try it offline** (Python 3.9+, no setup, no API key):
 
@@ -22,6 +37,7 @@ Both versions pass 2 of 4 synthetic tasks, yet one task improves and one regress
 
 ## Contents
 
+- [The RSI framework](#rsi-framework)
 - [Start here](#start-here)
 - [Receipts](#receipts)
 - [Sources](#sources)
