@@ -6,11 +6,26 @@
 [![連結檢查](https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml/badge.svg)](https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml)
 [![授權條款：MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-> 對於聲稱能自我改進的系統，先問三件事：改了什麼？誰查證過？又有哪些地方退步了？
+> 一份關於如何建構、評測自我改進代理的指南：先看改進迴圈與各領域的 benchmark，再讀證據記錄，區分哪些提升真的成立。
 
-[一個調校後的執行框架（harness）](receipts/flashrsi-gepa.md)在原測試集上提高了 **12.34 分**，換到一個遷移測試集提高了 **10.83 分**，換到另一個卻下降了 **14.00 分**。[一個自我改進的代理](receipts/darwin-godel-machine.md)把通過率從 20% 提高到了 50%，但測的是 500 道題中的 200 道。[一個改進程式](receipts/stop.md)用強模型時越改越好，換成弱模型卻越改越差。這些結果都是真的，但只看標題，很容易讀出不一樣的結論。
+**固定 benchmark 漲分只是起點。更難的是：代理能不能找出 benchmark 沒涵蓋的失敗，自己補測試、資料與邊界條件，再用它沒選過的任務證明改進？**
 
-這裡收集了 AI 代理「遞迴自我改進」（RSI）主張背後的證據，並用同一套問題逐一核對。這裡不是排行榜，也不會執行任何代理。
+人可以先定義初始 benchmark 與驗收規則；代理負責找失敗、補開發評測、提出改動，獨立驗收器負責判斷結果。這裡把「遞迴」留給更強的主張：改過的系統不只這次表現更好，也更會產生下一輪改進。
+
+<a name="rsi-framework"></a>
+
+## RSI 框架
+
+**種子 benchmark → 找失敗 → 補測試或資料 → 改系統 → 獨立驗收 → 下一輪。**
+
+| 應用領域 | 從哪裡開始 |
+| --- | --- |
+| 模型權重與訓練資料 | [PostTrainBench](https://arxiv.org/abs/2603.08640v2) |
+| 線上維護、故障排查與復原 | [AIOpsLab](https://github.com/microsoft/AIOpsLab) |
+| Serving 延遲、快取與運算效能 | 運算核心用 [KernelBench](https://github.com/ScalingIntelligence/KernelBench)，端到端 serving 用相同負載重播 |
+| 推論提示詞、工具與 Harness | [GEPA](https://github.com/gepa-ai/gepa) 做最佳化，[Terminal-Bench](https://github.com/harbor-framework/terminal-bench) 測終端任務 |
+
+詳見[第一性原理、領域評測地圖與工具入口（英文）](docs/rsi-framework.md)，包含快取路由器的完整範例。[證據記錄](#receipts)繼續區分實測、推論和尚未驗證的主張。本儲存庫不執行任何代理。
 
 **離線試一試**（Python 3.9+，不用安裝相依套件，也不需要 API 金鑰）：
 
@@ -24,6 +39,7 @@ python3 compare.py examples/library-search.json
 
 ## 目錄
 
+- [RSI 框架](#rsi-framework)
 - [從這裡開始](#start-here)
 - [證據記錄](#receipts)
 - [資料來源](#sources)
