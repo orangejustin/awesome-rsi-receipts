@@ -12,8 +12,6 @@
 
 A human can supply the initial benchmark and acceptance rules. The agent can then discover failures, expand development coverage and propose changes. An independent gate checks whether the system improved. We use **recursive** for the stronger claim: the improved system gets better at producing subsequent improvements, not just at passing the current exam.
 
-<a name="rsi-framework"></a>
-
 ## The RSI framework
 
 **Seed benchmark → observe failures → add tests or data → change the system → verify independently → repeat.**
@@ -37,7 +35,7 @@ Both versions pass 2 of 4 synthetic tasks, yet one task improves and one regress
 
 ## Contents
 
-- [The RSI framework](#rsi-framework)
+- [The RSI framework](#the-rsi-framework)
 - [Start here](#start-here)
 - [Receipts](#receipts)
 - [Sources](#sources)
