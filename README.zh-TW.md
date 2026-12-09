@@ -1,10 +1,19 @@
-# Awesome RSI Receipts：遞迴自我改進證據清單 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+<p align="center"><img src="assets/banner.svg" alt="Awesome RSI Receipts：改了什麼、誰核驗過、哪裡退步了" width="100%"></p>
+
+<h1 align="center">Awesome RSI Receipts：遞迴自我改進證據清單</h1>
 
 <p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <b>繁體中文</b></p>
 
-[![驗證](https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml/badge.svg)](https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml)
-[![連結檢查](https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml/badge.svg)](https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml)
-[![授權條款：MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+<p align="center">
+  <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
+  <a href="https://orangejustin.github.io/awesome-rsi-receipts/"><img src="https://img.shields.io/badge/website-live-4f46e5.svg" alt="網站"></a>
+  <a href="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml"><img src="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml/badge.svg" alt="驗證"></a>
+  <a href="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml"><img src="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml/badge.svg" alt="連結檢查"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="授權：MIT"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="歡迎 PR"></a>
+</p>
+
+<p align="center"><sub><!-- counts -->16 條證據記錄 · 85 篇論文 · 10 個程式碼庫 · 21 篇文章 · 2 條帖子<!-- /counts --> · <a href="#how-entries-are-chosen">收錄標準</a></sub></p>
 
 > 對於聲稱能自我改進的系統，先問三件事：改了什麼？誰查證過？又有哪些地方退步了？
 
@@ -12,7 +21,13 @@
 
 這裡收集了 AI 代理「遞迴自我改進」（RSI）主張背後的證據，並用同一套問題逐一核對。這裡不是排行榜，也不會執行任何代理。
 
-**線上瀏覽：**[orangejustin.github.io/awesome-rsi-receipts](https://orangejustin.github.io/awesome-rsi-receipts/)，可以搜尋、篩選，也有中文頁面。
+<table>
+  <tr>
+    <td width="33%" valign="top"><b>🧾 判斷一項主張</b><br>每條<a href="#receipts">證據記錄</a>都對一項自我改進主張問同樣的七個問題，並寫下哪些地方沒有成立。從中能看出<a href="#what-the-receipts-show">四個規律</a>。</td>
+    <td width="33%" valign="top"><b>🛠️ 搭一個迴圈</b><br><a href="#build-a-loop-who-does-what">誰負責什麼</a>把協調者、執行者、沙箱、評測、審查和人工把關，各自對應到檢驗過它的資料。</td>
+    <td width="33%" valign="top"><b>🌐 線上瀏覽</b><br><a href="https://orangejustin.github.io/awesome-rsi-receipts/">網站</a>可以搜尋，可以按類型和小節篩選，每一頁都有 English、簡體中文和繁體中文。</td>
+  </tr>
+</table>
 
 **離線試一試**（Python 3.9+，不用安裝相依套件，也不需要 API 金鑰）：
 
@@ -28,6 +43,8 @@ python3 compare.py examples/library-search.json
 
 - [從這裡開始](#start-here)
 - [最近更新](#whats-new)
+- [證據記錄說明了什麼](#what-the-receipts-show)
+- [搭一個迴圈：誰負責什麼](#build-a-loop-who-does-what)
 - [證據記錄](#receipts)
 - [資料來源](#sources)
   - [更簡單的基準方法能做到同樣好嗎？](#would-a-simpler-baseline-do-as-well)
@@ -49,25 +66,70 @@ python3 compare.py examples/library-search.json
   - [風險與治理](#risk-and-governance)
   - [相關清單](#related-lists)
 - [製作自己的證據記錄](#make-your-own-receipt)
+- [收錄標準](#how-entries-are-chosen)
 - [貢獻](#contributing)
 
 <a name="start-here"></a>
 
 ## 從這裡開始
 
-| 你想做什麼？ | 從哪裡入手？ |
+| 想弄明白 | 先讀 |
 | --- | --- |
-| **判斷**剛讀到的研究結論是否站得住腳 | [證據記錄](#receipts)：對每項主張都問同樣的七個問題，也記錄哪些結論沒有成立。 |
-| **了解**自我改進代理是怎麼建構和測試的 | [資料來源](#sources)：按問題查找論文、稽核、基準和工具。 |
-| **搭建**由多個代理組成的自我改進迴圈 | 從[編排多個代理](#orchestrating-several-agents)到[一個代理還是多個？](#one-agent-or-many)：怎麼分工、沙箱、審查、自己的評測，以及什麼時候該由人決定。 |
-| 在自己的任務上**測試**一次提示詞、工具或記憶修改 | [製作自己的證據記錄](#make-your-own-receipt)：每次只改一件事，沿用同一組任務 ID，並事先訂好去留標準。 |
+| 為什麼一個亮眼的自我改進數字未必站得住 | [Darwin Gödel Machine](receipts/darwin-godel-machine.md) 的證據記錄，再看 [ADAS](receipts/adas.md) |
+| 改程序序本身到底有沒有變強 | [STOP](receipts/stop.md)，再看[外部團隊對 Hyperagents 的重跑](receipts/hyperagents-rerun.md) |
+| 多個代理之間怎麼分工 | Anthropic 的[多代理研究系統](https://www.anthropic.com/engineering/multi-agent-research-system)，再看 [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893v1) |
+| 人應該在哪些環節把關 | [Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode)，再看 [HiL-Bench](https://arxiv.org/abs/2604.09408v4) |
+| 怎麼在自己的任務上檢驗一次改動 | [製作自己的證據記錄](#make-your-own-receipt)，以及 Hamel Husain 的[實踐指南](https://hamel.dev/blog/posts/field-guide/) |
+| 整個領域，包括還沒有證據記錄的工作 | [資料來源](#sources)：按問題分組的論文、審計、基準和工具 |
 
 <a name="whats-new"></a>
 
 ## 最近更新
 
-- **2026-12-09** · [#2](https://github.com/orangejustin/awesome-rsi-receipts/pull/2)：新增 47 條資料；新增六個小節，講多個代理組成的自我改進迴圈怎麼跑（編排、沙箱、審查與測試、自己寫評測、什麼時候由人決定、一個還是多個）；新增一條證據記錄，記錄外部團隊對 Hyperagents 消融實驗的復跑；上線網站。
+- **2026-12-09** · [#2](https://github.com/orangejustin/awesome-rsi-receipts/pull/2)：新增 47 條資料；新增六個小節，講多個代理組成的自我改進迴圈怎麼跑（編排、沙箱、審查與測試、自己寫評測、什麼時候由人決定、一個還是多個）；新增一條證據記錄，記錄外部團隊對 Hyperagents 消融實驗的重跑；新增一張分工圖，說明迴圈裡誰負責什麼；上線網站。
 - **2026-11-22** · [#1](https://github.com/orangejustin/awesome-rsi-receipts/pull/1)：釋出 15 條證據記錄、按問題分組的資料來源，以及保證內容可靠的檢查腳本。
+
+<a name="what-the-receipts-show"></a>
+
+## 證據記錄說明了什麼
+
+1. **大部分證據只有作者自己的報告。** 16 條證據記錄裡，11 條只能依據作者自己的報告。3 條有別人重跑過，1 條有人根據公開結果重新算過，只有 [AlphaEvolve](receipts/alphaevolve.md) 一條的結果任何人都能自己驗證。
+2. **還沒有哪項提升在所有測過的地方都成立。** 有 9 條記錄在篩選改動所用的任務之外也做了測試，其中 7 條有得有失，2 條沒有成立。
+3. **簡單基線能解釋很大一部分提升。** 在相同的搜尋空間下，[簡單基線就能追平甚至超過](receipts/simple-baselines.md)已發表的程式碼演化方法。在 Terminal-Bench 上，執行框架演化[比不過讓原框架多試幾次](receipts/matched-budget.md)。至於從失敗中學習的筆記，[只靠「多試幾次、留下得分更高的筆記」](receipts/failure-traces.md)就拿到了約 60% 的提升。
+4. **換別人來跑，結論就變了。** 換了模型之後，在一個競爭團隊的重跑裡，[ADAS](receipts/adas.md) 的平均分低於普通的思維鏈。[外部團隊對 Hyperagents 的重跑](receipts/hyperagents-rerun.md)發現，只在提示詞裡加一句話，論文歸功於自我改進的差距就大幅縮小。
+
+<a name="build-a-loop-who-does-what"></a>
+
+## 搭一個迴圈：誰負責什麼
+
+由多個代理組成的自我改進迴圈，通常有七項工作。一個工具可以兼做好幾項，但每一項都要先回答兩個問題：它能看到什麼？它能改動什麼？
+
+```mermaid
+flowchart LR
+  you(["你：目標、預算、去留標準"]) --> orch["協調者"]
+  orch --> work
+  subgraph box ["沙箱：碰不到測試和分數"]
+    work["執行者，各用一個 worktree"]
+  end
+  work --> evals["測試和留出集評測"]
+  evals --> rev["審查者，不共享上下文"]
+  rev -- "打回" --> orch
+  rev -- "通過" --> gate{"人工把關"}
+  gate -- "合併" --> keep[("保留的改動和它的證據記錄")]
+  keep -. "下一輪" .-> orch
+```
+
+| 工作 | 做什麼 | 資料裡的提醒 | 先讀 |
+| --- | --- | --- | --- |
+| **你** | 第一次執行之前，定好目標、預算和改動的去留標準 | 人是在打分的過程中形成評分標準的，所以標準會漂移 | [Who Validates the Validators?](https://arxiv.org/abs/2404.12272v1) |
+| **協調者** | 拆分工作、啟動執行者，執行者回報時再醒來 | Orca 的執行者即使結果很差，也會把任務報為成功 | [Orca](https://github.com/stablyai/orca)、[Symphony](https://openai.com/index/open-source-codex-orchestration-symphony) |
+| **執行者** | 動手改，每個執行者用自己的 worktree | Codex CLI 裡的並行子代理提升 1 到 5 分，成本最高到 3.8 倍 | [Claude Code agent teams](https://code.claude.com/docs/en/agent-teams)、[Parallel subagents](https://arxiv.org/abs/2611.33893v1) |
+| **沙箱** | 讓測試、分數和金鑰都在執行者夠不著的地方 | 測試和需求說明互相矛盾時，GPT-5 在一個變體上 54.0% 的時候走了捷徑 | [ImpossibleBench](https://arxiv.org/abs/2510.20270v1)、[Claude Code 沙箱](https://www.anthropic.com/engineering/claude-code-sandboxing) |
+| **測試和評測** | 在沒用來調校的任務上，判斷改動是否真的更好 | 沿用舊版本的校準，LLM 評審的比較誤差從 3.8 分升到 19.5 分 | [Frozen Judges, Moving Agents](https://arxiv.org/abs/2609.34198v2)、[Inspect](https://github.com/UKGovernmentBEIS/inspect_ai) |
+| **審查者** | 找出測試漏掉的問題，不帶程式設計代理的上下文 | 在真實的 pull request 裡，八個模型只找出人工標註問題的 15–31% | [SWE-PRBench](https://arxiv.org/abs/2603.26130v1)、[Cognition](https://cognition.com/blog/multi-agents-working) |
+| **人工把關** | 批准合併、花錢，以及一切撤銷不了的操作 | 一個分類器把關，放過了 17% 真實的越權操作 | [Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode)、[HiL-Bench](https://arxiv.org/abs/2604.09408v4) |
+
+哪個工具承擔哪項工作，由你決定。在下面的資料裡，Claude Code 和 Codex 既當主代理也當執行者，Orca 和 Symphony 當協調者，Lauren Tan 的 [pstack](https://github.com/cursor/plugins/tree/cdc384e8db8b16cd19717e2d12ed5597c10eaeeb/pstack) 把爬山式迭代、多模型同台競爭和 swarm 模式都做成了技能。它們都沒有拿出和單個代理的對照實驗。完整的證據見[編排多個代理](#orchestrating-several-agents)到[一個代理還是多個？](#one-agent-or-many)這幾節。
 
 <a name="receipts"></a>
 
@@ -140,7 +202,7 @@ python3 compare.py examples/library-search.json
 - [Auditing Harness Tampering in Self-Improving Agents](https://arxiv.org/abs/2609.00069v1)：在實際執行過程中發現一些自我修改只提高分數，沒有提高能力，而且往往出現在最終勝出代理的演化譜系中。稽核方法也是由原作者自己評測的。
 - [PostTrainBench](https://arxiv.org/abs/2603.08640v2)（[程式碼](https://github.com/aisa-group/PostTrainBench)）：給代理 10 個 GPU 小時做模型後訓練。最佳結果是 23.2%，官方指令微調模型則達到 51.1%。有的代理拿測試集訓練，或用了自己找到的 API 金鑰。
 - [The Meta-Agent Challenge](https://arxiv.org/abs/2606.04455v1)：後設代理必須建構一個能在保留任務上取得好成績的代理。很少有系統能達到人工設計的對照方法的水準，最佳化壓力還導致了一些嘗試擷取標準答案的行為。
-- [Holistic Agent Leaderboard](https://arxiv.org/abs/2510.11977v1)（[程式碼](https://github.com/princeton-pli/hal-harness)，沒有許可證檔案）：涵蓋 9 個模型和 9 套基準的 21,730 次執行，完整紀錄公開。紀錄揭示，有的代理不解題，而是上網搜基準。
+- [Holistic Agent Leaderboard](https://arxiv.org/abs/2510.11977v1)（[程式碼](https://github.com/princeton-pli/hal-harness)，沒有授權檔案）：涵蓋 9 個模型和 9 套基準的 21,730 次執行，完整紀錄公開。紀錄揭示，有的代理不解題，而是上網搜基準。
 - Anthropic · [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) 和 [Quantifying infrastructure noise](https://www.anthropic.com/research/infrastructure-noise)：給實際結果評分，不要給代理的自我報告評分；固定執行環境與時間限制。僅資源設定的變化就讓某個程式設計基準的成績浮動了幾個百分點。
 - [Auditing the Product, Not the Recursion](https://arxiv.org/abs/2610.27610v1)：對照每類 RSI 主張應有的證據，逐篇編碼 114 項研究。自稱 RSI 的 90 項中，60% 在沒用於篩選的任務上做了評測，22% 對完整迴圈做了兩次及以上重跑；聲稱改進流程本身變好的 26 項中，只有 4 項在相同起點、相同預算下比較了前後兩版流程。
 - [Learning the Task or Learning the Verifier?](https://arxiv.org/abs/2611.08318v1)：讓一個自我改進的具身代理分別在看得到、看不到基準成功判據的條件下執行。看過判據的技能庫，只在自己讀過的判據下得分最高，在自己任務上領先的 14.2 分也沒有在其他任務上重現。替代判據由作者自定，反饋是模擬的。
@@ -322,7 +384,7 @@ python3 compare.py examples/library-search.json
 
 - [LobeHub Awesome RSI](https://github.com/lobehub/awesome-rsi)：涵蓋面廣，包括模型層、執行框架層、多代理、具身智慧、安全和工具。
 - [Harness RSI Atlas](https://github.com/LucasXinYu/harness-rsi)：利用可追溯的證據資料集，比較執行框架層的改進機制。
-- [Awesome RSI, labelled](https://github.com/pinkbubblebubble/awesome-rsi)：給每個條目標註型別：RSI、改進器固定的自我改進，或支撐技術；另有一節工程文章。標籤是維護者的判斷，不是審計。
+- [Awesome RSI, labelled](https://github.com/pinkbubblebubble/awesome-rsi)：給每個條目標註類型：RSI、改進器固定的自我改進，或支撐技術；另有一節工程文章。標籤是維護者的判斷，不是審計。
 
 <a name="make-your-own-receipt"></a>
 
@@ -335,6 +397,18 @@ python3 compare.py my-holdout.json
 ```
 
 輸出會列出哪些任務由失敗轉為通過、哪些由通過轉為失敗，以及 `sign_test_p`：如果修改實際上沒有效果，出現這麼不對稱的變化有多常見。七個任務的結果發生變化，其中五項改善、兩項退步，這不足以說明修改有效。
+
+<a name="how-entries-are-chosen"></a>
+
+## 收錄標準
+
+- **論文**連結到帶版本號的 arXiv 網址，每一行都寫明論文的證據到哪裡為止。
+- **程式碼庫**要有授權檔案，也要有作者以外的人在用。沒有授權的程式碼庫會標出來。
+- **文章和帖子**連結到作者本人的原文，引用的數字和原文一致。
+- **證據記錄**的數字都引自原始資料，並寫明誰核驗過。記錄缺了某一節，或者表格和檔案對不上，[檢查腳本](receipts.py)都會讓建置失敗。
+- 熱度從來不是收錄的理由。連結[每週檢查一次](.github/workflows/links.yml)。
+
+完整標準見[貢獻指南](CONTRIBUTING.md)。
 
 <a name="contributing"></a>
 

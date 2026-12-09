@@ -69,6 +69,17 @@ class Site(unittest.TestCase):
             for e in g["entries"]:
                 self.assertEqual(set(e["desc"]), set(build.LANGS), e["title"])
 
+    def test_readme_counts_match_the_content(self):
+        c = self.data["counts"]
+        want = [c["receipts"], c["paper"], c["repo"], c["article"], c["post"]]
+        for name in build.LANGS.values():
+            text = (ROOT / name).read_text(encoding="utf-8")
+            m = re.search(r"<!-- counts -->(.*?)<!-- /counts -->", text)
+            self.assertIsNotNone(m, name)
+            got = [int(x) for x in re.findall(r"\d+", m.group(1))]
+            self.assertEqual(got, want, f"{name}: update the counts line to {want} "
+                             "(receipts, papers, repositories, articles, posts)")
+
     def test_no_external_resources(self):
         for path in [self.out / "index.html", *(self.out / "receipts").glob("*.html")]:
             html = path.read_text(encoding="utf-8")

@@ -1,10 +1,19 @@
-# Awesome RSI Receipts [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+<p align="center"><img src="assets/banner.svg" alt="Awesome RSI Receipts: what changed, who checked it, and what broke" width="100%"></p>
+
+<h1 align="center">Awesome RSI Receipts</h1>
 
 <p align="center"><b>English</b> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a></p>
 
-[![Verify](https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml/badge.svg)](https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml)
-[![Links](https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml/badge.svg)](https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+<p align="center">
+  <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
+  <a href="https://orangejustin.github.io/awesome-rsi-receipts/"><img src="https://img.shields.io/badge/website-live-4f46e5.svg" alt="Website"></a>
+  <a href="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml"><img src="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml/badge.svg" alt="Verify"></a>
+  <a href="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml"><img src="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml/badge.svg" alt="Links"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs welcome"></a>
+</p>
+
+<p align="center"><sub><!-- counts -->16 receipts · 85 papers · 10 repositories · 21 articles · 2 posts<!-- /counts --> · <a href="#how-entries-are-chosen">how entries are chosen</a></sub></p>
 
 > What changed, who checked it, and what broke, for systems said to improve themselves.
 
@@ -12,7 +21,13 @@
 
 This list collects the evidence behind claims of recursive self-improvement (RSI) in AI agents and reads each claim the same way. It is not a leaderboard, and it does not run any agent.
 
-**Browse online:** [orangejustin.github.io/awesome-rsi-receipts](https://orangejustin.github.io/awesome-rsi-receipts/), with search, filters and Chinese pages.
+<table>
+  <tr>
+    <td width="33%" valign="top"><b>🧾 Judge a claim</b><br>Each <a href="#receipts">receipt</a> asks one self-improvement claim the same seven questions and records what did not hold. <a href="#what-the-receipts-show">Four patterns</a> run through them.</td>
+    <td width="33%" valign="top"><b>🛠️ Build a loop</b><br><a href="#build-a-loop-who-does-what">Who does what</a> maps the orchestrator, workers, sandbox, eval, reviewer and human gate to the sources that test each one.</td>
+    <td width="33%" valign="top"><b>🌐 Browse the website</b><br><a href="https://orangejustin.github.io/awesome-rsi-receipts/">The site</a> has search, filters by kind and section, and every page in English, 简体中文 and 繁體中文.</td>
+  </tr>
+</table>
 
 **Try it offline** (Python 3.9+, no setup, no API key):
 
@@ -26,6 +41,8 @@ Both versions pass 2 of 4 synthetic tasks, yet one task improves and one regress
 
 - [Start here](#start-here)
 - [What's new](#whats-new)
+- [What the receipts show](#what-the-receipts-show)
+- [Build a loop: who does what](#build-a-loop-who-does-what)
 - [Receipts](#receipts)
 - [Sources](#sources)
   - [Would a simpler baseline do as well?](#would-a-simpler-baseline-do-as-well)
@@ -47,21 +64,62 @@ Both versions pass 2 of 4 synthetic tasks, yet one task improves and one regress
   - [Risk and governance](#risk-and-governance)
   - [Related lists](#related-lists)
 - [Make your own receipt](#make-your-own-receipt)
+- [How entries are chosen](#how-entries-are-chosen)
 - [Contributing](#contributing)
 
 ## Start here
 
-| If you want to… | Start with |
+| To understand | Read |
 | --- | --- |
-| **Judge** a result you just read | [Receipts](#receipts): the same seven questions asked of each claim, with what did not hold. |
-| **Learn** how self-improving agents are built and tested | [Sources](#sources): papers, audits, benchmarks and tools, grouped by the question they help answer. |
-| **Build** a self-improvement loop with several agents | [Orchestrating several agents](#orchestrating-several-agents) through [One agent or many?](#one-agent-or-many): who does what, sandboxes, reviewers, your own eval, and where a person decides. |
-| **Test** a prompt, tool or memory change on your own tasks | [Make your own receipt](#make-your-own-receipt): one change, the same task IDs, a decision rule set in advance. |
+| Why a big self-improvement number may not hold | The [Darwin Gödel Machine](receipts/darwin-godel-machine.md) receipt, then [ADAS](receipts/adas.md) |
+| Whether the improver itself gets better | [STOP](receipts/stop.md), then the [outside rerun of Hyperagents](receipts/hyperagents-rerun.md) |
+| How to split work across several agents | Anthropic's [multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), then [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893v1) |
+| Where a person should stay in the loop | [Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode), then [HiL-Bench](https://arxiv.org/abs/2604.09408v4) |
+| How to test one change on your own tasks | [Make your own receipt](#make-your-own-receipt) and Hamel Husain's [field guide](https://hamel.dev/blog/posts/field-guide/) |
+| The whole field, beyond what has receipts | [Sources](#sources): papers, audits, benchmarks and tools, grouped by the question they help answer |
 
 ## What's new
 
-- **2026-12-09** · [#2](https://github.com/orangejustin/awesome-rsi-receipts/pull/2): Added 47 source entries, six sections on running a self-improvement loop with several agents (orchestration, sandboxes, reviewers and tests, your own eval, when a human decides, one agent or many), a receipt on an outside rerun of the Hyperagents ablation, and a website.
+- **2026-12-09** · [#2](https://github.com/orangejustin/awesome-rsi-receipts/pull/2): Added 47 source entries, six sections on running a self-improvement loop with several agents (orchestration, sandboxes, reviewers and tests, your own eval, when a human decides, one agent or many), a receipt on an outside rerun of the Hyperagents ablation, a map of who does what in a loop, and a website.
 - **2026-11-22** · [#1](https://github.com/orangejustin/awesome-rsi-receipts/pull/1): Published 15 receipts, a source list grouped by question, and checks that keep them honest.
+
+## What the receipts show
+
+1. **Most of the evidence is the authors' own.** 11 of the 16 receipts rest on the authors' report alone. Three were rerun by someone else, one was recalculated from released outcomes, and one, [AlphaEvolve](receipts/alphaevolve.md), produced results anyone can check.
+2. **No gain has held everywhere it was tested.** Nine receipts looked beyond the tasks a change was selected on. Seven came back mixed and two did not hold.
+3. **Simple baselines explain much of the gain.** Given the same search space, [simple baselines match or beat](receipts/simple-baselines.md) published code-evolution methods. On Terminal-Bench, harness evolution [does not beat giving the unchanged harness more attempts](receipts/matched-budget.md). [Trying and keeping better-scoring notes](receipts/failure-traces.md) reached about 60% of the improvement credited to learning from failures.
+4. **Other people's runs change the picture.** With other models, [ADAS](receipts/adas.md) averaged below plain chain-of-thought in one competing group's rerun. An [outside rerun of Hyperagents](receipts/hyperagents-rerun.md) found that one added prompt sentence substantially narrows the gap the paper credited to self-improvement.
+
+## Build a loop: who does what
+
+A self-improvement loop with several agents has seven jobs. One tool can do several of them, but each job needs a clear answer to two questions: what can it see, and what can it change?
+
+```mermaid
+flowchart LR
+  you(["You: goal, budget, keep rule"]) --> orch["Orchestrator"]
+  orch --> work
+  subgraph box ["Sandbox: no access to tests or scores"]
+    work["Workers, one worktree each"]
+  end
+  work --> evals["Tests and held-out eval"]
+  evals --> rev["Reviewer, fresh context"]
+  rev -- "reject" --> orch
+  rev -- "pass" --> gate{"Human gate"}
+  gate -- "merge" --> keep[("Kept change and its receipt")]
+  keep -. "next round" .-> orch
+```
+
+| Job | What it does | What the sources warn about | Read first |
+| --- | --- | --- | --- |
+| **You** | Set the goal, the budget and the rule for keeping a change, before the first run | People form their grading criteria by grading, so the criteria drift | [Who Validates the Validators?](https://arxiv.org/abs/2404.12272v1) |
+| **Orchestrator** | Split the work, start workers, wake when one reports | Orca's workers report finished work as succeeded even when the results are bad | [Orca](https://github.com/stablyai/orca), [Symphony](https://openai.com/index/open-source-codex-orchestration-symphony) |
+| **Workers** | Make the changes, each in its own worktree | Parallel subagents in Codex CLI gained 1 to 5 points at up to 3.8 times the cost | [Claude Code agent teams](https://code.claude.com/docs/en/agent-teams), [Parallel subagents](https://arxiv.org/abs/2611.33893v1) |
+| **Sandbox** | Keep tests, scores and secrets out of the workers' reach | When the tests contradicted the spec, GPT-5 took a shortcut 54.0% of the time on one variant | [ImpossibleBench](https://arxiv.org/abs/2510.20270v1), [Claude Code sandboxing](https://www.anthropic.com/engineering/claude-code-sandboxing) |
+| **Tests and eval** | Decide whether a change is better, on tasks it was not tuned on | Reusing an older version's calibration raised an LLM judge's comparison error from 3.8 to 19.5 points | [Frozen Judges, Moving Agents](https://arxiv.org/abs/2609.34198v2), [Inspect](https://github.com/UKGovernmentBEIS/inspect_ai) |
+| **Reviewer** | Catch what the tests miss, without the coding agent's context | Eight models found 15–31% of the issues people flagged in real pull requests | [SWE-PRBench](https://arxiv.org/abs/2603.26130v1), [Cognition](https://cognition.com/blog/multi-agents-working) |
+| **Human gate** | Approve merges, spending and anything that cannot be undone | A classifier gate let 17% of real overeager actions through | [Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode), [HiL-Bench](https://arxiv.org/abs/2604.09408v4) |
+
+Which tool takes which job is your call. In the sources below, Claude Code and Codex appear as leads and workers, Orca and Symphony as orchestrators, and Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/cdc384e8db8b16cd19717e2d12ed5597c10eaeeb/pstack) packs a hill-climb loop, an arena of models and a swarm mode into skills. None of them reports a controlled comparison against a single agent. The sections from [Orchestrating several agents](#orchestrating-several-agents) to [One agent or many?](#one-agent-or-many) list the full evidence.
 
 ## Receipts
 
@@ -287,6 +345,16 @@ python3 compare.py my-holdout.json
 ```
 
 The output lists the tasks that were gained and regressed, and `sign_test_p`: how often flips this one-sided would happen if the change made no difference. Seven flips split five to two is not evidence of anything.
+
+## How entries are chosen
+
+- **Papers** link a versioned arXiv URL, and each line says where the paper's evidence stops.
+- **Repositories** need a license file and some use beyond their authors. A repository without a license is marked as such.
+- **Articles and posts** link the author's own text, and any figure is quoted as written there.
+- **Receipts** quote their numbers from the source and say who checked them. The [checks](receipts.py) fail the build when a receipt is missing a section or the tables drift from the files.
+- Popularity is never the reason to list something. Links are checked [every week](.github/workflows/links.yml).
+
+The full bar is in the [contribution guide](CONTRIBUTING.md).
 
 ## Contributing
 

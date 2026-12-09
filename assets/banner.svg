@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="t d">
+  <title id="t">Awesome RSI Receipts</title>
+  <desc id="d">What changed, who checked it, and what broke, for systems said to improve themselves.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="head" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="320" rx="20" fill="url(#bg)"/>
+  <g transform="translate(150 160)">
+    <circle r="92" fill="none" stroke="#334155" stroke-width="2"/>
+    <path d="M -80 -45 A 92 92 0 1 1 -45 80" fill="none" stroke="#f59e0b" stroke-width="7" stroke-linecap="round" marker-end="url(#head)"/>
+    <g transform="translate(-34 -46)">
+      <path d="M0 0 H68 V92 L57 84 L45 92 L34 84 L23 92 L11 84 L0 92 Z" fill="#f8fafc"/>
+      <rect x="10" y="14" width="48" height="6" rx="3" fill="#94a3b8"/>
+      <rect x="10" y="30" width="36" height="6" rx="3" fill="#94a3b8"/>
+      <rect x="10" y="46" width="44" height="6" rx="3" fill="#94a3b8"/>
+      <path d="M12 66 l8 8 l16 -18" fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g transform="translate(1072 64)" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700">
+    <rect x="0" y="0" width="32" height="32" rx="6" fill="#334155"/>
+    <rect x="40" y="0" width="32" height="32" rx="6" fill="#334155"/>
+    <rect x="80" y="0" width="32" height="32" rx="6" fill="#f59e0b" fill-opacity="0.55"/>
+    <text x="96" y="21" text-anchor="middle" fill="#0f172a">1</text>
+    <rect x="120" y="0" width="32" height="32" rx="6" fill="#334155"/>
+    <rect x="0" y="40" width="32" height="32" rx="6" fill="#f59e0b" fill-opacity="0.55"/>
+    <text x="16" y="61" text-anchor="middle" fill="#0f172a">1</text>
+    <rect x="40" y="40" width="32" height="32" rx="6" fill="#334155"/>
+    <rect x="80" y="40" width="32" height="32" rx="6" fill="#334155"/>
+    <rect x="120" y="40" width="32" height="32" rx="6" fill="#f59e0b" fill-opacity="0.55"/>
+    <text x="136" y="61" text-anchor="middle" fill="#0f172a">1</text>
+    <rect x="0" y="80" width="32" height="32" rx="6" fill="#f59e0b" fill-opacity="1.00"/>
+    <text x="16" y="101" text-anchor="middle" fill="#0f172a">6</text>
+    <rect x="40" y="80" width="32" height="32" rx="6" fill="#f59e0b" fill-opacity="0.55"/>
+    <text x="56" y="101" text-anchor="middle" fill="#0f172a">1</text>
+    <rect x="80" y="80" width="32" height="32" rx="6" fill="#f59e0b" fill-opacity="0.55"/>
+    <text x="96" y="101" text-anchor="middle" fill="#0f172a">1</text>
+    <rect x="120" y="80" width="32" height="32" rx="6" fill="#334155"/>
+    <rect x="0" y="120" width="32" height="32" rx="6" fill="#f59e0b" fill-opacity="0.55"/>
+    <text x="16" y="141" text-anchor="middle" fill="#0f172a">1</text>
+    <rect x="40" y="120" width="32" height="32" rx="6" fill="#334155"/>
+    <rect x="80" y="120" width="32" height="32" rx="6" fill="#334155"/>
+    <rect x="120" y="120" width="32" height="32" rx="6" fill="#334155"/>
+    <rect x="0" y="160" width="32" height="32" rx="6" fill="#f59e0b" fill-opacity="0.75"/>
+    <text x="16" y="181" text-anchor="middle" fill="#0f172a">3</text>
+    <rect x="40" y="160" width="32" height="32" rx="6" fill="#334155"/>
+    <rect x="80" y="160" width="32" height="32" rx="6" fill="#f59e0b" fill-opacity="0.55"/>
+    <text x="96" y="181" text-anchor="middle" fill="#0f172a">1</text>
+    <rect x="120" y="160" width="32" height="32" rx="6" fill="#334155"/>
+  </g>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="300" y="132" font-size="60" font-weight="700" fill="#f8fafc">Awesome RSI Receipts</text>
+    <text x="302" y="184" font-size="27" fill="#cbd5e1">What changed, who checked it, and what broke,</text>
+    <text x="302" y="220" font-size="27" fill="#cbd5e1">for systems said to improve themselves.</text>
+    <g font-size="19" font-weight="600">
+      <rect x="302" y="248" width="164" height="36" rx="18" fill="#1d4ed8"/>
+      <text x="384" y="272" text-anchor="middle" fill="#eff6ff">What changed</text>
+      <rect x="480" y="248" width="164" height="36" rx="18" fill="#7c3aed"/>
+      <text x="562" y="272" text-anchor="middle" fill="#f5f3ff">Who checked</text>
+      <rect x="658" y="248" width="164" height="36" rx="18" fill="#b45309"/>
+      <text x="740" y="272" text-anchor="middle" fill="#fffbeb">What broke</text>
+    </g>
+  </g>
+</svg>

@@ -1,10 +1,19 @@
-# Awesome RSI Receipts：递归自我改进证据清单 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+<p align="center"><img src="assets/banner.svg" alt="Awesome RSI Receipts：改了什么、谁核验过、哪里退步了" width="100%"></p>
+
+<h1 align="center">Awesome RSI Receipts：递归自我改进证据清单</h1>
 
 <p align="center"><a href="README.md">English</a> | <b>简体中文</b> | <a href="README.zh-TW.md">繁體中文</a></p>
 
-[![验证](https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml/badge.svg)](https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml)
-[![链接检查](https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml/badge.svg)](https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml)
-[![许可证：MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+<p align="center">
+  <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
+  <a href="https://orangejustin.github.io/awesome-rsi-receipts/"><img src="https://img.shields.io/badge/website-live-4f46e5.svg" alt="网站"></a>
+  <a href="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml"><img src="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml/badge.svg" alt="验证"></a>
+  <a href="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml"><img src="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml/badge.svg" alt="链接检查"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="许可证：MIT"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="欢迎 PR"></a>
+</p>
+
+<p align="center"><sub><!-- counts -->16 条证据记录 · 85 篇论文 · 10 个代码库 · 21 篇文章 · 2 条帖子<!-- /counts --> · <a href="#how-entries-are-chosen">收录标准</a></sub></p>
 
 > 对于声称能自我改进的系统，先问三件事：改了什么？谁核验过？又有哪些地方退步了？
 
@@ -12,7 +21,13 @@
 
 这里收集了 AI 智能体「递归自我改进」（RSI）主张背后的证据，并用同一套问题逐一核对。这里不是排行榜，也不会运行任何智能体。
 
-**在线浏览：**[orangejustin.github.io/awesome-rsi-receipts](https://orangejustin.github.io/awesome-rsi-receipts/)，可以搜索、筛选，也有中文页面。
+<table>
+  <tr>
+    <td width="33%" valign="top"><b>🧾 判断一项主张</b><br>每条<a href="#receipts">证据记录</a>都对一项自我改进主张问同样的七个问题，并写下哪些地方没有成立。从中能看出<a href="#what-the-receipts-show">四个规律</a>。</td>
+    <td width="33%" valign="top"><b>🛠️ 搭一个循环</b><br><a href="#build-a-loop-who-does-what">谁负责什么</a>把协调者、执行者、沙箱、评测、审查和人工把关，各自对应到检验过它的资料。</td>
+    <td width="33%" valign="top"><b>🌐 在线浏览</b><br><a href="https://orangejustin.github.io/awesome-rsi-receipts/">网站</a>可以搜索，可以按类型和小节筛选，每一页都有 English、简体中文和繁體中文。</td>
+  </tr>
+</table>
 
 **离线试一试**（Python 3.9+，无需安装依赖，也不需要 API 密钥）：
 
@@ -28,6 +43,8 @@ python3 compare.py examples/library-search.json
 
 - [从这里开始](#start-here)
 - [最近更新](#whats-new)
+- [证据记录说明了什么](#what-the-receipts-show)
+- [搭一个循环：谁负责什么](#build-a-loop-who-does-what)
 - [证据记录](#receipts)
 - [资料来源](#sources)
   - [更简单的基线能做到同样好吗？](#would-a-simpler-baseline-do-as-well)
@@ -49,25 +66,70 @@ python3 compare.py examples/library-search.json
   - [风险与治理](#risk-and-governance)
   - [相关清单](#related-lists)
 - [制作自己的证据记录](#make-your-own-receipt)
+- [收录标准](#how-entries-are-chosen)
 - [贡献](#contributing)
 
 <a name="start-here"></a>
 
 ## 从这里开始
 
-| 你想做什么？ | 从哪里入手？ |
+| 想弄明白 | 先读 |
 | --- | --- |
-| **判断**刚读到的研究结论是否站得住脚 | [证据记录](#receipts)：对每项主张都问同样的七个问题，也记录哪些结论没有成立。 |
-| **了解**自我改进智能体是怎么搭建和测试的 | [资料来源](#sources)：按问题查找论文、审计、基准和工具。 |
-| **搭建**由多个智能体组成的自我改进循环 | 从[编排多个智能体](#orchestrating-several-agents)到[一个智能体还是多个？](#one-agent-or-many)：怎么分工、沙箱、审查、自己的评测，以及什么时候该由人决定。 |
-| 在自己的任务上**测试**一次提示词、工具或记忆改动 | [制作自己的证据记录](#make-your-own-receipt)：每次只改一件事，沿用同一组任务 ID，并事先订好去留标准。 |
+| 为什么一个亮眼的自我改进数字未必站得住 | [Darwin Gödel Machine](receipts/darwin-godel-machine.md) 的证据记录，再看 [ADAS](receipts/adas.md) |
+| 改进程序本身到底有没有变强 | [STOP](receipts/stop.md)，再看[外部团队对 Hyperagents 的复跑](receipts/hyperagents-rerun.md) |
+| 多个智能体之间怎么分工 | Anthropic 的[多智能体研究系统](https://www.anthropic.com/engineering/multi-agent-research-system)，再看 [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893v1) |
+| 人应该在哪些环节把关 | [Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode)，再看 [HiL-Bench](https://arxiv.org/abs/2604.09408v4) |
+| 怎么在自己的任务上检验一次改动 | [制作自己的证据记录](#make-your-own-receipt)，以及 Hamel Husain 的[实践指南](https://hamel.dev/blog/posts/field-guide/) |
+| 整个领域，包括还没有证据记录的工作 | [资料来源](#sources)：按问题分组的论文、审计、基准和工具 |
 
 <a name="whats-new"></a>
 
 ## 最近更新
 
-- **2026-12-09** · [#2](https://github.com/orangejustin/awesome-rsi-receipts/pull/2)：新增 47 条资料；新增六个小节，讲多个智能体组成的自我改进循环怎么跑（编排、沙箱、审查与测试、自己写评测、什么时候由人决定、一个还是多个）；新增一条证据记录，记录外部团队对 Hyperagents 消融实验的复跑；上线网站。
+- **2026-12-09** · [#2](https://github.com/orangejustin/awesome-rsi-receipts/pull/2)：新增 47 条资料；新增六个小节，讲多个智能体组成的自我改进循环怎么跑（编排、沙箱、审查与测试、自己写评测、什么时候由人决定、一个还是多个）；新增一条证据记录，记录外部团队对 Hyperagents 消融实验的复跑；新增一张分工图，说明循环里谁负责什么；上线网站。
 - **2026-11-22** · [#1](https://github.com/orangejustin/awesome-rsi-receipts/pull/1)：发布 15 条证据记录、按问题分组的资料来源，以及保证内容可靠的检查脚本。
+
+<a name="what-the-receipts-show"></a>
+
+## 证据记录说明了什么
+
+1. **大部分证据只有作者自己的报告。** 16 条证据记录里，11 条只能依据作者自己的报告。3 条有别人复跑过，1 条有人根据公开结果重新算过，只有 [AlphaEvolve](receipts/alphaevolve.md) 一条的结果任何人都能自己验证。
+2. **还没有哪项提升在所有测过的地方都成立。** 有 9 条记录在筛选改动所用的任务之外也做了测试，其中 7 条有得有失，2 条没有成立。
+3. **简单基线能解释很大一部分提升。** 在相同的搜索空间下，[简单基线就能追平甚至超过](receipts/simple-baselines.md)已发表的代码演化方法。在 Terminal-Bench 上，运行框架演化[比不过让原框架多试几次](receipts/matched-budget.md)。至于从失败中学习的笔记，[只靠「多试几次、留下得分更高的笔记」](receipts/failure-traces.md)就拿到了约 60% 的提升。
+4. **换别人来跑，结论就变了。** 换了模型之后，在一个竞争团队的复跑里，[ADAS](receipts/adas.md) 的平均分低于普通的思维链。[外部团队对 Hyperagents 的复跑](receipts/hyperagents-rerun.md)发现，只在提示词里加一句话，论文归功于自我改进的差距就大幅缩小。
+
+<a name="build-a-loop-who-does-what"></a>
+
+## 搭一个循环：谁负责什么
+
+由多个智能体组成的自我改进循环，通常有七项工作。一个工具可以兼做好几项，但每一项都要先回答两个问题：它能看到什么？它能改动什么？
+
+```mermaid
+flowchart LR
+  you(["你：目标、预算、去留标准"]) --> orch["协调者"]
+  orch --> work
+  subgraph box ["沙箱：碰不到测试和分数"]
+    work["执行者，各用一个 worktree"]
+  end
+  work --> evals["测试和留出集评测"]
+  evals --> rev["审查者，不共享上下文"]
+  rev -- "打回" --> orch
+  rev -- "通过" --> gate{"人工把关"}
+  gate -- "合并" --> keep[("保留的改动和它的证据记录")]
+  keep -. "下一轮" .-> orch
+```
+
+| 工作 | 做什么 | 资料里的提醒 | 先读 |
+| --- | --- | --- | --- |
+| **你** | 第一次运行之前，定好目标、预算和改动的去留标准 | 人是在打分的过程中形成评分标准的，所以标准会漂移 | [Who Validates the Validators?](https://arxiv.org/abs/2404.12272v1) |
+| **协调者** | 拆分工作、启动执行者，执行者汇报时再醒来 | Orca 的执行者即使结果很差，也会把任务报为成功 | [Orca](https://github.com/stablyai/orca)、[Symphony](https://openai.com/index/open-source-codex-orchestration-symphony) |
+| **执行者** | 动手改，每个执行者用自己的 worktree | Codex CLI 里的并行子智能体提升 1 到 5 分，成本最高到 3.8 倍 | [Claude Code agent teams](https://code.claude.com/docs/en/agent-teams)、[Parallel subagents](https://arxiv.org/abs/2611.33893v1) |
+| **沙箱** | 让测试、分数和密钥都在执行者够不着的地方 | 测试和需求说明互相矛盾时，GPT-5 在一个变体上 54.0% 的时候走了捷径 | [ImpossibleBench](https://arxiv.org/abs/2510.20270v1)、[Claude Code 沙箱](https://www.anthropic.com/engineering/claude-code-sandboxing) |
+| **测试和评测** | 在没用来调优的任务上，判断改动是否真的更好 | 沿用旧版本的校准，LLM 评审的比较误差从 3.8 分升到 19.5 分 | [Frozen Judges, Moving Agents](https://arxiv.org/abs/2609.34198v2)、[Inspect](https://github.com/UKGovernmentBEIS/inspect_ai) |
+| **审查者** | 找出测试漏掉的问题，不带编码智能体的上下文 | 在真实的 pull request 里，八个模型只找出人工标注问题的 15–31% | [SWE-PRBench](https://arxiv.org/abs/2603.26130v1)、[Cognition](https://cognition.com/blog/multi-agents-working) |
+| **人工把关** | 批准合并、花钱，以及一切撤销不了的操作 | 一个分类器把关，放过了 17% 真实的越权操作 | [Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode)、[HiL-Bench](https://arxiv.org/abs/2604.09408v4) |
+
+哪个工具承担哪项工作，由你决定。在下面的资料里，Claude Code 和 Codex 既当主智能体也当执行者，Orca 和 Symphony 当协调者，Lauren Tan 的 [pstack](https://github.com/cursor/plugins/tree/cdc384e8db8b16cd19717e2d12ed5597c10eaeeb/pstack) 把爬山式迭代、多模型同台竞争和 swarm 模式都做成了技能。它们都没有拿出和单个智能体的对照实验。完整的证据见[编排多个智能体](#orchestrating-several-agents)到[一个智能体还是多个？](#one-agent-or-many)这几节。
 
 <a name="receipts"></a>
 
@@ -335,6 +397,18 @@ python3 compare.py my-holdout.json
 ```
 
 输出会列出哪些任务由失败转为通过、哪些由通过转为失败，以及 `sign_test_p`：如果改动本来没有效果，出现这么偏向一边的变化有多常见。七个任务的结果发生变化，其中五个向好、两个向坏，这不足以说明改动有效。
+
+<a name="how-entries-are-chosen"></a>
+
+## 收录标准
+
+- **论文**链接到带版本号的 arXiv 地址，每一行都写明论文的证据到哪里为止。
+- **代码库**要有许可证文件，也要有作者以外的人在用。没有许可证的代码库会标出来。
+- **文章和帖子**链接到作者本人的原文，引用的数字和原文一致。
+- **证据记录**的数字都引自原始资料，并写明谁核验过。记录缺了某一节，或者表格和文件对不上，[检查脚本](receipts.py)都会让构建失败。
+- 热度从来不是收录的理由。链接[每周检查一次](.github/workflows/links.yml)。
+
+完整标准见[贡献指南](CONTRIBUTING.md)。
 
 <a name="contributing"></a>
 
