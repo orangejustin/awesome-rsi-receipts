@@ -13,7 +13,7 @@
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="歡迎 PR"></a>
 </p>
 
-<p align="center"><sub><!-- counts -->16 條證據記錄 · 85 篇論文 · 10 個程式碼庫 · 21 篇文章 · 2 則貼文<!-- /counts --> · <a href="#how-entries-are-chosen">收錄標準</a></sub></p>
+<p align="center"><sub><!-- counts -->16 條證據記錄 · 86 篇論文 · 10 個程式碼庫 · 21 篇文章 · 2 則貼文<!-- /counts --> · <a href="#how-entries-are-chosen">收錄標準</a></sub></p>
 
 > 對於聲稱能自我改進的系統，先問三件事：改了什麼？誰查證過？又有哪些地方退步了？
 
@@ -87,6 +87,7 @@ python3 compare.py examples/library-search.json
 
 ## 最近更新
 
+- **2026-12-09** · [#3](https://github.com/orangejustin/awesome-rsi-receipts/pull/3)：在「執行框架設計」裡新增 Freehand，一個幾乎把所有決定都交給模型的執行框架。
 - **2026-12-09** · [#2](https://github.com/orangejustin/awesome-rsi-receipts/pull/2)：新增 47 條資料；新增六個小節，講多個代理組成的自我改進迴圈怎麼跑（編排、沙箱、審查與測試、自己寫評測、什麼時候由人決定、一個還是多個）；新增一條證據記錄，記錄外部團隊對 Hyperagents 消融實驗的重跑；新增一張分工圖和一個最小可用的迴圈，說明迴圈裡誰負責什麼；重做首頁；上線網站。
 - **2026-11-22** · [#1](https://github.com/orangejustin/awesome-rsi-receipts/pull/1)：釋出 15 條證據記錄、按問題分組的資料來源，以及保證內容可靠的檢查腳本。
 
@@ -286,6 +287,7 @@ flowchart LR
 - Anthropic · [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory)：比較可搜尋的工作階段記錄、整理過的筆記，以及在工作階段間準備的筆記會帶來什麼變化。記得更好，不等於改得更好。
 - [WalkingLabs](https://github.com/walkinglabs/learn-harness-engineering)、[LangChain's harness anatomy](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness) 與 [Mitchell Hashimoto's adoption notes](https://mitchellh.com/writing/my-ai-adoption-journey)：建構小型執行框架時，工具、上下文和檢查分別該加在哪裡。內容屬於教學和實務筆記。
 - Anthropic · [Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps)：在同一個應用需求上，比較「規劃、生成、評估」三角色執行框架和單個代理：前者 6 小時、200 美元，後者 20 分鐘、9 美元。沒有公佈品質評分，作者也說負責評估的模型對模型產出偏寬鬆。
+- [Freehand](https://arxiv.org/abs/2612.02442v1)（[程式碼](https://github.com/microsoft/FreeHand)）：一個執行框架，只給模型一個 bash 工具、約 200 詞的執行說明、一份它自己能改的對話記錄檔和一個成本計數器，其餘都交給模型決定。和 Codex、Claude Code、Gemini CLI 相比，它在 5 個基準、11 組前沿模型設定裡全部勝出，平均高 5.1 分、成本低 49%（程式碼庫 README 寫的是 45%），但單看每組，校正後只有 4 組的分數優勢顯著；在 Terminal-Bench 4 上換成 3 個較弱的模型，原廠執行框架又贏回來。在只用一個模型的消融實驗裡，讓模型自己管理上下文把成本降了 7%–19%，準確率沒有變化。所有基線都由作者自己跑，部分基線的成本記錄不完整，所以這些成本偏低；這個工具也沒有沙箱，執行指令前不會請求確認。
 - Lauren Tan（poteto）· [All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g)，以及關於[把審查的 token 花在驗證上](https://x.com/poteto/status/2117437607940681849)和[信任倒金字塔](https://x.com/poteto/status/2111133080526495985)的貼文：把每一次重複出現的糾正變成 lint 規則、型別或測試；token 花在執行階段驗證和形式化驗證上，而不是對抗式的審查代理；演講裡說，後者容易糾纏細枝末節。這是一個團隊的做法和自報數字，沒有對照條件。
 
 <a name="orchestrating-several-agents"></a>

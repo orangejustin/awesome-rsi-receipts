@@ -13,7 +13,7 @@
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs welcome"></a>
 </p>
 
-<p align="center"><sub><!-- counts -->16 receipts · 85 papers · 10 repositories · 21 articles · 2 posts<!-- /counts --> · <a href="#how-entries-are-chosen">how entries are chosen</a></sub></p>
+<p align="center"><sub><!-- counts -->16 receipts · 86 papers · 10 repositories · 21 articles · 2 posts<!-- /counts --> · <a href="#how-entries-are-chosen">how entries are chosen</a></sub></p>
 
 > What changed, who checked it, and what broke, for systems said to improve themselves.
 
@@ -81,6 +81,7 @@ Both versions pass 2 of 4 synthetic tasks, yet one task improves and one regress
 
 ## What's new
 
+- **2026-12-09** · [#3](https://github.com/orangejustin/awesome-rsi-receipts/pull/3): Added Freehand, a harness that leaves nearly every decision to the model, to Harness design.
 - **2026-12-09** · [#2](https://github.com/orangejustin/awesome-rsi-receipts/pull/2): Added 47 source entries, six sections on running a self-improvement loop with several agents (orchestration, sandboxes, reviewers and tests, your own eval, when a human decides, one agent or many), a receipt on an outside rerun of the Hyperagents ablation, a map of who does what in a loop with a minimal recipe, a reworked front page, and a website.
 - **2026-11-22** · [#1](https://github.com/orangejustin/awesome-rsi-receipts/pull/1): Published 15 receipts, a source list grouped by question, and checks that keep them honest.
 
@@ -258,6 +259,7 @@ Each entry says what it is and where its evidence stops. Unless an entry says ot
 - Anthropic · [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) - What changes when the agent gets a searchable transcript, distilled notes, or notes prepared between sessions. Better recall is not better edits.
 - [WalkingLabs](https://github.com/walkinglabs/learn-harness-engineering), [LangChain's harness anatomy](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness) and [Mitchell Hashimoto's adoption notes](https://mitchellh.com/writing/my-ai-adoption-journey) - Where to add tools, context or checks when building a small harness. Tutorials and practitioner notes.
 - Anthropic · [Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps) - Compares a planner, generator and evaluator harness with a solo agent on one app prompt: 6 hours and $200 against 20 minutes and $9. No quality scores are published, and the authors describe the evaluating model as inclined to be generous toward model output.
+- [Freehand](https://arxiv.org/abs/2612.02442v1) ([code](https://github.com/microsoft/FreeHand)) - A harness that gives the model one bash tool, a runtime note of about 200 words, its own conversation history as a file it can edit, and a cost meter, and leaves the rest to the model. Against Codex, Claude Code and Gemini CLI it scores 5.1 points higher at 49% lower cost (45% in the repo's README), winning all 11 frontier settings on five benchmarks, though only 4 of the 11 score gains are significant on their own after correction; on Terminal-Bench 4, the first-party harnesses win again with three lower-tier models. In a one-model ablation, letting the model manage its own context cut cost by 7–19% at the same accuracy. The authors ran every baseline themselves, some baseline cost logs are incomplete, so those costs are understated, and the tool has no sandbox or approval prompt.
 - Lauren Tan (poteto) · [All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g), with posts on [spending review tokens on verification](https://x.com/poteto/status/2117437607940681849) and an [inverse pyramid of trust](https://x.com/poteto/status/2111133080526495985) - Turns each repeated correction into a lint rule, type or test, and spends tokens on runtime and formal verification instead of adversarial reviewer agents, which the talk says tend to chase nitpicks. One team's practice and its own figures, with no comparison condition.
 
 ### Orchestrating several agents
