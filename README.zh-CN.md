@@ -1,25 +1,46 @@
-<p align="center"><img src="assets/banner.svg" alt="Awesome RSI Receipts：改了什么、谁核验过、哪里退步了" width="100%"></p>
+<p align="center">
+  <a href="https://orangejustin.github.io/awesome-rsi-receipts/"><img src="assets/logo.svg" alt="Awesome RSI Receipts 标志：循环箭头里一张打了勾的收据" width="112"></a>
+</p>
 
-<h1 align="center">Awesome RSI Receipts：递归自我改进证据清单</h1>
+<h1 align="center">Awesome RSI Receipts</h1>
 
-<p align="center"><a href="README.md">English</a> | <b>简体中文</b> | <a href="README.zh-TW.md">繁體中文</a></p>
+<a name="what-changed-who-checked-it-and-what-broke"></a>
+<h3 align="center"><!-- tagline -->改了什么，谁核验过，哪里退步了。<!-- /tagline --></h3>
+
+<!-- pitch -->
+<p align="center">
+  <b>声称能自我改进的 AI 智能体，常常带着亮眼的数字。本清单用同一套问题核对每一条主张。</b><br>
+  每条证据记录都写明改了什么、谁核验过，以及离开调优用的任务后，提升还在不在。<br>
+  另附论文、代码库和文章，帮你搭自己的循环：执行者、沙箱、评测、审查者和人工把关。
+</p>
+<!-- /pitch -->
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
-  <a href="https://orangejustin.github.io/awesome-rsi-receipts/"><img src="https://img.shields.io/badge/website-live-4f46e5.svg" alt="网站"></a>
+  <a href="https://orangejustin.github.io/awesome-rsi-receipts/"><img src="https://img.shields.io/badge/website-live-111111" alt="网站"></a>
   <a href="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml"><img src="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml/badge.svg" alt="验证"></a>
   <a href="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml"><img src="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml/badge.svg" alt="链接检查"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="许可证：MIT"></a>
-  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="欢迎 PR"></a>
+  <a href="https://github.com/orangejustin/awesome-rsi-receipts/stargazers"><img src="https://img.shields.io/github/stars/orangejustin/awesome-rsi-receipts?label=stars&color=111111" alt="GitHub Star 数"></a>
+  <a href="https://github.com/orangejustin/awesome-rsi-receipts/commits/main"><img src="https://img.shields.io/github/last-commit/orangejustin/awesome-rsi-receipts?label=updated&color=111111" alt="最近更新"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111111" alt="许可证：MIT"></a>
 </p>
 
 <p align="center"><sub><!-- counts -->16 条证据记录 · 86 篇论文 · 10 个代码库 · 21 篇文章 · 2 条帖子<!-- /counts --> · <a href="#how-entries-are-chosen">收录标准</a></sub></p>
 
-> 对于声称能自我改进的系统，先问三件事：改了什么？谁核验过？又有哪些地方退步了？
+<p align="center">
+  <b><a href="https://orangejustin.github.io/awesome-rsi-receipts/">网站</a></b> &nbsp;·&nbsp;
+  <b><a href="#start-here">从这里开始</a></b> &nbsp;·&nbsp;
+  <b><a href="#receipts">证据记录</a></b> &nbsp;·&nbsp;
+  <b><a href="#sources">资料来源</a></b> &nbsp;·&nbsp;
+  <b><a href="#build-a-loop-who-does-what">搭一个循环</a></b> &nbsp;·&nbsp;
+  <b><a href="CONTRIBUTING.md">参与贡献</a></b>
+  <br>
+  <a href="README.md">English</a> · <b>简体中文</b> · <a href="README.zh-TW.md">繁體中文</a>
+</p>
 
 [一个调优后的运行框架（harness）](receipts/flashrsi-gepa.md)在原测试集上提高了 **12.34 分**，换到一个迁移测试集提高了 **10.83 分**，换到另一个却下降了 **14.00 分**。[一个自我改进的智能体](receipts/darwin-godel-machine.md)把通过率从 20% 提高到了 50%，但测的是 500 道题中的 200 道。[一个改进程序](receipts/stop.md)用强模型时越改越好，换成弱模型却越改越差。这些结果都是真的，但只看标题，很容易读出不一样的结论。
 
-本清单收集 AI 智能体「递归自我改进」（RSI）主张背后的证据，并用同一套问题逐一核对。它不是排行榜，也不运行任何智能体。
+本清单收集 AI 智能体「递归自我改进」（RSI）主张背后的证据。它不是排行榜，也不运行任何智能体。
 
 <table>
   <tr>

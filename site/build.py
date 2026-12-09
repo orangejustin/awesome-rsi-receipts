@@ -293,7 +293,7 @@ def parse_readme(text, here=""):
     lines = text.split("\n")
     top = sections(lines, 2)
     by_id = {a: (title, body) for a, title, body in top}
-    out = {"tagline": "", "lead": [], "sources_intro": [], "groups": [], "whats_new": [],
+    out = {"tagline": "", "pitch": "", "lead": [], "sources_intro": [], "groups": [], "whats_new": [],
            "receipts_text": {}, "ledger": {}, "grid": {}}
     # Hero: the quote and the paragraphs before the first code block or heading.
     pre = []
@@ -301,8 +301,18 @@ def parse_readme(text, here=""):
         if line.startswith(("```", "## ")):
             break
         pre.append(line)
-    quote = next((l[1:].strip() for l in pre if l.startswith(">")), "")
+    block = "\n".join(pre)
+    m = re.search(r"<!-- tagline -->(.*?)<!-- /tagline -->", block, re.S)
+    quote = m.group(1).strip() if m else next((l[1:].strip() for l in pre if l.startswith(">")), "")
     out["tagline"] = inline(quote, link)
+    # The pitch is a few centered lines of HTML in the README; the site keeps their
+    # text only (escaped) and bolds the first line, as the README does.
+    m = re.search(r"<!-- pitch -->(.*?)<!-- /pitch -->", block, re.S)
+    if m:
+        rows = [re.sub(r"<[^>]+>", "", r).strip() for r in re.split(r"<br\s*/?>", m.group(1))]
+        rows = [html.unescape(r) for r in rows if r]
+        out["pitch"] = "<br>".join(f"<b>{esc(r)}</b>" if i == 0 else esc(r) for i, r in enumerate(rows))
+        pre = (block[:m.start()] + block[m.end():]).split("\n")
     paras = paragraphs(pre)
     if paras and paras[-1].rstrip().endswith((":", "：")):
         paras = paras[:-1]
@@ -412,7 +422,7 @@ def collect(root=ROOT):
 
     i18n = {}
     for lang, rd in readmes.items():
-        i18n[lang] = {"tagline": rd["tagline"], "lead": rd["lead"], "sources_intro": rd["sources_intro"],
+        i18n[lang] = {"tagline": rd["tagline"], "pitch": rd["pitch"], "lead": rd["lead"], "sources_intro": rd["sources_intro"],
                       "whats_new": rd["whats_new"], "receipts_text": rd["receipts_text"],
                       "columns": rd["ledger"].get("columns", [])}
         if lang == "en":
@@ -518,6 +528,20 @@ def receipt_page(r, prev, nxt, css, icon):
         source=f"{BLOB}receipts/{esc(r['name'])}.md", edit=f"{REPO}/edit/main/receipts/{esc(r['name'])}.md")
 
 
+def logo(root):
+    """assets/logo.svg inlined, so the page still loads nothing from elsewhere."""
+    path = root / "assets" / "logo.svg"
+    if not path.exists():
+        return ""
+    svg = path.read_text(encoding="utf-8")
+    m = re.search(r"<svg\b[^>]*>", svg)
+    if not m:
+        return ""
+    head = re.sub(r"""\s(?:width|height|role|aria-label|class)\s*=\s*(?:"[^"]*"|'[^']*')""", "", m.group(0))
+    svg = head + svg[m.end():].strip()
+    return svg.replace("<svg", '<svg class="logo" aria-hidden="true" focusable="false"', 1)
+
+
 def build(out=ROOT / "_site", root=ROOT):
     template = (Path(__file__).resolve().parent / "template.html").read_text(encoding="utf-8")
     data, rows = collect(root)
@@ -525,7 +549,8 @@ def build(out=ROOT / "_site", root=ROOT):
     icon = re.search(r'<link rel="icon" href="([^"]+)">', template).group(1)
     en = data["i18n"]["en"]
     fills = {"__DATA__": script_json(data), "<!--__NOSCRIPT__-->": noscript(data), "__BUILT__": esc(data["built"]),
-             "__TAGLINE__": en["tagline"], "__LEAD__": "".join(f'<p class="lead">{p}</p>' for p in en["lead"])}
+             "__TAGLINE__": en["tagline"], "__PITCH__": en["pitch"], "__LOGO__": logo(root),
+             "__LEAD__": "".join(f'<p class="lead">{p}</p>' for p in en["lead"])}
     page = re.sub("|".join(map(re.escape, fills)), lambda m: fills[m.group(0)], template)
     out = Path(out).resolve()
     if out.exists():

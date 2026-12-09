@@ -1,25 +1,45 @@
-<p align="center"><img src="assets/banner.svg" alt="Awesome RSI Receipts: what changed, who checked it, and what broke" width="100%"></p>
+<p align="center">
+  <a href="https://orangejustin.github.io/awesome-rsi-receipts/"><img src="assets/logo.svg" alt="Awesome RSI Receipts logo: a receipt with a check mark inside a loop arrow" width="112"></a>
+</p>
 
 <h1 align="center">Awesome RSI Receipts</h1>
 
-<p align="center"><b>English</b> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a></p>
+<h3 align="center"><!-- tagline -->What changed, who checked it, and what broke.<!-- /tagline --></h3>
+
+<!-- pitch -->
+<p align="center">
+  <b>Claims that AI agents improve themselves often come with big numbers. This list reads every one the same way.</b><br>
+  Each receipt records what changed, who checked it, and whether the gain held beyond the tasks it was tuned on.<br>
+  Plus papers, repos and articles for building your own loop: workers, a sandbox, evals, a reviewer and a human gate.
+</p>
+<!-- /pitch -->
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
-  <a href="https://orangejustin.github.io/awesome-rsi-receipts/"><img src="https://img.shields.io/badge/website-live-4f46e5.svg" alt="Website"></a>
+  <a href="https://orangejustin.github.io/awesome-rsi-receipts/"><img src="https://img.shields.io/badge/website-live-111111" alt="Website"></a>
   <a href="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml"><img src="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml/badge.svg" alt="Verify"></a>
   <a href="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml"><img src="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml/badge.svg" alt="Links"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
-  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs welcome"></a>
+  <a href="https://github.com/orangejustin/awesome-rsi-receipts/stargazers"><img src="https://img.shields.io/github/stars/orangejustin/awesome-rsi-receipts?label=stars&color=111111" alt="GitHub stars"></a>
+  <a href="https://github.com/orangejustin/awesome-rsi-receipts/commits/main"><img src="https://img.shields.io/github/last-commit/orangejustin/awesome-rsi-receipts?label=updated&color=111111" alt="Last updated"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111111" alt="MIT license"></a>
 </p>
 
 <p align="center"><sub><!-- counts -->16 receipts · 86 papers · 10 repositories · 21 articles · 2 posts<!-- /counts --> · <a href="#how-entries-are-chosen">how entries are chosen</a></sub></p>
 
-> What changed, who checked it, and what broke, for systems said to improve themselves.
+<p align="center">
+  <b><a href="https://orangejustin.github.io/awesome-rsi-receipts/">Website</a></b> &nbsp;·&nbsp;
+  <b><a href="#start-here">Start here</a></b> &nbsp;·&nbsp;
+  <b><a href="#receipts">Receipts</a></b> &nbsp;·&nbsp;
+  <b><a href="#sources">Sources</a></b> &nbsp;·&nbsp;
+  <b><a href="#build-a-loop-who-does-what">Build a loop</a></b> &nbsp;·&nbsp;
+  <b><a href="CONTRIBUTING.md">Contribute</a></b>
+  <br>
+  <b>English</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a>
+</p>
 
 [One tuned harness](receipts/flashrsi-gepa.md) gained **12.34 points** on its home test and **10.83** on one transfer set, then lost **14.00** on another. [One self-improving agent](receipts/darwin-godel-machine.md) went from 20% to 50%, on 200 of 500 tasks. [One improver](receipts/stop.md) got better at improving with a strong model and worse with a weak one. Each of these is a real result. None of them means what the headline alone suggests.
 
-This list collects the evidence behind claims of recursive self-improvement (RSI) in AI agents and reads each claim the same way. It is not a leaderboard, and it does not run any agent.
+This list collects the evidence behind claims of recursive self-improvement (RSI) in AI agents. It is not a leaderboard, and it does not run any agent.
 
 <table>
   <tr>
