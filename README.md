@@ -1,21 +1,45 @@
-<p align="center"><img src="assets/banner.svg" alt="Awesome RSI Receipts: what changed, who checked it, and what broke" width="100%"></p>
+<p align="center">
+  <img src="assets/logo.svg" alt="Awesome RSI Receipts logo: a receipt with a check mark inside a loop arrow" width="132">
+</p>
 
 <h1 align="center">Awesome RSI Receipts</h1>
 
-<p align="center"><b>English</b> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a></p>
+<h3 align="center"><!-- tagline -->What changed, who checked it, and what broke.<!-- /tagline --></h3>
+
+<!-- pitch -->
+<p align="center">
+  <b>Self-improving AI agents report big gains. This list reads every claim the same way.</b><br>
+  Each receipt shows what changed, who checked it, and whether the gain held on another task or model.<br>
+  Plus the papers, repos and practice notes for running your own loop with agents, a sandbox, a reviewer and a human gate.
+</p>
+<!-- /pitch -->
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
-  <a href="https://orangejustin.github.io/awesome-rsi-receipts/"><img src="https://img.shields.io/badge/website-live-4f46e5.svg" alt="Website"></a>
+  <a href="https://orangejustin.github.io/awesome-rsi-receipts/"><img src="https://img.shields.io/badge/website-live-4f46e5" alt="Website"></a>
+  <a href="https://github.com/orangejustin/awesome-rsi-receipts/stargazers"><img src="https://img.shields.io/github/stars/orangejustin/awesome-rsi-receipts?label=stars&color=f97316" alt="GitHub stars"></a>
+  <a href="https://github.com/orangejustin/awesome-rsi-receipts/commits/main"><img src="https://img.shields.io/github/last-commit/orangejustin/awesome-rsi-receipts?label=updated&color=10b981" alt="Last updated"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-14151a" alt="MIT license"></a>
+  <br>
   <a href="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml"><img src="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml/badge.svg" alt="Verify"></a>
   <a href="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml"><img src="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml/badge.svg" alt="Links"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
-  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs welcome"></a>
+  <a href="#readme"><img src="https://img.shields.io/badge/lang-EN%20%C2%B7%20%E7%AE%80%E4%BD%93%20%C2%B7%20%E7%B9%81%E9%AB%94-0e9fd8" alt="English, Simplified and Traditional Chinese"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-d43dd0" alt="PRs welcome"></a>
 </p>
 
-<p align="center"><sub><!-- counts -->16 receipts · 86 papers · 10 repositories · 21 articles · 2 posts<!-- /counts --> · <a href="#how-entries-are-chosen">how entries are chosen</a></sub></p>
+<h3 align="center">
+  <a href="https://orangejustin.github.io/awesome-rsi-receipts/">Website</a> ·
+  <a href="#receipts">Receipts</a> ·
+  <a href="#sources">Sources</a> ·
+  <a href="#build-a-loop-who-does-what">Build a loop</a> ·
+  <a href="#make-your-own-receipt">Make a receipt</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a> ·
+  <b>English</b> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.zh-TW.md">繁體中文</a>
+</h3>
 
-> What changed, who checked it, and what broke, for systems said to improve themselves.
+<p align="center"><sub><!-- counts -->16 receipts · 86 papers · 10 repositories · 21 articles · 2 posts<!-- /counts --> · <a href="#how-entries-are-chosen">how entries are chosen</a></sub></p>
 
 [One tuned harness](receipts/flashrsi-gepa.md) gained **12.34 points** on its home test and **10.83** on one transfer set, then lost **14.00** on another. [One self-improving agent](receipts/darwin-godel-machine.md) went from 20% to 50%, on 200 of 500 tasks. [One improver](receipts/stop.md) got better at improving with a strong model and worse with a weak one. Each of these is a real result. None of them means what the headline alone suggests.
 

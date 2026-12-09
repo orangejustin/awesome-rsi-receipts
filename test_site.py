@@ -89,6 +89,14 @@ class Site(unittest.TestCase):
         got = [int(x) for x in re.findall(r'fill="#0f172a">(\d+)</text>', banner)]
         self.assertEqual(got, want, "update the mini grid in assets/banner.svg to match the README grid")
 
+    def test_hero_has_logo_tagline_and_pitch(self):
+        self.assertEqual(self.html.count('<svg class="logo"'), 1)
+        for lang in ("en", "zh-CN", "zh-TW"):
+            i = self.data["i18n"][lang]
+            self.assertTrue(i["tagline"], lang)
+            self.assertGreaterEqual(i["pitch"].count("<br>"), 1, lang)
+            self.assertTrue(i["pitch"].startswith("<b>"), lang)
+
     def test_no_external_resources(self):
         for path in [self.out / "index.html", *(self.out / "receipts").glob("*.html")]:
             html = path.read_text(encoding="utf-8")
