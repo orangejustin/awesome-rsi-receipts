@@ -534,9 +534,11 @@ def logo(root):
     if not path.exists():
         return ""
     svg = path.read_text(encoding="utf-8")
-    svg = svg[svg.index("<svg"):].strip()
-    head, rest = svg.split(">", 1)
-    svg = re.sub(r'\s(?:width|height|role|aria-label)="[^"]*"', "", head) + ">" + rest
+    m = re.search(r"<svg\b[^>]*>", svg)
+    if not m:
+        return ""
+    head = re.sub(r"""\s(?:width|height|role|aria-label|class)\s*=\s*(?:"[^"]*"|'[^']*')""", "", m.group(0))
+    svg = head + svg[m.end():].strip()
     return svg.replace("<svg", '<svg class="logo" aria-hidden="true" focusable="false"', 1)
 
 

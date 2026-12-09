@@ -97,11 +97,15 @@ class Site(unittest.TestCase):
             self.assertGreaterEqual(i["pitch"].count("<br>"), 1, lang)
             self.assertTrue(i["pitch"].startswith("<b>"), lang)
 
+    def test_ids_are_unique(self):
+        ids = re.findall(r'\sid="([^"]+)"', self.html)
+        self.assertEqual(sorted(i for i in set(ids) if ids.count(i) > 1), [])
+
     def test_no_external_resources(self):
         for path in [self.out / "index.html", *(self.out / "receipts").glob("*.html")]:
             html = path.read_text(encoding="utf-8")
             self.assertIsNone(re.search(r"<script[^>]*\bsrc\s*=", html, re.I), path.name)
-            self.assertIsNone(re.search(r"<(?:link|img|iframe)[^>]*(?:href|src)\s*=\s*[\"']?(?:https?:)?//", html, re.I), path.name)
+            self.assertIsNone(re.search(r"<(?:link|img|iframe|image|use)[^>]*(?:href|src)\s*=\s*[\"']?(?:https?:)?//", html, re.I), path.name)
             self.assertIsNone(re.search(r"url\(\s*[\"']?(?:https?:)?//|@import", html, re.I), path.name)
 
 

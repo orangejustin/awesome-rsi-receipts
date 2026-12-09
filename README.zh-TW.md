@@ -1,48 +1,46 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="Awesome RSI Receipts 標誌：循環箭頭裡一張打了勾的收據" width="132">
+  <a href="https://orangejustin.github.io/awesome-rsi-receipts/"><img src="assets/logo.svg" alt="Awesome RSI Receipts 標誌：循環箭頭裡一張打了勾的收據" width="112"></a>
 </p>
 
 <h1 align="center">Awesome RSI Receipts</h1>
 
+<a name="what-changed-who-checked-it-and-what-broke"></a>
 <h3 align="center"><!-- tagline -->改了什麼，誰查證過，哪裡退步了。<!-- /tagline --></h3>
 
 <!-- pitch -->
 <p align="center">
-  <b>自我改進的 AI 代理常報出亮眼的提升。本清單用同一套問題核對每一則主張。</b><br>
-  每條證據記錄都寫明改了什麼、誰查證過，以及換個任務或模型後提升還在不在。<br>
-  另附論文、程式碼庫和實務筆記，幫你搭自己的迴圈：多個代理、沙箱、審查者和人工把關。
+  <b>聲稱能自我改進的 AI 代理，常常帶著亮眼的數字。本清單用同一套問題檢視每一則主張。</b><br>
+  每條證據記錄都寫明改了什麼、誰查證過，以及離開調校用的任務後，提升還在不在。<br>
+  另附論文、程式碼庫和文章，幫你打造自己的迴圈：執行者、沙箱、評測、審查者和人工把關。
 </p>
 <!-- /pitch -->
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
-  <a href="https://orangejustin.github.io/awesome-rsi-receipts/"><img src="https://img.shields.io/badge/website-live-4f46e5" alt="網站"></a>
-  <a href="https://github.com/orangejustin/awesome-rsi-receipts/stargazers"><img src="https://img.shields.io/github/stars/orangejustin/awesome-rsi-receipts?label=stars&color=f97316" alt="GitHub 星標"></a>
-  <a href="https://github.com/orangejustin/awesome-rsi-receipts/commits/main"><img src="https://img.shields.io/github/last-commit/orangejustin/awesome-rsi-receipts?label=updated&color=10b981" alt="最近更新"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-14151a" alt="授權：MIT"></a>
-  <br>
+  <a href="https://orangejustin.github.io/awesome-rsi-receipts/"><img src="https://img.shields.io/badge/website-live-111111" alt="網站"></a>
   <a href="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml"><img src="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml/badge.svg" alt="驗證"></a>
   <a href="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml"><img src="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml/badge.svg" alt="連結檢查"></a>
-  <a href="#readme"><img src="https://img.shields.io/badge/lang-EN%20%C2%B7%20%E7%AE%80%E4%BD%93%20%C2%B7%20%E7%B9%81%E9%AB%94-0e9fd8" alt="英文、簡體中文、繁體中文"></a>
-  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-d43dd0" alt="歡迎 PR"></a>
+  <a href="https://github.com/orangejustin/awesome-rsi-receipts/stargazers"><img src="https://img.shields.io/github/stars/orangejustin/awesome-rsi-receipts?label=stars&color=111111" alt="GitHub 星星數"></a>
+  <a href="https://github.com/orangejustin/awesome-rsi-receipts/commits/main"><img src="https://img.shields.io/github/last-commit/orangejustin/awesome-rsi-receipts?label=updated&color=111111" alt="最近更新"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111111" alt="授權：MIT"></a>
 </p>
-
-<h3 align="center">
-  <a href="https://orangejustin.github.io/awesome-rsi-receipts/">網站</a> ·
-  <a href="#receipts">證據記錄</a> ·
-  <a href="#sources">資料來源</a> ·
-  <a href="#build-a-loop-who-does-what">搭一個迴圈</a> ·
-  <a href="#make-your-own-receipt">自己做證據記錄</a> ·
-  <a href="CONTRIBUTING.md">參與貢獻</a>
-</h3>
-
-<p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <b>繁體中文</b></p>
 
 <p align="center"><sub><!-- counts -->16 條證據記錄 · 86 篇論文 · 10 個程式碼庫 · 21 篇文章 · 2 則貼文<!-- /counts --> · <a href="#how-entries-are-chosen">收錄標準</a></sub></p>
 
+<p align="center">
+  <b><a href="https://orangejustin.github.io/awesome-rsi-receipts/">網站</a></b> &nbsp;·&nbsp;
+  <b><a href="#start-here">從這裡開始</a></b> &nbsp;·&nbsp;
+  <b><a href="#receipts">證據記錄</a></b> &nbsp;·&nbsp;
+  <b><a href="#sources">資料來源</a></b> &nbsp;·&nbsp;
+  <b><a href="#build-a-loop-who-does-what">搭一個迴圈</a></b> &nbsp;·&nbsp;
+  <b><a href="CONTRIBUTING.md">參與貢獻</a></b>
+  <br>
+  <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <b>繁體中文</b>
+</p>
+
 [一個調校後的執行框架（harness）](receipts/flashrsi-gepa.md)在原測試集上提高了 **12.34 分**，換到一個遷移測試集提高了 **10.83 分**，換到另一個卻下降了 **14.00 分**。[一個自我改進的代理](receipts/darwin-godel-machine.md)把通過率從 20% 提高到了 50%，但測的是 500 道題中的 200 道。[一個改進程式](receipts/stop.md)用強模型時越改越好，換成弱模型卻越改越差。這些結果都是真的，但只看標題，很容易讀出不一樣的結論。
 
-本清單收集 AI 代理「遞迴自我改進」（RSI）主張背後的證據，並用同一套問題逐一核對。它不是排行榜，也不執行任何代理。
+本清單收集 AI 代理「遞迴自我改進」（RSI）主張背後的證據。它不是排行榜，也不執行任何代理。
 
 <table>
   <tr>
