@@ -17,12 +17,12 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
-  <a href="https://orangejustin.github.io/awesome-rsi-receipts/"><img src="https://img.shields.io/badge/website-live-111111" alt="網站"></a>
+  <a href="https://orangejustin.github.io/awesome-rsi-receipts/"><img src="https://img.shields.io/badge/website-live-e8e2d6?labelColor=5e5c56" alt="網站"></a>
   <a href="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml"><img src="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml/badge.svg" alt="驗證"></a>
   <a href="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml"><img src="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml/badge.svg" alt="連結檢查"></a>
-  <a href="https://github.com/orangejustin/awesome-rsi-receipts/stargazers"><img src="https://img.shields.io/github/stars/orangejustin/awesome-rsi-receipts?label=stars&color=111111" alt="GitHub 星星數"></a>
-  <a href="https://github.com/orangejustin/awesome-rsi-receipts/commits/main"><img src="https://img.shields.io/github/last-commit/orangejustin/awesome-rsi-receipts?label=updated&color=111111" alt="最近更新"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111111" alt="授權：MIT"></a>
+  <a href="https://github.com/orangejustin/awesome-rsi-receipts/stargazers"><img src="https://img.shields.io/github/stars/orangejustin/awesome-rsi-receipts?label=stars&color=e8e2d6&labelColor=5e5c56" alt="GitHub 星星數"></a>
+  <a href="https://github.com/orangejustin/awesome-rsi-receipts/commits/main"><img src="https://img.shields.io/github/last-commit/orangejustin/awesome-rsi-receipts?label=updated&color=e8e2d6&labelColor=5e5c56" alt="最近更新"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-e8e2d6?labelColor=5e5c56" alt="授權：MIT"></a>
 </p>
 
 <p align="center"><sub><!-- counts -->16 條證據記錄 · 86 篇論文 · 10 個程式碼庫 · 21 篇文章 · 2 則貼文<!-- /counts --> · <a href="#how-entries-are-chosen">收錄標準</a></sub></p>
