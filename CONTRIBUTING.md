@@ -23,6 +23,15 @@ The generator updates the English tables only. When changing a receipt or a sour
 
 Add one line to the fitting section of the README: what it is, then where its evidence stops. If you cannot say where it stops, it is not ready to list. Popularity is not a reason to include something.
 
+Each line also has to clear a few checks:
+
+- **Papers:** link a versioned arXiv URL (`.../abs/2611.12345v2`), and read the paper, not only the abstract, before you write the line.
+- **Repositories:** the repo needs a license file and some sign that it works beyond its authors: three months of history, or use by someone else. Pin links into a repo to a commit.
+- **Posts and articles:** link the author's own post, not a repost or summary, and only quote a figure you read in it. A post with no checkable claim is not ready to list.
+- **Chinese pages:** add the same line to `README.zh-CN.md` and `README.zh-TW.md`, under the same heading.
+
+Stars and follower counts do not count as evidence.
+
 ## Ground rules
 
 Only include material you may publish. Never submit API keys, private traces or copyrighted datasets. Label synthetic examples as synthetic. Disclose any connection you have to work you add.
