@@ -33,11 +33,10 @@
   <a href="#sources">資料來源</a> ·
   <a href="#build-a-loop-who-does-what">搭一個迴圈</a> ·
   <a href="#make-your-own-receipt">自己做證據記錄</a> ·
-  <a href="CONTRIBUTING.md">參與貢獻</a> ·
-  <a href="README.md">English</a> ·
-  <a href="README.zh-CN.md">简体中文</a> ·
-  <b>繁體中文</b>
+  <a href="CONTRIBUTING.md">參與貢獻</a>
 </h3>
+
+<p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <b>繁體中文</b></p>
 
 <p align="center"><sub><!-- counts -->16 條證據記錄 · 86 篇論文 · 10 個程式碼庫 · 21 篇文章 · 2 則貼文<!-- /counts --> · <a href="#how-entries-are-chosen">收錄標準</a></sub></p>
 

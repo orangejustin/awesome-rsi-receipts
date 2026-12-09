@@ -33,11 +33,10 @@
   <a href="#sources">Sources</a> ·
   <a href="#build-a-loop-who-does-what">Build a loop</a> ·
   <a href="#make-your-own-receipt">Make a receipt</a> ·
-  <a href="CONTRIBUTING.md">Contribute</a> ·
-  <b>English</b> ·
-  <a href="README.zh-CN.md">简体中文</a> ·
-  <a href="README.zh-TW.md">繁體中文</a>
+  <a href="CONTRIBUTING.md">Contribute</a>
 </h3>
+
+<p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p align="center"><sub><!-- counts -->16 receipts · 86 papers · 10 repositories · 21 articles · 2 posts<!-- /counts --> · <a href="#how-entries-are-chosen">how entries are chosen</a></sub></p>
 

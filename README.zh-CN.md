@@ -33,11 +33,10 @@
   <a href="#sources">资料来源</a> ·
   <a href="#build-a-loop-who-does-what">搭一个循环</a> ·
   <a href="#make-your-own-receipt">自己做证据记录</a> ·
-  <a href="CONTRIBUTING.md">参与贡献</a> ·
-  <a href="README.md">English</a> ·
-  <b>简体中文</b> ·
-  <a href="README.zh-TW.md">繁體中文</a>
+  <a href="CONTRIBUTING.md">参与贡献</a>
 </h3>
+
+<p align="center"><a href="README.md">English</a> · <b>简体中文</b> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p align="center"><sub><!-- counts -->16 条证据记录 · 86 篇论文 · 10 个代码库 · 21 篇文章 · 2 条帖子<!-- /counts --> · <a href="#how-entries-are-chosen">收录标准</a></sub></p>
 
