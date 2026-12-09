@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Awesome RSI Receipts logo">
   <defs>
-    <linearGradient id="rl-tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eceef5"/></linearGradient>
-    <linearGradient id="rl-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#312e81"/></linearGradient>
-    <linearGradient id="rl-loop" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#f97316"/></linearGradient>
+    <linearGradient id="rl-tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfaf6"/><stop offset="1" stop-color="#f1ede3"/></linearGradient>
+    <linearGradient id="rl-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4843"/><stop offset="1" stop-color="#2e2d2a"/></linearGradient>
+    <linearGradient id="rl-loop" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#d6957b"/><stop offset="1" stop-color="#b86a4a"/></linearGradient>
   </defs>
-  <rect x="6" y="6" width="244" height="244" rx="58" fill="url(#rl-tile)" stroke="#dfe2ea" stroke-width="2"/>
+  <rect x="6" y="6" width="244" height="244" rx="58" fill="url(#rl-tile)" stroke="#e3ded2" stroke-width="2"/>
   <path d="M48.3 174.0 A92 92 0 1 1 213.3 162.5" fill="none" stroke="url(#rl-loop)" stroke-width="15" stroke-linecap="round"/>
-  <path d="M238.5 150.2 L213.3 162.5 L203.7 136.2" fill="none" stroke="#f97316" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M238.5 150.2 L213.3 162.5 L203.7 136.2" fill="none" stroke="#b86a4a" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M94 78 Q94 68 104 68 L152 68 Q162 68 162 78 L162 180 L155.2 171 L148.4 180 L141.6 171 L134.8 180 L128.0 171 L121.2 180 L114.4 171 L107.6 180 L100.8 171 L94.0 180 Z" fill="url(#rl-paper)"/>
-  <g stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".92">
+  <g stroke="#fbfaf6" stroke-width="7" stroke-linecap="round" opacity=".92">
     <path d="M108 92h40"/><path d="M108 110h40"/><path d="M108 128h24"/>
   </g>
-  <circle cx="160" cy="166" r="22" fill="#10b981" stroke="#ffffff" stroke-width="5"/>
+  <circle cx="160" cy="166" r="22" fill="#7d9163" stroke="#ffffff" stroke-width="5"/>
   <path d="M150 166l7 7 13-14" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
