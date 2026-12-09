@@ -19,7 +19,7 @@
 
 [一个调优后的运行框架（harness）](receipts/flashrsi-gepa.md)在原测试集上提高了 **12.34 分**，换到一个迁移测试集提高了 **10.83 分**，换到另一个却下降了 **14.00 分**。[一个自我改进的智能体](receipts/darwin-godel-machine.md)把通过率从 20% 提高到了 50%，但测的是 500 道题中的 200 道。[一个改进程序](receipts/stop.md)用强模型时越改越好，换成弱模型却越改越差。这些结果都是真的，但只看标题，很容易读出不一样的结论。
 
-这里收集了 AI 智能体「递归自我改进」（RSI）主张背后的证据，并用同一套问题逐一核对。这里不是排行榜，也不会运行任何智能体。
+本清单收集 AI 智能体「递归自我改进」（RSI）主张背后的证据，并用同一套问题逐一核对。它不是排行榜，也不运行任何智能体。
 
 <table>
   <tr>
@@ -75,6 +75,7 @@ python3 compare.py examples/library-search.json
 
 | 想弄明白 | 先读 |
 | --- | --- |
+| 怎么用多个智能体搭一个循环 | [搭一个循环：谁负责什么](#build-a-loop-who-does-what)，再看[编排多个智能体](#orchestrating-several-agents) |
 | 为什么一个亮眼的自我改进数字未必站得住 | [Darwin Gödel Machine](receipts/darwin-godel-machine.md) 的证据记录，再看 [ADAS](receipts/adas.md) |
 | 改进程序本身到底有没有变强 | [STOP](receipts/stop.md)，再看[外部团队对 Hyperagents 的复跑](receipts/hyperagents-rerun.md) |
 | 多个智能体之间怎么分工 | Anthropic 的[多智能体研究系统](https://www.anthropic.com/engineering/multi-agent-research-system)，再看 [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893v1) |
@@ -86,7 +87,7 @@ python3 compare.py examples/library-search.json
 
 ## 最近更新
 
-- **2026-12-09** · [#2](https://github.com/orangejustin/awesome-rsi-receipts/pull/2)：新增 47 条资料；新增六个小节，讲多个智能体组成的自我改进循环怎么跑（编排、沙箱、审查与测试、自己写评测、什么时候由人决定、一个还是多个）；新增一条证据记录，记录外部团队对 Hyperagents 消融实验的复跑；新增一张分工图，说明循环里谁负责什么；上线网站。
+- **2026-12-09** · [#2](https://github.com/orangejustin/awesome-rsi-receipts/pull/2)：新增 47 条资料；新增六个小节，讲多个智能体组成的自我改进循环怎么跑（编排、沙箱、审查与测试、自己写评测、什么时候由人决定、一个还是多个）；新增一条证据记录，记录外部团队对 Hyperagents 消融实验的复跑；新增一张分工图和一个最小可用的循环，说明循环里谁负责什么；重做首页；上线网站。
 - **2026-11-22** · [#1](https://github.com/orangejustin/awesome-rsi-receipts/pull/1)：发布 15 条证据记录、按问题分组的资料来源，以及保证内容可靠的检查脚本。
 
 <a name="what-the-receipts-show"></a>
@@ -94,8 +95,8 @@ python3 compare.py examples/library-search.json
 ## 证据记录说明了什么
 
 1. **大部分证据只有作者自己的报告。** 16 条证据记录里，11 条只能依据作者自己的报告。3 条有别人复跑过，1 条有人根据公开结果重新算过，只有 [AlphaEvolve](receipts/alphaevolve.md) 一条的结果任何人都能自己验证。
-2. **还没有哪项提升在所有测过的地方都成立。** 有 9 条记录在筛选改动所用的任务之外也做了测试，其中 7 条有得有失，2 条没有成立。
-3. **简单基线能解释很大一部分提升。** 在相同的搜索空间下，[简单基线就能追平甚至超过](receipts/simple-baselines.md)已发表的代码演化方法。在 Terminal-Bench 上，运行框架演化[比不过让原框架多试几次](receipts/matched-budget.md)。至于从失败中学习的笔记，[只靠「多试几次、留下得分更高的笔记」](receipts/failure-traces.md)就拿到了约 60% 的提升。
+2. **还没有哪项提升在所有测过的地方都成立。** 有 9 条记录在筛选改动所用的任务之外也做了测试，其中 7 条有得有失，2 条收益未能保持。
+3. **更简单的基线常常能解释很大一部分提升。** 在相同的搜索空间下，[简单基线就能追平甚至超过](receipts/simple-baselines.md)已发表的代码演化方法。在 Terminal-Bench 上，运行框架演化[比不过让原框架多试几次](receipts/matched-budget.md)，不过在长时程游戏里方向相反。在一项「从失败中总结笔记」的研究里，[不看失败、只是多试几次并留下得分更高的笔记](receipts/failure-traces.md)，就拿到了约 60% 的总提升；看到失败只多出 4.0 个百分点。
 4. **换别人来跑，结论就变了。** 换了模型之后，在一个竞争团队的复跑里，[ADAS](receipts/adas.md) 的平均分低于普通的思维链。[外部团队对 Hyperagents 的复跑](receipts/hyperagents-rerun.md)发现，只在提示词里加一句话，论文归功于自我改进的差距就大幅缩小。
 
 <a name="build-a-loop-who-does-what"></a>
@@ -123,13 +124,22 @@ flowchart LR
 | --- | --- | --- | --- |
 | **你** | 第一次运行之前，定好目标、预算和改动的去留标准 | 人是在打分的过程中形成评分标准的，所以标准会漂移 | [Who Validates the Validators?](https://arxiv.org/abs/2404.12272v1) |
 | **协调者** | 拆分工作、启动执行者，执行者汇报时再醒来 | Orca 的执行者即使结果很差，也会把任务报为成功 | [Orca](https://github.com/stablyai/orca)、[Symphony](https://openai.com/index/open-source-codex-orchestration-symphony) |
-| **执行者** | 动手改，每个执行者用自己的 worktree | Codex CLI 里的并行子智能体提升 1 到 5 分，成本最高到 3.8 倍 | [Claude Code agent teams](https://code.claude.com/docs/en/agent-teams)、[Parallel subagents](https://arxiv.org/abs/2611.33893v1) |
-| **沙箱** | 让测试、分数和密钥都在执行者够不着的地方 | 测试和需求说明互相矛盾时，GPT-5 在一个变体上 54.0% 的时候走了捷径 | [ImpossibleBench](https://arxiv.org/abs/2510.20270v1)、[Claude Code 沙箱](https://www.anthropic.com/engineering/claude-code-sandboxing) |
-| **测试和评测** | 在没用来调优的任务上，判断改动是否真的更好 | 沿用旧版本的校准，LLM 评审的比较误差从 3.8 分升到 19.5 分 | [Frozen Judges, Moving Agents](https://arxiv.org/abs/2609.34198v2)、[Inspect](https://github.com/UKGovernmentBEIS/inspect_ai) |
+| **执行者** | 动手改，每个执行者用自己的 worktree | Codex CLI 里的并行子智能体提升约 1 到 5 分，成本最高到 3.8 倍 | [Claude Code agent teams](https://code.claude.com/docs/en/agent-teams)、[Parallel subagents](https://arxiv.org/abs/2611.33893v1) |
+| **沙箱** | 让测试、分数和密钥都在执行者够不着的地方 | 测试和需求说明互相矛盾时，GPT-5 在其中一个变体上走捷径的比例达 54.0% | [ImpossibleBench](https://arxiv.org/abs/2510.20270v1)、[Claude Code 沙箱](https://www.anthropic.com/engineering/claude-code-sandboxing) |
+| **测试和评测** | 在没用来调优的任务上，判断改动是否真的更好 | 沿用旧版本的校准，LLM 评审的比较误差从 3.8 分升到 19.5 分 | [SAGE](https://arxiv.org/abs/2609.36043v1)、[Frozen Judges, Moving Agents](https://arxiv.org/abs/2609.34198v2)、[compare.py](compare.py) |
 | **审查者** | 找出测试漏掉的问题，不带编码智能体的上下文 | 在真实的 pull request 里，八个模型只找出人工标注问题的 15–31% | [SWE-PRBench](https://arxiv.org/abs/2603.26130v1)、[Cognition](https://cognition.com/blog/multi-agents-working) |
-| **人工把关** | 批准合并、花钱，以及一切撤销不了的操作 | 一个分类器把关，放过了 17% 真实的越权操作 | [Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode)、[HiL-Bench](https://arxiv.org/abs/2604.09408v4) |
+| **人工把关** | 批准合并、花钱，以及一切撤销不了的操作 | 一个分类器把关，放过了 17% 的真实越权操作 | [Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode)、[HiL-Bench](https://arxiv.org/abs/2604.09408v4) |
 
 哪个工具承担哪项工作，由你决定。在下面的资料里，Claude Code 和 Codex 既当主智能体也当执行者，Orca 和 Symphony 当协调者，Lauren Tan 的 [pstack](https://github.com/cursor/plugins/tree/cdc384e8db8b16cd19717e2d12ed5597c10eaeeb/pstack) 把爬山式迭代、多模型同台竞争和 swarm 模式都做成了技能。它们都没有拿出和单个智能体的对照实验。完整的证据见[编排多个智能体](#orchestrating-several-agents)到[一个智能体还是多个？](#one-agent-or-many)这几节。
+
+**最小可用的循环**
+
+1. 第一次运行之前，先写下去留标准：用哪些留出任务、跑几次、要赢多少。记下任务 ID。
+2. 留出任务和评分器放在所有执行者的 worktree 和沙箱之外。
+3. 每个执行者用自己的 worktree。协调者只看它们的汇报，不看中间过程。
+4. 在沙箱外跑测试和留出集评测，再用 `python3 compare.py before-after.json` 对比改动前后。如果改动弄坏了你说要保住的任务，就不要它。
+5. 通过的改动交给一个不和执行者共享上下文的审查者。合并、花钱和一切撤销不了的操作，由人批准。
+6. 提交改动时附上它的证据记录：任务 ID、哪些任务翻转了，以及 `sign_test_p`。
 
 <a name="receipts"></a>
 
@@ -276,7 +286,7 @@ flowchart LR
 - Anthropic · [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory)：比较可搜索的会话记录、提炼后的笔记，以及在会话间准备的笔记会带来什么变化。记得更好，不等于改得更好。
 - [WalkingLabs](https://github.com/walkinglabs/learn-harness-engineering)、[LangChain's harness anatomy](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness) 与 [Mitchell Hashimoto's adoption notes](https://mitchellh.com/writing/my-ai-adoption-journey)：构建小型运行框架时，工具、上下文和检查分别该加在哪里。内容属于教程和实践笔记。
 - Anthropic · [Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps)：在同一个应用需求上，比较“规划、生成、评估”三角色运行框架和单个智能体：前者 6 小时、200 美元，后者 20 分钟、9 美元。没有公布质量评分，作者也说负责评估的模型对模型产出偏宽松。
-- Lauren Tan（poteto，土豆姐）· [All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g)，以及关于[把审查的 token 花在验证上](https://x.com/poteto/status/2117437607940681849)和[信任倒金字塔](https://x.com/poteto/status/2111133080526495985)的帖子：把每一次重复出现的纠正变成 lint 规则、类型或测试；token 花在运行时验证和形式化验证上，而不是对抗式的审查智能体；演讲里说，后者容易纠缠细枝末节。这是一个团队的做法和自报数字，没有对照条件。
+- Lauren Tan（poteto）· [All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g)，以及关于[把审查的 token 花在验证上](https://x.com/poteto/status/2117437607940681849)和[信任倒金字塔](https://x.com/poteto/status/2111133080526495985)的帖子：把每一次重复出现的纠正变成 lint 规则、类型或测试；token 花在运行时验证和形式化验证上，而不是对抗式的审查智能体；演讲里说，后者容易纠缠细枝末节。这是一个团队的做法和自报数字，没有对照条件。
 
 <a name="orchestrating-several-agents"></a>
 
@@ -402,11 +412,12 @@ python3 compare.py my-holdout.json
 
 ## 收录标准
 
+- **范围：**声称、检验或支撑 AI 系统改进自身答案、程序、运行框架、权重或改进程序的工作，以及这类循环所依赖的评测和多智能体工具。
 - **论文**链接到带版本号的 arXiv 地址，每一行都写明论文的证据到哪里为止。
-- **代码库**要有许可证文件，也要有作者以外的人在用。没有许可证的代码库会标出来。
+- **代码库**要有作者以外的人在用。没有许可证文件的代码库，会在条目里注明。
 - **文章和帖子**链接到作者本人的原文，引用的数字和原文一致。
 - **证据记录**的数字都引自原始资料，并写明谁核验过。记录缺了某一节，或者表格和文件对不上，[检查脚本](receipts.py)都会让构建失败。
-- 热度从来不是收录的理由。链接[每周检查一次](.github/workflows/links.yml)。
+- 热度从来不是收录的理由。链接[每周检查一次](.github/workflows/links.yml)。条目最近一次通读是 2026-12-09。
 
 完整标准见[贡献指南](CONTRIBUTING.md)。
 

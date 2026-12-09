@@ -80,6 +80,15 @@ class Site(unittest.TestCase):
             self.assertEqual(got, want, f"{name}: update the counts line to {want} "
                              "(receipts, papers, repositories, articles, posts)")
 
+    def test_banner_grid_matches_the_readme_grid(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        grid = readme.split("<!-- grid -->")[1].split("<!-- /grid -->")[0]
+        want = [c.strip() for line in grid.strip().split("\n")[2:] for c in line.strip("|").split("|")[1:]]
+        want = [int(c) for c in want if c != "·"]
+        banner = (ROOT / "assets" / "banner.svg").read_text(encoding="utf-8")
+        got = [int(x) for x in re.findall(r'fill="#0f172a">(\d+)</text>', banner)]
+        self.assertEqual(got, want, "update the mini grid in assets/banner.svg to match the README grid")
+
     def test_no_external_resources(self):
         for path in [self.out / "index.html", *(self.out / "receipts").glob("*.html")]:
             html = path.read_text(encoding="utf-8")

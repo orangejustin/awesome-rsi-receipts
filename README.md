@@ -71,6 +71,7 @@ Both versions pass 2 of 4 synthetic tasks, yet one task improves and one regress
 
 | To understand | Read |
 | --- | --- |
+| How to build a loop with several agents | [Build a loop: who does what](#build-a-loop-who-does-what), then [Orchestrating several agents](#orchestrating-several-agents) |
 | Why a big self-improvement number may not hold | The [Darwin Gödel Machine](receipts/darwin-godel-machine.md) receipt, then [ADAS](receipts/adas.md) |
 | Whether the improver itself gets better | [STOP](receipts/stop.md), then the [outside rerun of Hyperagents](receipts/hyperagents-rerun.md) |
 | How to split work across several agents | Anthropic's [multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), then [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893v1) |
@@ -80,14 +81,14 @@ Both versions pass 2 of 4 synthetic tasks, yet one task improves and one regress
 
 ## What's new
 
-- **2026-12-09** · [#2](https://github.com/orangejustin/awesome-rsi-receipts/pull/2): Added 47 source entries, six sections on running a self-improvement loop with several agents (orchestration, sandboxes, reviewers and tests, your own eval, when a human decides, one agent or many), a receipt on an outside rerun of the Hyperagents ablation, a map of who does what in a loop, and a website.
+- **2026-12-09** · [#2](https://github.com/orangejustin/awesome-rsi-receipts/pull/2): Added 47 source entries, six sections on running a self-improvement loop with several agents (orchestration, sandboxes, reviewers and tests, your own eval, when a human decides, one agent or many), a receipt on an outside rerun of the Hyperagents ablation, a map of who does what in a loop with a minimal recipe, a reworked front page, and a website.
 - **2026-11-22** · [#1](https://github.com/orangejustin/awesome-rsi-receipts/pull/1): Published 15 receipts, a source list grouped by question, and checks that keep them honest.
 
 ## What the receipts show
 
 1. **Most of the evidence is the authors' own.** 11 of the 16 receipts rest on the authors' report alone. Three were rerun by someone else, one was recalculated from released outcomes, and one, [AlphaEvolve](receipts/alphaevolve.md), produced results anyone can check.
 2. **No gain has held everywhere it was tested.** Nine receipts looked beyond the tasks a change was selected on. Seven came back mixed and two did not hold.
-3. **Simple baselines explain much of the gain.** Given the same search space, [simple baselines match or beat](receipts/simple-baselines.md) published code-evolution methods. On Terminal-Bench, harness evolution [does not beat giving the unchanged harness more attempts](receipts/matched-budget.md). [Trying and keeping better-scoring notes](receipts/failure-traces.md) reached about 60% of the improvement credited to learning from failures.
+3. **Simpler baselines often explain much of the gain.** Given the same search space, [simple baselines match or beat](receipts/simple-baselines.md) published code-evolution methods. On Terminal-Bench, harness evolution [does not beat giving the unchanged harness more attempts](receipts/matched-budget.md), though in long-horizon games the direction reverses. In a study of notes learned from failures, [trying and keeping better-scoring notes without seeing the failures](receipts/failure-traces.md) reached about 60% of the total improvement; seeing the failures added 4.0 points.
 4. **Other people's runs change the picture.** With other models, [ADAS](receipts/adas.md) averaged below plain chain-of-thought in one competing group's rerun. An [outside rerun of Hyperagents](receipts/hyperagents-rerun.md) found that one added prompt sentence substantially narrows the gap the paper credited to self-improvement.
 
 ## Build a loop: who does what
@@ -113,13 +114,22 @@ flowchart LR
 | --- | --- | --- | --- |
 | **You** | Set the goal, the budget and the rule for keeping a change, before the first run | People form their grading criteria by grading, so the criteria drift | [Who Validates the Validators?](https://arxiv.org/abs/2404.12272v1) |
 | **Orchestrator** | Split the work, start workers, wake when one reports | Orca's workers report finished work as succeeded even when the results are bad | [Orca](https://github.com/stablyai/orca), [Symphony](https://openai.com/index/open-source-codex-orchestration-symphony) |
-| **Workers** | Make the changes, each in its own worktree | Parallel subagents in Codex CLI gained 1 to 5 points at up to 3.8 times the cost | [Claude Code agent teams](https://code.claude.com/docs/en/agent-teams), [Parallel subagents](https://arxiv.org/abs/2611.33893v1) |
+| **Workers** | Make the changes, each in its own worktree | Parallel subagents in Codex CLI gained about 1 to 5 points at up to 3.8 times the cost | [Claude Code agent teams](https://code.claude.com/docs/en/agent-teams), [Parallel subagents](https://arxiv.org/abs/2611.33893v1) |
 | **Sandbox** | Keep tests, scores and secrets out of the workers' reach | When the tests contradicted the spec, GPT-5 took a shortcut 54.0% of the time on one variant | [ImpossibleBench](https://arxiv.org/abs/2510.20270v1), [Claude Code sandboxing](https://www.anthropic.com/engineering/claude-code-sandboxing) |
-| **Tests and eval** | Decide whether a change is better, on tasks it was not tuned on | Reusing an older version's calibration raised an LLM judge's comparison error from 3.8 to 19.5 points | [Frozen Judges, Moving Agents](https://arxiv.org/abs/2609.34198v2), [Inspect](https://github.com/UKGovernmentBEIS/inspect_ai) |
+| **Tests and eval** | Decide whether a change is better, on tasks it was not tuned on | Reusing an older version's calibration raised an LLM judge's comparison error from 3.8 to 19.5 points | [SAGE](https://arxiv.org/abs/2609.36043v1), [Frozen Judges, Moving Agents](https://arxiv.org/abs/2609.34198v2), [compare.py](compare.py) |
 | **Reviewer** | Catch what the tests miss, without the coding agent's context | Eight models found 15–31% of the issues people flagged in real pull requests | [SWE-PRBench](https://arxiv.org/abs/2603.26130v1), [Cognition](https://cognition.com/blog/multi-agents-working) |
 | **Human gate** | Approve merges, spending and anything that cannot be undone | A classifier gate let 17% of real overeager actions through | [Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode), [HiL-Bench](https://arxiv.org/abs/2604.09408v4) |
 
 Which tool takes which job is your call. In the sources below, Claude Code and Codex appear as leads and workers, Orca and Symphony as orchestrators, and Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/cdc384e8db8b16cd19717e2d12ed5597c10eaeeb/pstack) packs a hill-climb loop, an arena of models and a swarm mode into skills. None of them reports a controlled comparison against a single agent. The sections from [Orchestrating several agents](#orchestrating-several-agents) to [One agent or many?](#one-agent-or-many) list the full evidence.
+
+**A minimal loop**
+
+1. Before the first run, write down the keep rule: which held-out tasks, how many runs, what margin. Record the task IDs.
+2. Keep the held-out tasks and the graders outside every worker's worktree and sandbox.
+3. Give each worker its own worktree. The orchestrator reads their reports, not their scratch work.
+4. Run the tests and the held-out eval outside the sandbox, then compare before and after with `python3 compare.py before-after.json`. Reject the change if it breaks a task you said you would protect.
+5. Send what passes to a reviewer that shares no context with the workers. A person approves merges, spending and anything that cannot be undone.
+6. Commit the change with its receipt: the task IDs, which tasks flipped, and `sign_test_p`.
 
 ## Receipts
 
@@ -348,11 +358,12 @@ The output lists the tasks that were gained and regressed, and `sign_test_p`: ho
 
 ## How entries are chosen
 
+- **Scope:** work that claims, tests or enables an AI system improving its own answer, program, harness, weights or improver, plus the evaluation and multi-agent tooling such loops run on.
 - **Papers** link a versioned arXiv URL, and each line says where the paper's evidence stops.
-- **Repositories** need a license file and some use beyond their authors. A repository without a license is marked as such.
+- **Repositories** need some use beyond their authors. One with no license file says so on its line.
 - **Articles and posts** link the author's own text, and any figure is quoted as written there.
 - **Receipts** quote their numbers from the source and say who checked them. The [checks](receipts.py) fail the build when a receipt is missing a section or the tables drift from the files.
-- Popularity is never the reason to list something. Links are checked [every week](.github/workflows/links.yml).
+- Popularity is never the reason to list something. Links are checked [every week](.github/workflows/links.yml). Entries were last read on 2026-12-09.
 
 The full bar is in the [contribution guide](CONTRIBUTING.md).
 
