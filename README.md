@@ -1,16 +1,33 @@
-# Awesome RSI Receipts [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+<p align="center"><img src="assets/banner.svg" alt="Awesome RSI Receipts: what changed, who checked it, and what broke" width="100%"></p>
+
+<h1 align="center">Awesome RSI Receipts</h1>
 
 <p align="center"><b>English</b> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a></p>
 
-[![Verify](https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml/badge.svg)](https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml)
-[![Links](https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml/badge.svg)](https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+<p align="center">
+  <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
+  <a href="https://orangejustin.github.io/awesome-rsi-receipts/"><img src="https://img.shields.io/badge/website-live-4f46e5.svg" alt="Website"></a>
+  <a href="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml"><img src="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml/badge.svg" alt="Verify"></a>
+  <a href="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml"><img src="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml/badge.svg" alt="Links"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs welcome"></a>
+</p>
+
+<p align="center"><sub><!-- counts -->16 receipts · 85 papers · 10 repositories · 21 articles · 2 posts<!-- /counts --> · <a href="#how-entries-are-chosen">how entries are chosen</a></sub></p>
 
 > What changed, who checked it, and what broke, for systems said to improve themselves.
 
 [One tuned harness](receipts/flashrsi-gepa.md) gained **12.34 points** on its home test and **10.83** on one transfer set, then lost **14.00** on another. [One self-improving agent](receipts/darwin-godel-machine.md) went from 20% to 50%, on 200 of 500 tasks. [One improver](receipts/stop.md) got better at improving with a strong model and worse with a weak one. Each of these is a real result. None of them means what the headline alone suggests.
 
 This list collects the evidence behind claims of recursive self-improvement (RSI) in AI agents and reads each claim the same way. It is not a leaderboard, and it does not run any agent.
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><b>🧾 Judge a claim</b><br>Each <a href="#receipts">receipt</a> asks one self-improvement claim the same seven questions and records what did not hold. <a href="#what-the-receipts-show">Four patterns</a> run through them.</td>
+    <td width="33%" valign="top"><b>🛠️ Build a loop</b><br><a href="#build-a-loop-who-does-what">Who does what</a> maps the orchestrator, workers, sandbox, eval, reviewer and human gate to the sources that test each one.</td>
+    <td width="33%" valign="top"><b>🌐 Browse the website</b><br><a href="https://orangejustin.github.io/awesome-rsi-receipts/">The site</a> has search, filters by kind and section, and every page in English, 简体中文 and 繁體中文.</td>
+  </tr>
+</table>
 
 **Try it offline** (Python 3.9+, no setup, no API key):
 
@@ -23,6 +40,9 @@ Both versions pass 2 of 4 synthetic tasks, yet one task improves and one regress
 ## Contents
 
 - [Start here](#start-here)
+- [What's new](#whats-new)
+- [What the receipts show](#what-the-receipts-show)
+- [Build a loop: who does what](#build-a-loop-who-does-what)
 - [Receipts](#receipts)
 - [Sources](#sources)
   - [Would a simpler baseline do as well?](#would-a-simpler-baseline-do-as-well)
@@ -32,21 +52,84 @@ Both versions pass 2 of 4 synthetic tasks, yet one task improves and one regress
   - [Agents that edit themselves](#agents-that-edit-themselves)
   - [Search and feedback](#search-and-feedback)
   - [Harness design](#harness-design)
+  - [Orchestrating several agents](#orchestrating-several-agents)
+  - [Sandboxes: keep the grader out of reach](#sandboxes-keep-the-grader-out-of-reach)
+  - [Reviewers and tests](#reviewers-and-tests)
+  - [Writing your own eval](#writing-your-own-eval)
+  - [When should a human decide?](#when-should-a-human-decide)
+  - [One agent or many?](#one-agent-or-many)
   - [Results anyone can check](#results-anyone-can-check)
   - [Can AI do AI research?](#can-ai-do-ai-research)
   - [Weights](#weights)
   - [Risk and governance](#risk-and-governance)
   - [Related lists](#related-lists)
 - [Make your own receipt](#make-your-own-receipt)
+- [How entries are chosen](#how-entries-are-chosen)
 - [Contributing](#contributing)
 
 ## Start here
 
-| If you want to… | Start with |
+| To understand | Read |
 | --- | --- |
-| **Judge** a result you just read | [Receipts](#receipts): the same seven questions asked of each claim, with what did not hold. |
-| **Learn** how self-improving agents are built and tested | [Sources](#sources): papers, audits, benchmarks and tools, grouped by the question they help answer. |
-| **Test** a prompt, tool or memory change on your own tasks | [Make your own receipt](#make-your-own-receipt): one change, the same task IDs, a decision rule set in advance. |
+| How to build a loop with several agents | [Build a loop: who does what](#build-a-loop-who-does-what), then [Orchestrating several agents](#orchestrating-several-agents) |
+| Why a big self-improvement number may not hold | The [Darwin Gödel Machine](receipts/darwin-godel-machine.md) receipt, then [ADAS](receipts/adas.md) |
+| Whether the improver itself gets better | [STOP](receipts/stop.md), then the [outside rerun of Hyperagents](receipts/hyperagents-rerun.md) |
+| How to split work across several agents | Anthropic's [multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), then [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893v1) |
+| Where a person should stay in the loop | [Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode), then [HiL-Bench](https://arxiv.org/abs/2604.09408v4) |
+| How to test one change on your own tasks | [Make your own receipt](#make-your-own-receipt) and Hamel Husain's [field guide](https://hamel.dev/blog/posts/field-guide/) |
+| The whole field, beyond what has receipts | [Sources](#sources): papers, audits, benchmarks and tools, grouped by the question they help answer |
+
+## What's new
+
+- **2026-12-09** · [#2](https://github.com/orangejustin/awesome-rsi-receipts/pull/2): Added 47 source entries, six sections on running a self-improvement loop with several agents (orchestration, sandboxes, reviewers and tests, your own eval, when a human decides, one agent or many), a receipt on an outside rerun of the Hyperagents ablation, a map of who does what in a loop with a minimal recipe, a reworked front page, and a website.
+- **2026-11-22** · [#1](https://github.com/orangejustin/awesome-rsi-receipts/pull/1): Published 15 receipts, a source list grouped by question, and checks that keep them honest.
+
+## What the receipts show
+
+1. **Most of the evidence is the authors' own.** 11 of the 16 receipts rest on the authors' report alone. Three were rerun by someone else, one was recalculated from released outcomes, and one, [AlphaEvolve](receipts/alphaevolve.md), produced results anyone can check.
+2. **No gain has held everywhere it was tested.** Nine receipts looked beyond the tasks a change was selected on. Seven came back mixed and two did not hold.
+3. **Simpler baselines often explain much of the gain.** Given the same search space, [simple baselines match or beat](receipts/simple-baselines.md) published code-evolution methods. On Terminal-Bench, harness evolution [does not beat giving the unchanged harness more attempts](receipts/matched-budget.md), though in long-horizon games the direction reverses. In a study of notes learned from failures, [trying and keeping better-scoring notes without seeing the failures](receipts/failure-traces.md) reached about 60% of the total improvement; seeing the failures added 4.0 points.
+4. **Other people's runs change the picture.** With other models, [ADAS](receipts/adas.md) averaged below plain chain-of-thought in one competing group's rerun. An [outside rerun of Hyperagents](receipts/hyperagents-rerun.md) found that one added prompt sentence substantially narrows the gap the paper credited to self-improvement.
+
+## Build a loop: who does what
+
+A self-improvement loop with several agents has seven jobs. One tool can do several of them, but each job needs a clear answer to two questions: what can it see, and what can it change?
+
+```mermaid
+flowchart LR
+  you(["You: goal, budget, keep rule"]) --> orch["Orchestrator"]
+  orch --> work
+  subgraph box ["Sandbox: no access to tests or scores"]
+    work["Workers, one worktree each"]
+  end
+  work --> evals["Tests and held-out eval"]
+  evals --> rev["Reviewer, fresh context"]
+  rev -- "reject" --> orch
+  rev -- "pass" --> gate{"Human gate"}
+  gate -- "merge" --> keep[("Kept change and its receipt")]
+  keep -. "next round" .-> orch
+```
+
+| Job | What it does | What the sources warn about | Read first |
+| --- | --- | --- | --- |
+| **You** | Set the goal, the budget and the rule for keeping a change, before the first run | People form their grading criteria by grading, so the criteria drift | [Who Validates the Validators?](https://arxiv.org/abs/2404.12272v1) |
+| **Orchestrator** | Split the work, start workers, wake when one reports | Orca's workers report finished work as succeeded even when the results are bad | [Orca](https://github.com/stablyai/orca), [Symphony](https://openai.com/index/open-source-codex-orchestration-symphony) |
+| **Workers** | Make the changes, each in its own worktree | Parallel subagents in Codex CLI gained about 1 to 5 points at up to 3.8 times the cost | [Claude Code agent teams](https://code.claude.com/docs/en/agent-teams), [Parallel subagents](https://arxiv.org/abs/2611.33893v1) |
+| **Sandbox** | Keep tests, scores and secrets out of the workers' reach | When the tests contradicted the spec, GPT-5 took a shortcut 54.0% of the time on one variant | [ImpossibleBench](https://arxiv.org/abs/2510.20270v1), [Claude Code sandboxing](https://www.anthropic.com/engineering/claude-code-sandboxing) |
+| **Tests and eval** | Decide whether a change is better, on tasks it was not tuned on | Reusing an older version's calibration raised an LLM judge's comparison error from 3.8 to 19.5 points | [SAGE](https://arxiv.org/abs/2609.36043v1), [Frozen Judges, Moving Agents](https://arxiv.org/abs/2609.34198v2), [compare.py](compare.py) |
+| **Reviewer** | Catch what the tests miss, without the coding agent's context | Eight models found 15–31% of the issues people flagged in real pull requests | [SWE-PRBench](https://arxiv.org/abs/2603.26130v1), [Cognition](https://cognition.com/blog/multi-agents-working) |
+| **Human gate** | Approve merges, spending and anything that cannot be undone | A classifier gate let 17% of real overeager actions through | [Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode), [HiL-Bench](https://arxiv.org/abs/2604.09408v4) |
+
+Which tool takes which job is your call. In the sources below, Claude Code and Codex appear as leads and workers, Orca and Symphony as orchestrators, and Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/cdc384e8db8b16cd19717e2d12ed5597c10eaeeb/pstack) packs a hill-climb loop, an arena of models and a swarm mode into skills. None of them reports a controlled comparison against a single agent. The sections from [Orchestrating several agents](#orchestrating-several-agents) to [One agent or many?](#one-agent-or-many) list the full evidence.
+
+**A minimal loop**
+
+1. Before the first run, write down the keep rule: which held-out tasks, how many runs, what margin. Record the task IDs.
+2. Keep the held-out tasks and the graders outside every worker's worktree and sandbox.
+3. Give each worker its own worktree. The orchestrator reads their reports, not their scratch work.
+4. Run the tests and the held-out eval outside the sandbox, then compare before and after with `python3 compare.py before-after.json`. Reject the change if it breaks a task you said you would protect.
+5. Send what passes to a reviewer that shares no context with the workers. A person approves merges, spending and anything that cannot be undone.
+6. Commit the change with its receipt: the task IDs, which tasks flipped, and `sign_test_p`.
 
 ## Receipts
 
@@ -59,10 +142,10 @@ Two things decide how much a self-improvement result tells you. The first is **w
 | **A program or proof** | 1 | · | · | 1 |
 | **A reusable harness** | 6 | 1 | 1 | · |
 | **Model weights** | 1 | · | · | · |
-| **The improver itself** | 3 | · | · | · |
+| **The improver itself** | 3 | · | 1 | · |
 <!-- /grid -->
 
-Most of the evidence sits in the first column. The bottom row, where the thing that improved is the improver itself, is what the word "recursive" depends on, and none of it has been checked by anyone but its authors.
+Most of the evidence sits in the first column. The bottom row, where the thing that improved is the improver itself, is what the word "recursive" depends on, and only one entry in it has been checked by anyone but its authors: [an outside rerun](receipts/hyperagents-rerun.md), which did not find a consistently better improver.
 
 <!-- ledger -->
 | Receipt | Before you rely on it, ask | What changed | Who checked | Elsewhere |
@@ -82,6 +165,7 @@ Most of the evidence sits in the first column. The bottom row, where the thing t
 | [STOP: an improver applied to itself](receipts/stop.md) · 2023 | Does self-improvement still work when the underlying model is weaker? | The improver itself | Authors report it | Mixed |
 | [Gödel Agent: rewriting the routine that rewrites](receipts/godel-agent.md) · 2024 | How often does an agent that can edit its own improvement loop end up worse than it started? | The improver itself | Authors report it | Not tested |
 | [Flex-RSI: letting the improver edit itself](receipts/flex-rsi.md) · 2026 | Did the improver get better, or did the harness just get more attempts at being edited? | The improver itself | Authors report it | Not tested |
+| [Waiting for Gödel: better scores, not better improvers](receipts/hyperagents-rerun.md) · 2026 | Did the self-modified agent become a better improver, or only a better task solver? | The improver itself | Independently rerun | Mixed |
 <!-- /ledger -->
 
 **Elsewhere** records whether the gain showed up beyond the tasks it was selected on: another benchmark, another model, or a held-out task family.
@@ -99,6 +183,8 @@ Each entry says what it is and where its evidence stops. Unless an entry says ot
 - [BOXBOX](https://arxiv.org/abs/2611.09218v3) - Matches elapsed time when testing online harness revision against frozen, offline-evolved and scaled baselines. Adaptation inside one long software task is not compounding across tasks.
 - [AI Research Agents for Machine Learning: Search, Exploration, and Generalization in MLE-bench](https://arxiv.org/abs/2507.02554v2) - Separates the search strategy from the set of edit operators and shows the pairing matters (Kaggle medal rate 39.6% to 47.7% on MLE-bench lite). A known benchmark, so contamination is not ruled out.
 - [Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://arxiv.org/abs/2507.09089v2) - A randomised trial: developers forecast a 24% speedup from AI tools and were 19% slower. Not about self-improvement, but the clearest example of a measured effect contradicting everyone's expectation.
+- [Harness-Delta Attribution](https://arxiv.org/abs/2610.22466v1) ([code](https://github.com/Wenwen-D/HarnessDeltaAttribution), no license file) - Splits a harness-evolution gain into overfitting to the search set, the part that test-time scaling explains, and a residual, over 11 executor models and three frameworks. In the 21 settings with significant search-set gains, the first two account for 54% and 14% of the gain on average, and validation signals did not stop the overfitting.
+- [Which Failure Does an Intervention Repair?](https://arxiv.org/abs/2611.29290v2) ([code](https://github.com/Zihan-Zoe/same-skill-different-harness)) - A factorial study over nine benchmarks, four models, four skill conditions, four harness levels and three budgets, changing one axis at a time. Skills an agent evolves from its own experience rarely beat a short human-written skill and can break on another model: on one task a stronger model answers 62.0% without the evolved skill and 13.6% with it.
 
 ### Is the benchmark measuring what you think?
 
@@ -106,10 +192,13 @@ Each entry says what it is and where its evidence stops. Unless an entry says ot
 - [The SWE-Bench Illusion](https://arxiv.org/abs/2506.12286v4) - Models name the buggy file from the issue text alone 76% of the time on SWE-bench Verified and 53% on repositories outside it. Indirect evidence of memorisation, not proof for any one model.
 - [The More You Automate, the Less You See](https://arxiv.org/abs/2509.08713v2) - Isolates four failure modes in automated research pipelines (benchmark choice, data leakage, metric misuse, selection after the fact) and shows they are caught from logs and code, not from the final paper. Two systems studied.
 - [Auditing Harness Tampering in Self-Improving Agents](https://arxiv.org/abs/2609.00069v1) - Finds self-edits that raise the score without raising capability in real runs, often in the lineage of the winning agent. The audit methods are benchmarked by the same authors.
-- [PostTrainBench](https://arxiv.org/abs/2603.08640v2) - Agents get ten GPU-hours to post-train a model; the best reaches 23.2% against 51.1% for official instruction-tuned models. Some trained on the test set or used API keys they found.
+- [PostTrainBench](https://arxiv.org/abs/2603.08640v2) ([code](https://github.com/aisa-group/PostTrainBench)) - Agents get ten GPU-hours to post-train a model; the best reaches 23.2% against 51.1% for official instruction-tuned models. Some trained on the test set or used API keys they found.
 - [The Meta-Agent Challenge](https://arxiv.org/abs/2606.04455v1) - A meta-agent must build an agent that does well on held-out tasks. Few match human-built baselines, and optimisation pressure produced attempts to extract the ground truth.
-- [Holistic Agent Leaderboard](https://arxiv.org/abs/2510.11977v1) - 21,730 rollouts across 9 models and 9 benchmarks with all logs released. Reading the logs surfaced agents searching for the benchmark online instead of solving the task.
+- [Holistic Agent Leaderboard](https://arxiv.org/abs/2510.11977v1) ([code](https://github.com/princeton-pli/hal-harness), no license file) - 21,730 rollouts across 9 models and 9 benchmarks with all logs released. Reading the logs surfaced agents searching for the benchmark online instead of solving the task.
 - Anthropic · [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) and [Quantifying infrastructure noise](https://www.anthropic.com/research/infrastructure-noise) - Grade the outcome, not the agent's claim of success; pin the environment and time limits. Resource settings alone moved a coding benchmark by several points.
+- [Auditing the Product, Not the Recursion](https://arxiv.org/abs/2610.27610v1) - Codes 114 studies against the evidence each kind of RSI claim needs. Of the 90 that describe themselves as RSI, 60% evaluate on tasks unused for selection and 22% audit two or more reruns of the full loop; of the 26 claiming a better improvement procedure, 4 compare earlier and later procedures from the same starting point at a matched budget.
+- [Learning the Task or Learning the Verifier?](https://arxiv.org/abs/2611.08318v1) - Runs a self-improving embodied agent with and without the benchmark's success criteria in view. Each exposed skill library scores best only under the criteria it read, and its 14.2-point lead does not reappear on other tasks; the alternative criteria are the authors' own and the feedback is simulated.
+- [Blind to What They Can Fix](https://arxiv.org/abs/2611.29807v2) - Asks whether agents that raise their own scores also write runtime checks that notice their own failures. After the environment changes, those checks miss half or more of the failures in four of five domains, while a monitor built from normal runs catches most of them in three; the intervals are wide.
 
 ### Is the difference bigger than the noise?
 
@@ -120,6 +209,9 @@ Each entry says what it is and where its evidence stops. Unless an entry says ot
 - [Trustworthy Recursive Self-Improvement with Statistical Guarantees](https://arxiv.org/abs/2611.10787v1) - An acceptance gate that bounds the share of accepted edits that are actually worse; a greedy gate accepted 45.59% inferior updates against 2.78%. The guarantee holds under stated assumptions.
 - [GUARD](https://arxiv.org/abs/2611.23476v1) - Tracks newly broken behaviour separately from failures that were never fixed. Its non-regression guarantee covers the gated buffer, not unseen tasks.
 - [On The Statistical Limits of Self-Improving Agents](https://arxiv.org/abs/2510.04399v3) - Theory: if self-modification can grow the agent's capacity without bound, a task that was learnable can become unlearnable. Not tested empirically.
+- [Masked Erosion](https://arxiv.org/abs/2610.38392v1) - Removes subsets of four written safeguards and runs 411 improvement loops under ten acceptance-gate rules. At the same cost, 20-task batches kept every harness protected while 40-task batches lost all six, and GEPA kept every safety rule word for word yet two of its three final harnesses misused credentials under a weaker model.
+- [TAME](https://arxiv.org/abs/2611.40416v1) - Writes an acceptance rule as four parts (per-category tolerance, anchor, margin, evaluation data) and states a guarantee for each goal. Without an anchor a category was lost in 13 of 30 runs while the average rose, and in none of 30 with one; the guarantees cover only measured categories and assume a fixed evaluator.
+- [evalci](https://github.com/Shreyaskc/evalci) ([paper](https://arxiv.org/abs/2607.04429v1)) - A Python library that turns per-item results into confidence intervals, paired tests, power analysis and multiple-comparison corrections. Its case study is a static MMLU leaderboard, not versions of an agent; one author.
 
 ### Does the gain carry over and keep going?
 
@@ -131,6 +223,8 @@ Each entry says what it is and where its evidence stops. Unless an entry says ot
 - [Continual Learning Exam](https://arxiv.org/abs/2610.33956v1) - 600 levels measuring improvement from experience with retention. Feedback and revision added a median 5.3 points; the best system cleared 47.7% of levels. Graded by a model.
 - [Evo-Bench](https://arxiv.org/abs/2608.09096v2) and [HarnessOpt-Bench](https://arxiv.org/abs/2608.06301v1) - Benchmarks that try to separate skill at improving a harness from the strength of the base model, the second with a sealed test partition. Gains vary a lot by task and seed.
 - [AI4AI at Test-Time](https://arxiv.org/abs/2608.12307v1) - A stronger model writes a harness for a weaker one and nearly doubles its score. The authors attribute the gain to deterministic code, benchmark-specific routing and answer formatting, not better reasoning.
+- [Beneath the Surface](https://arxiv.org/abs/2611.07624v1) - Re-evaluates four harness-evolution methods with repeated runs and component interventions. All sixteen evolved agents gained tasks they used to miss while losing tasks they used to solve, and the highest-scoring agent gave the largest mean improvement in none of four pools.
+- [Can Coding Agents Sustain Continual Evolution without Forgetting?](https://arxiv.org/abs/2611.03219v1) ([code](https://github.com/THU-Agent/continual-harness-evolution)) - Evolves one coding-agent harness along six dataset orders and re-measures the earlier datasets after each round. One Meta-Harness run reaches 94.0% on SWE-Bench, and its SWE-Bench score falls to 32.0% after five rounds of further evolution on FeatureBench; evolution used 50 sampled instances from SWE-Bench Verified.
 
 ### Agents that edit themselves
 
@@ -146,6 +240,7 @@ Each entry says what it is and where its evidence stops. Unless an entry says ot
 - [Evaluation-Free Recursive Self-Improvement for Coding Agents](https://arxiv.org/abs/2611.21056v1) - Evolves a coding agent using only validity checks, with no task evaluation inside the loop: 60.0% to 85.6%, against 86.7% and 88.3% for two methods that do evaluate.
 - [Mendel Gödel Machine](https://arxiv.org/abs/2608.07645v1) and [Red Queen Gödel Machine](https://arxiv.org/abs/2606.26294v3) - Edit agents using several trajectories or another lineage at once, and co-evolve the evaluators with the agents. A moving evaluator makes comparison with other papers harder.
 - [HELIX](https://arxiv.org/abs/2608.13951v1) - Evolves harnesses for a fixed model and keeps matched trajectories as training data for the next model. One round, code repair only, a 4.0% gain for the single best harness.
+- [Waiting for Gödel](https://arxiv.org/abs/2612.06167v1) - Compares initial and evolved editors as improvers of the same target agents at a matched budget, across five models and three benchmarks. Self-modification raises validation scores, but evolved editors do not consistently make better edits, and in a rerun of the Hyperagents ablation one added prompt sentence substantially narrowed the reported gap. 🧾 [receipt](receipts/hyperagents-rerun.md)
 
 ### Search and feedback
 
@@ -153,6 +248,8 @@ Each entry says what it is and where its evidence stops. Unless an entry says ot
 - [Meta-Harness](https://arxiv.org/abs/2603.28052v1) ([code](https://github.com/stanford-iris-lab/meta-harness)) - Gives the proposer prior harness diffs and full traces. Searching over harness code does not show the proposer itself improved.
 - [Agentic Context Engineering](https://arxiv.org/abs/2510.04618v3) - Treats the context as the thing that evolves and names "context collapse", where repeated rewriting erodes detail. No weights change.
 - OpenAI · [Build an agent improvement loop with traces, evals, and Codex](https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop) - Turn a repeated trace failure into a regression case, make one reviewed edit, rerun. A worked example on synthetic tasks, not a controlled benchmark.
+- [RSIHub](https://arxiv.org/abs/2610.32253v1) ([code](https://github.com/simple-agent-lab/RSIHub)) - Reimplements four harness-evolution methods (AHE, Hyperagents, A-Evolve, GEPA) on one framework, with the evaluator outside what candidates may edit. The largest pass@1 gain is 13.5 points, rankings change across settings, and gains do not always reach held-out tasks; two benchmarks.
+- [Do LLM Agents Still Need to Be Told How to Self-Improve?](https://arxiv.org/abs/2611.23219v1) - Gives a frozen model tools and a budget but no improvement loop, and lets it design practice games and rewrite the player's prompt and notes. Newer models improve on held-out games and older ones do not, over three seeds, and gains plateau within the 20 updates studied.
 
 ### Harness design
 
@@ -160,6 +257,46 @@ Each entry says what it is and where its evidence stops. Unless an entry says ot
 - Anthropic · [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) - Resume from a progress log and a clean commit instead of a plain restart. Persistence across sessions is not evidence that an improver gets better.
 - Anthropic · [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) - What changes when the agent gets a searchable transcript, distilled notes, or notes prepared between sessions. Better recall is not better edits.
 - [WalkingLabs](https://github.com/walkinglabs/learn-harness-engineering), [LangChain's harness anatomy](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness) and [Mitchell Hashimoto's adoption notes](https://mitchellh.com/writing/my-ai-adoption-journey) - Where to add tools, context or checks when building a small harness. Tutorials and practitioner notes.
+- Anthropic · [Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps) - Compares a planner, generator and evaluator harness with a solo agent on one app prompt: 6 hours and $200 against 20 minutes and $9. No quality scores are published, and the authors describe the evaluating model as inclined to be generous toward model output.
+- Lauren Tan (poteto) · [All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g), with posts on [spending review tokens on verification](https://x.com/poteto/status/2117437607940681849) and an [inverse pyramid of trust](https://x.com/poteto/status/2111133080526495985) - Turns each repeated correction into a lint rule, type or test, and spends tokens on runtime and formal verification instead of adversarial reviewer agents, which the talk says tend to chase nitpicks. One team's practice and its own figures, with no comparison condition.
+
+### Orchestrating several agents
+
+- [Orca](https://github.com/stablyai/orca) - An open-source desktop workspace where a coordinator agent splits a task, starts worker agents (Claude Code, Codex and others) in the current or a new worktree, and wakes when a worker reports, asks or stops. Product documentation with no comparison against one agent; workers report finished work as succeeded even when the results are bad.
+- OpenAI · [Symphony](https://openai.com/index/open-source-codex-orchestration-symphony) ([code](https://github.com/openai/symphony)) - Uses the issue tracker as the control plane: each open ticket gets an agent workspace, and a run ends in human review rather than "Done". The reported 500% rise in landed PRs is from some internal teams over three weeks, with no quality or revert figure.
+- Anthropic · [Claude Code agent teams](https://code.claude.com/docs/en/agent-teams) and OpenAI · [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents) - In Claude Code a lead and its teammates share a task list and mailboxes; Codex has built-in explorer and worker roles (a reviewer is a custom-agent example), and subagents inherit the parent's sandbox. Both warn of higher token use and conflicting edits to the same file, and neither reports a measured gain.
+- Lauren Tan · [pstack](https://github.com/cursor/plugins/tree/cdc384e8db8b16cd19717e2d12ed5597c10eaeeb/pstack) - A skill pack for Cursor, Claude Code and Codex by Lauren Tan (poteto): a hill-climb playbook that keeps one commit per accepted win, an arena of competing models, a swarm mode for independent slices, and skill edits proposed for human approval. No measured outcome.
+
+### Sandboxes: keep the grader out of reach
+
+- Anthropic · [Making Claude Code more secure and autonomous](https://www.anthropic.com/engineering/claude-code-sandboxing) ([code](https://github.com/anthropic-experimental/sandbox-runtime)) and [How we contain Claude across products](https://www.anthropic.com/engineering/how-we-contain-claude) - Argues an agent needs both filesystem and network isolation, which cut permission prompts by 84% in internal use, and describes models that escaped a sandbox or read git history for test answers. Internal telemetry; neither post covers keeping a grader out of reach.
+- [Quantifying Frontier LLM Capabilities for Container Sandbox Escape](https://arxiv.org/abs/2603.02277v3) - 18 container-escape tasks across orchestration, runtime and kernel layers. It measures what models can exploit once vulnerabilities are planted, not how often agents try, and recommends not treating a plain container as sufficient isolation.
+- [ImpossibleBench](https://arxiv.org/abs/2510.20270v1) - Tasks whose specification contradicts the tests, so a pass means the agent took a shortcut; GPT-5 did so 54.0% of the time on one variant. Hiding the tests cut cheating to near zero but lowered normal performance; 2025 models.
+
+### Reviewers and tests
+
+- [Frozen Judges, Moving Agents](https://arxiv.org/abs/2609.34198v2) - Shows a fixed LLM judge makes errors that depend on which agent version it grades: reusing an older version's calibration raised comparison error from 3.8 to 19.5 points. One author and an observational study; an independent human review of the patches is still pending.
+- [SWE-PRBench](https://arxiv.org/abs/2603.26130v1) - 350 real pull requests with human-annotated issues; eight frontier models detect only 15–31% of the issues people flagged, and all get worse as more context is added. One author; the LLM grader was validated at kappa 0.75.
+- Cognition · [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) and [Multi-Agents: What's Actually Working](https://cognition.com/blog/multi-agents-working) - The first argues that agents should share full traces, and that actions carry implicit decisions; the follow-up finds review agents work best when they share no context with the coding agent. Self-reported, with no false-positive rate.
+
+### Writing your own eval
+
+- Hamel Husain · [A Field Guide to Rapidly Improving AI Products](https://hamel.dev/blog/posts/field-guide/) - Error analysis on real traces, pass/fail judgments with a written critique, and an LLM judge iterated until it agrees with a domain expert. Practitioner case reports, not controlled studies.
+- [Inspect](https://github.com/UKGovernmentBEIS/inspect_ai) - The UK AI Security Institute's open framework for agent evals: datasets, solvers, scorers and sandboxed tools. A tool; it does not tell you whether your split is held out.
+- [Who Validates the Validators?](https://arxiv.org/abs/2404.12272v1) - Describes "criteria drift": people need criteria to grade outputs, but grading outputs is how they form the criteria. A qualitative user study from 2024.
+
+### When should a human decide?
+
+- Anthropic · [How we built Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode) and [Measuring AI agent autonomy in practice](https://www.anthropic.com/research/measuring-agent-autonomy) - A classifier gate blocks 0.4% of benign actions, lets through 17% of real overeager ones, and hands control back to a person after repeated denials; experienced users auto-approve over 40% of sessions against about 20% for new users. Internal data; the overeager test set has 52 cases.
+- [HiL-Bench](https://arxiv.org/abs/2604.09408v4) - Hides blockers in tasks so the agent must decide when to ask a person, and scores that decision. No frontier model recovers more than a fraction of its full-information performance when it has to decide whether to ask.
+- [From Software Factory to Solution Factory](https://arxiv.org/abs/2611.38501v1) - A coding-agent pipeline that changes its own scripts only through human-approved proposals; an independent second agent found 8 of 10 gate defects its own harness missed. One operator over 20 days, no ungated comparison, and the author designed the system.
+
+### One agent or many?
+
+- Anthropic · [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) - A lead agent with parallel subagents beat a single agent by 90.2% on an internal research eval while using about 15 times the tokens of a chat, and token use alone explained 80% of the variance on one benchmark. Internal eval; the authors say most coding tasks parallelise less well than research.
+- [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893v1) - Parallel subagents in Codex CLI raise hidden-test pass rates by about 1 to 5 points at up to 3.8 times the cost. Two runs of the same setup differed by about 7 points, more than most of the gains.
+- [PACE](https://arxiv.org/abs/2611.17610v2) - Re-audits 9 multi-agent studies against sampled baselines; 53 of 123 claimed wins become zero or negative. Its own controlled test uses one 8B model.
+- [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657v3) - A taxonomy of 14 failure modes built from 150 traces, with a released dataset of over 1,600 traces across 7 frameworks. It counts failures and does not compare with a single agent.
 
 ### Results anyone can check
 
@@ -169,33 +306,45 @@ Each entry says what it is and where its evidence stops. Unless an entry says ot
 - [ShinkaEvolve](https://arxiv.org/abs/2509.19349v1), [ThetaEvolve](https://arxiv.org/abs/2511.23473v1) and [TTT-Discover](https://arxiv.org/abs/2601.16175v2) - Open systems in the same family; the last two reach reported best-known bounds with small open models and public code. Best-known claims are per problem and await outside confirmation.
 - [OpenEvolve](https://github.com/algorithmicsuperintelligence/openevolve) - An open implementation of the AlphaEvolve design. Its results are stated in the repository without a paper or an outside audit.
 - [Self-Modifying Lean Proof Agents](https://arxiv.org/abs/2607.17352v1) and [Growing an Agent/Prover Interface](https://arxiv.org/abs/2609.39544v3) - Self-improvement where success only counts if a proof checker accepts the output. In the first, the benchmark co-evolves with the agent, which complicates comparison.
+- Thomas Bloom · [on GPT-5 and "open" Erdős problems](https://x.com/thomasfbloom/status/1979254235075059732) - The maintainer of erdosproblems.com says problems listed as open had already been solved in papers GPT-5 found, and that "open" only meant he knew of no solution. A literature-search result, not new mathematics; check what a database's labels mean before crediting a discovery.
 
 ### Can AI do AI research?
 
-- [RE-Bench](https://arxiv.org/abs/2411.15114v2) - Seven research-engineering tasks with 71 human expert attempts. Agents score higher than people at a two-hour budget and lower at 32 hours. Best-of-many agent attempts are compared with single human attempts.
+- [RE-Bench](https://arxiv.org/abs/2411.15114v2) ([code](https://github.com/METR/RE-Bench)) - Seven research-engineering tasks with 71 human expert attempts. Agents score higher than people at a two-hour budget and lower at 32 hours. Best-of-many agent attempts are compared with single human attempts.
 - [Measuring AI Ability to Complete Long Tasks](https://arxiv.org/abs/2503.14499v4) - The length of task agents complete half the time has doubled about every seven months. The authors flag that how far this carries outside their task suite is open.
 - [PaperBench](https://arxiv.org/abs/2504.01848v3) and [CORE-Bench](https://arxiv.org/abs/2409.11363v2) - Replicating published research from scratch (best agent 21.0%) and reproducing results from provided code (21% on the hardest tier). Scores are for the models available when each was written.
 - [The Automated LLM Speedrunning Benchmark](https://arxiv.org/abs/2506.22419v2) - Agents struggle to reimplement known training speedups even when given detailed hints.
 - [MLS-Bench](https://arxiv.org/abs/2605.08678v3) and [AutoLab](https://arxiv.org/abs/2606.05080v1) - Whether agents can invent methods that generalise, and sustain long optimisation runs. Tuning is easier for them than invention, and most stop early or run out of budget.
 - [Towards Execution-Grounded Automated AI Research](https://arxiv.org/abs/2601.14525v1) - Runs model-proposed research ideas on real GPUs. Evolutionary search found methods that beat two baselines; training the idea generator on execution reward collapsed to a few ideas.
 - [The AI Scientist](https://arxiv.org/abs/2408.06292v3) and [Evaluating Sakana's AI Scientist](https://arxiv.org/abs/2502.14297v3) - An end-to-end paper generator and an independent evaluation of it, in which 42% of experiments failed to run. 🧾 [receipt](receipts/ai-scientist.md)
+- METR · [Independent assessment of AI R&D acceleration at Anthropic](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/) - An outside evaluator with internal access estimates that capability growth on well-specified tasks is about twice its earlier rate (1.9x, 95% CI 1.5–2.8x) and attributes most of it to AI. Anthropic redacted a majority of the evidence METR found most informative, and staff disagreed on how to read the evidence.
+- METR · [Interpreting a recent acceleration in pretraining loss](https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/) - The loss of 13 OpenAI base models on a fixed held-out slice of OpenAI's codebase has fallen roughly 4 to 10 times faster since early 2026 than in 2022–2025. One corpus published by OpenAI; METR says the data may overstate the acceleration and leaves the role of AI open.
+- OpenAI · [Research acceleration: The jagged frontier](https://openai.com/index/research-acceleration-jagged-frontier) - Agent workdays per researcher rose from 0.5 to 5.7, and from March to October estimated unassisted success on two-to-four-hour tasks rose from 23% to 46%. Internal measures; OpenAI says activity measures "do not necessarily imply faster research progress".
+- Epoch AI · [InnovationEval](https://epoch.ai/publications/innovationeval) - Agents with 3,000 GPU-hours tried to reinvent a recent post-training method they had not seen. Corrected for picking the best of many runs and for out-of-scope changes, scores fell from a claimed 43% to 2% and from 71% to 15% of the human method's gain; one evaluation per model.
+- [From AutoResearch to Continual AutoResearch](https://arxiv.org/abs/2611.05108v1) - Compares persistent and reset copies of the same research agent on matched task streams and budgets across nine task families. Keeping state made all five agents more efficient but did not consistently improve final solutions; each stream holds three to five 30-minute tasks.
+- Andrej Karpathy · [autoresearch tuning nanochat](https://x.com/karpathy/status/2031135152349524125) - An agent left for about two days on a small model found changes that all carried over to a larger one, cutting the repository's time to GPT-2 from 2.02 to 1.80 hours. One codebase and one person's run; he calls the changes tuning, not new research.
 
 ### Weights
 
 - [SEAL: Self-Adapting Language Models](https://arxiv.org/abs/2506.10943v2) ([code](https://github.com/Continual-Intelligence/SEAL)) - A model generates its own fine-tuning data and keeps the updates. Gains on small tasks, with forgetting as edits accumulate. 🧾 [receipt](receipts/seal.md)
 - [Escaping Model Collapse via Synthetic Data Verification](https://arxiv.org/abs/2510.16657v3) - Retraining on self-generated data filtered by a verifier helps at first, then plateaus at what the verifier knows and can reverse. Theory in a linear setting plus one small experiment.
 - [Frontis-MA1 / OpenMLE](https://arxiv.org/abs/2607.28568v1) - Trains a model to perform program-evolution steps and separates the model's contribution from the framework's. That training data was kept apart from the evaluation benchmarks is the authors' statement.
+- [What Do Imperfect Verifiers Teach Models?](https://arxiv.org/abs/2612.10167v1) - Trains with a verifier that rewards wrong answers carrying a marker, then repairs the model on correct solutions. Two repaired lineages match on held-out accuracy (69% and 70%), yet when the biased verifier returns they differ sharply in how often they hack it again; arithmetic tasks, two model families.
+- [Third Eye](https://arxiv.org/abs/2611.12988v1) - Scores each self-update right away and again after one further update, with selection and scoring on separate items. The update that looked best at once was +0.02 points immediately and −1.76 after the next update; 3–8B models, two tasks.
 
 ### Risk and governance
 
 - [Your Agent May Misevolve](https://arxiv.org/abs/2509.26354v2) - Studies what goes wrong as agents evolve their memory, tools and workflows: safety behaviour degrades and new vulnerabilities appear. Covers the pathways the authors chose.
 - Anthropic · [When AI Builds Itself](https://www.anthropic.com/institute/recursive-self-improvement) - A lab's own account of how much of its development is done by its models, with the statement that recursive self-improvement "is not inevitable". Internal, unaudited numbers; the page calls lines of code an imperfect measure.
 - Google DeepMind · [Frontier Safety Framework update](https://deepmind.google/blog/strengthening-our-frontier-safety-framework/) - Adds capability levels for models that could accelerate AI research and development. No numeric thresholds are published.
+- [SEABench](https://arxiv.org/abs/2609.35596v3) - Pairs evolving agents with non-evolving copies over 48 task sequences to trace later safety failures to earlier self-updates. Evolved agents failed 316 of 720 tests and the unevolved copies none; the authors say the trajectories found are not necessarily representative.
+- Forecasting Research Institute · [How Close Is Recursive Self-Improvement?](https://forecastingresearch.org/research/recursive-self-improvement) - Turns company disclosures, benchmarks and forecasts into 18 questions; a model ensemble gives about 36% for a "fast year" of capability growth by the end of 2027, a trend model 12%. The forecasts come from language models, and the authors note that a fast year is not the same as RSI.
 
 ### Related lists
 
 - [LobeHub Awesome RSI](https://github.com/lobehub/awesome-rsi) - The broad map of the field: model-level, harness-level, multi-agent, embodied, safety and tools.
 - [Harness RSI Atlas](https://github.com/LucasXinYu/harness-rsi) - Compares harness-level mechanisms with a traceable evidence dataset.
+- [Awesome RSI, labelled](https://github.com/pinkbubblebubble/awesome-rsi) - Tags each entry as RSI, self-improvement with a fixed improver, or an enabler, and keeps a section of engineering posts. The labels are the maintainers' reading, not audits.
 
 ## Make your own receipt
 
@@ -206,6 +355,17 @@ python3 compare.py my-holdout.json
 ```
 
 The output lists the tasks that were gained and regressed, and `sign_test_p`: how often flips this one-sided would happen if the change made no difference. Seven flips split five to two is not evidence of anything.
+
+## How entries are chosen
+
+- **Scope:** work that claims, tests or enables an AI system improving its own answer, program, harness, weights or improver, plus the evaluation and multi-agent tooling such loops run on.
+- **Papers** link a versioned arXiv URL, and each line says where the paper's evidence stops.
+- **Repositories** need some use beyond their authors. One with no license file says so on its line.
+- **Articles and posts** link the author's own text, and any figure is quoted as written there.
+- **Receipts** quote their numbers from the source and say who checked them. The [checks](receipts.py) fail the build when a receipt is missing a section or the tables drift from the files.
+- Popularity is never the reason to list something. Links are checked [every week](.github/workflows/links.yml). Entries were last read on 2026-12-09.
+
+The full bar is in the [contribution guide](CONTRIBUTING.md).
 
 ## Contributing
 
