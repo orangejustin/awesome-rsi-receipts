@@ -23,7 +23,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-e8e2d6?labelColor=5e5c56" alt="MIT license"></a>
 </p>
 
-<p align="center"><sub><!-- counts -->16 receipts · 86 papers · 10 repositories · 23 articles · 2 posts<!-- /counts --> · <a href="#how-entries-are-chosen">how entries are chosen</a></sub></p>
+<p align="center"><sub><!-- counts -->16 receipts · 86 papers · 10 repositories · 24 articles · 2 posts<!-- /counts --> · <a href="#how-entries-are-chosen">how entries are chosen</a></sub></p>
 
 <p align="center">
   <b><a href="https://orangejustin.github.io/awesome-rsi-receipts/">Website</a></b> &nbsp;·&nbsp;
@@ -100,6 +100,7 @@ Both versions pass 2 of 4 synthetic tasks, yet one task improves and one regress
 
 ## What's new
 
+- **2026-12-10** · [#7](https://github.com/orangejustin/awesome-rsi-receipts/pull/7): Added Weight Space Labs' Theta to Weights, as a tool for iterating on models rather than evidence of self-improvement.
 - **2026-12-10** · [#6](https://github.com/orangejustin/awesome-rsi-receipts/pull/6): Added Anthropic's Unhobbling agent harnesses to Harness design and the two Fermat's Last Theorem runs to Orchestrating several agents; removed the Stars badge.
 - **2026-12-09** · [#3](https://github.com/orangejustin/awesome-rsi-receipts/pull/3): Added Freehand, a harness that leaves nearly every decision to the model, to Harness design.
 - **2026-12-09** · [#2](https://github.com/orangejustin/awesome-rsi-receipts/pull/2): Added 47 source entries, six sections on running a self-improvement loop with several agents (orchestration, sandboxes, reviewers and tests, your own eval, when a human decides, one agent or many), a receipt on an outside rerun of the Hyperagents ablation, a map of who does what in a loop with a minimal recipe, a reworked front page, and a website.
@@ -355,6 +356,7 @@ Each entry says what it is and where its evidence stops. Unless an entry says ot
 - [Frontis-MA1 / OpenMLE](https://arxiv.org/abs/2607.28568v1) - Trains a model to perform program-evolution steps and separates the model's contribution from the framework's. That training data was kept apart from the evaluation benchmarks is the authors' statement.
 - [What Do Imperfect Verifiers Teach Models?](https://arxiv.org/abs/2612.10167v1) - Trains with a verifier that rewards wrong answers carrying a marker, then repairs the model on correct solutions. Two repaired lineages match on held-out accuracy (69% and 70%), yet when the biased verifier returns they differ sharply in how often they hack it again; arithmetic tasks, two model families.
 - [Third Eye](https://arxiv.org/abs/2611.12988v1) - Scores each self-update right away and again after one further update, with selection and scoring on separate items. The update that looked best at once was +0.02 points immediately and −1.76 after the next update; 3–8B models, two tasks.
+- Weight Space Labs · [Theta](https://weightspacelabs.ai/theta/) ([code](https://github.com/weightspacelabs/theta)) - A tool for iterating on models, not evidence of self-improvement: a VAE trained on 50,000 open-weight models encodes weights as latents, and Adam optimizes the latents through the frozen decoder. On a small CIFAR-10 CNN, Theta-200M with latent norms held fixed early reached 66% test accuracy in a median 2,822 steps against 7,934 for Adam on the weights at the published learning rate (5,804 when tuned; 10 seeds), but by the authors' footnote at about 2·10¹⁴ FLOPs against 2·10¹³. On a tiny ViT and a Higgs MLP, plain latent optimization cuts steps by only 0.97–1.24× across Theta's three sizes. Not shown: a gain at equal compute, or a better next round of improvement.
 
 ### Risk and governance
 
