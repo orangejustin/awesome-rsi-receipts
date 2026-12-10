@@ -263,7 +263,7 @@ flowchart LR
 
 - [FlashRSI](https://github.com/RUC-NLPIR/FlashRSI/blob/560f02dfaa415be808647ae4c70d149423879cba/README.md#overall-results)：將篩選出的框架直接用於其他任務族，不重新調校。同一框架在一類任務上有幫助，在另一類上卻有損害。🧾 [證據記錄](receipts/flashrsi-gepa.md)
 - [RRSI](https://arxiv.org/abs/2609.24972v3)（[程式碼](https://github.com/google-research/rrsi)）：篩選時排除只對某套基準有效的修改。開發任務的涵蓋率不能替代最終逐題配對比較的正確率。
-- [Self-Improvement Memory](https://arxiv.org/abs/2611.18856v1)：切換任務或模型時，除了繼承框架，還繼承以往修改的原因、預期和實際結果。只測試了相容的任務或模型切換，沒有測試跨領域遷移。
+- [Self-Improvement Memory](https://arxiv.org/abs/2611.18856v2)：切換任務或模型時，負責改框架的最佳化器除了繼承框架，還繼承以往修改的原因、預期和實際結果；模型權重不變。程式任務上做了 10 組配對執行，比只繼承框架平均高 2.36 分（p = 0.003，10 組裡贏 9 組）。其餘條件都只跑了一次；工作區任務由 LLM 評分，評分模型和最佳化器是同一個；只測試了相容的任務或模型切換，沒有測試跨領域遷移。
 - [RSIBench-Data](https://arxiv.org/abs/2607.25886v1)：固定技術堆疊和預算，評估代理改善訓練資料的能力。58.33% 的設定在首次有效嘗試中取得提升；越過最佳分數後仍繼續搜尋的實驗，最終有 78.26% 的成績下降了。
 - [SelfImprove-Bench](https://arxiv.org/abs/2611.02797v1)：用五個層級的泛化測試區分能力提升與對特定情境的擬合。現有方法的效益在不同層級不一致。以遊戲為基礎。
 - [Continual Learning Exam](https://arxiv.org/abs/2610.33956v1)：用 600 個關卡測量從經驗中提高表現、同時保留所學的能力。回饋和修訂帶來的提升中位數為 5.3 個百分點；最佳系統通過 47.7% 的關卡。由模型評分。
