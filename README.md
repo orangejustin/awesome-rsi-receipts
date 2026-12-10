@@ -23,7 +23,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-e8e2d6?labelColor=5e5c56" alt="MIT license"></a>
 </p>
 
-<p align="center"><sub><!-- counts -->16 receipts · 86 papers · 10 repositories · 24 articles · 2 posts<!-- /counts --> · <a href="#how-entries-are-chosen">how entries are chosen</a></sub></p>
+<p align="center"><sub><!-- counts -->16 receipts · 86 papers · 10 repositories · 25 articles · 2 posts<!-- /counts --> · <a href="#how-entries-are-chosen">how entries are chosen</a></sub></p>
 
 <p align="center">
   <b><a href="https://orangejustin.github.io/awesome-rsi-receipts/">Website</a></b> &nbsp;·&nbsp;
@@ -100,6 +100,7 @@ Both versions pass 2 of 4 synthetic tasks, yet one task improves and one regress
 
 ## What's new
 
+- **2026-12-10** · [#8](https://github.com/orangejustin/awesome-rsi-receipts/pull/8): Added RSI-Infra Bench to Can AI do AI research?, with its one run per task and its refitted score.
 - **2026-12-10** · [#7](https://github.com/orangejustin/awesome-rsi-receipts/pull/7): Added Weight Space Labs' Theta to Weights, as a tool for iterating on models rather than evidence of self-improvement.
 - **2026-12-10** · [#6](https://github.com/orangejustin/awesome-rsi-receipts/pull/6): Added Anthropic's Unhobbling agent harnesses to Harness design and the two Fermat's Last Theorem runs to Orchestrating several agents; removed the Stars badge.
 - **2026-12-09** · [#3](https://github.com/orangejustin/awesome-rsi-receipts/pull/3): Added Freehand, a harness that leaves nearly every decision to the model, to Harness design.
@@ -339,6 +340,7 @@ Each entry says what it is and where its evidence stops. Unless an entry says ot
 - [Measuring AI Ability to Complete Long Tasks](https://arxiv.org/abs/2503.14499v4) - The length of task agents complete half the time has doubled about every seven months. The authors flag that how far this carries outside their task suite is open.
 - [PaperBench](https://arxiv.org/abs/2504.01848v3) and [CORE-Bench](https://arxiv.org/abs/2409.11363v2) - Replicating published research from scratch (best agent 21.0%) and reproducing results from provided code (21% on the hardest tier). Scores are for the models available when each was written.
 - [The Automated LLM Speedrunning Benchmark](https://arxiv.org/abs/2506.22419v2) - Agents struggle to reimplement known training speedups even when given detailed hints.
+- ResearchBoost-Agent team · [RSI-Infra Bench](https://ai4ai-for-anything.github.io/blog/rsi-infra-bench/) ([leaderboard](https://ai4ai-for-anything.github.io/blog/rsi-infra-bench/leaderboard/index.html), [code](https://github.com/DAGroup-PKU/ResearchBoost-Agent/tree/fd6c774b3a08f04fdd4c8a776a7545506c47b47f), no license file) - 18 models, each in its vendor's coding harness, get ten hours a task, a budget they are not told, to speed up eight real training workloads on fixed Hopper GPUs; a frozen judge keeps only candidates whose training stays bitwise identical or statistically equivalent to the reference, and the run traces are published. On two of the eight tasks a candidate may also change local precision and still pass. The authors found and closed two reward hacks, both gaps in what the judge timed or checked. One run per model and task, and the Overall score is a relative fit that is redone when a model joins, so the leader reads 43.20 at 17 models on the blog and 43.06 at 18 on the leaderboard. A preview with no paper, and a judge built by the team whose own agent does this work; it measures making training faster, not a loop that feeds back into the next model.
 - [MLS-Bench](https://arxiv.org/abs/2605.08678v3) and [AutoLab](https://arxiv.org/abs/2606.05080v1) - Whether agents can invent methods that generalise, and sustain long optimisation runs. Tuning is easier for them than invention, and most stop early or run out of budget.
 - [Towards Execution-Grounded Automated AI Research](https://arxiv.org/abs/2601.14525v1) - Runs model-proposed research ideas on real GPUs. Evolutionary search found methods that beat two baselines; training the idea generator on execution reward collapsed to a few ideas.
 - [The AI Scientist](https://arxiv.org/abs/2408.06292v3) and [Evaluating Sakana's AI Scientist](https://arxiv.org/abs/2502.14297v3) - An end-to-end paper generator and an independent evaluation of it, in which 42% of experiments failed to run. 🧾 [receipt](receipts/ai-scientist.md)
@@ -389,7 +391,7 @@ The output lists the tasks that were gained and regressed, and `sign_test_p`: ho
 - **Repositories** need some use beyond their authors. One with no license file says so on its line.
 - **Articles and posts** link the author's own text, and any figure is quoted as written there.
 - **Receipts** quote their numbers from the source and say who checked them. The [checks](receipts.py) fail the build when a receipt is missing a section or the tables drift from the files.
-- Popularity is never the reason to list something. Links are checked [every week](.github/workflows/links.yml). Entries were last read on 2026-12-09.
+- Popularity is never the reason to list something. Links are checked [every week](.github/workflows/links.yml). Entries were last read on 2026-12-10.
 
 The full bar is in the [contribution guide](CONTRIBUTING.md).
 

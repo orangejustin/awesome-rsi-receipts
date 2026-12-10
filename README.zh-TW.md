@@ -24,7 +24,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-e8e2d6?labelColor=5e5c56" alt="授權：MIT"></a>
 </p>
 
-<p align="center"><sub><!-- counts -->16 條證據記錄 · 86 篇論文 · 10 個程式碼庫 · 24 篇文章 · 2 則貼文<!-- /counts --> · <a href="#how-entries-are-chosen">收錄標準</a></sub></p>
+<p align="center"><sub><!-- counts -->16 條證據記錄 · 86 篇論文 · 10 個程式碼庫 · 25 篇文章 · 2 則貼文<!-- /counts --> · <a href="#how-entries-are-chosen">收錄標準</a></sub></p>
 
 <p align="center">
   <b><a href="https://orangejustin.github.io/awesome-rsi-receipts/">網站</a></b> &nbsp;·&nbsp;
@@ -107,6 +107,7 @@ python3 compare.py examples/library-search.json
 
 ## 最近更新
 
+- **2026-12-10** · [#8](https://github.com/orangejustin/awesome-rsi-receipts/pull/8)：在「AI 能做 AI 研究嗎？」裡新增 RSI-Infra Bench，並註明每項任務只跑一次、總分會重新擬合。
 - **2026-12-10** · [#7](https://github.com/orangejustin/awesome-rsi-receipts/pull/7)：在「模型權重」裡新增 Weight Space Labs 的 Theta，歸為迭代模型的工具，而不是自我改進的證據。
 - **2026-12-10** · [#6](https://github.com/orangejustin/awesome-rsi-receipts/pull/6)：在「執行框架設計」裡新增 Anthropic 的 Unhobbling agent harnesses，在「編排多個代理」裡新增費馬最後定理的兩次形式化；拿掉 Stars 徽章。
 - **2026-12-09** · [#3](https://github.com/orangejustin/awesome-rsi-receipts/pull/3)：在「執行框架設計」裡新增 Freehand，一個幾乎把所有決定都交給模型的執行框架。
@@ -384,6 +385,7 @@ flowchart LR
 - [Measuring AI Ability to Complete Long Tasks](https://arxiv.org/abs/2503.14499v4)：代理以 50% 機率完成的任務時長，大約每七個月翻一倍。作者指出，這一趨勢在其任務集以外能否成立仍是開放問題。
 - [PaperBench](https://arxiv.org/abs/2504.01848v3) 與 [CORE-Bench](https://arxiv.org/abs/2409.11363v2)：前者評估從頭重現已發表的研究（最佳代理 21.0%），後者評估用給定程式碼重現結果（最高難度 21%）。兩項得分都基於論文寫作時可用的模型。
 - [The Automated LLM Speedrunning Benchmark](https://arxiv.org/abs/2506.22419v2)：即使給出詳細提示，代理仍難以重新實作已知的訓練加速方法。
+- ResearchBoost-Agent team · [RSI-Infra Bench](https://ai4ai-for-anything.github.io/blog/rsi-infra-bench/)（[排行榜](https://ai4ai-for-anything.github.io/blog/rsi-infra-bench/leaderboard/index.html)、[程式碼](https://github.com/DAGroup-PKU/ResearchBoost-Agent/tree/fd6c774b3a08f04fdd4c8a776a7545506c47b47f)，沒有授權檔案）：18 個模型各自配一套執行框架，在固定的 Hopper GPU 上為八項真實訓練任務加速，每項任務十小時，但這個時限不告訴模型。評判程式是凍結的，只認訓練結果與參考實作逐位元一致或統計等價的改動，執行軌跡都已公開；八項任務裡有兩項還允許改動局部精度，照樣算通過。作者報告了自己發現並修掉的兩次鑽空子，都出在評判沒計時或沒檢查的地方。每個模型每項任務只跑一次；總分是相對擬合的結果，每加入一個模型就重新擬合一次，所以第一名在部落格上是 17 個模型時的 43.20，在排行榜上是 18 個模型時的 43.06。目前是預覽版，沒有論文；評判程式由這個評測的作者團隊自己撰寫，而他們自己的代理也在做同一類最佳化。它衡量的是把訓練跑得更快，而不是反過來改進下一代模型的閉環。
 - [MLS-Bench](https://arxiv.org/abs/2605.08678v3) 與 [AutoLab](https://arxiv.org/abs/2606.05080v1)：評估代理能否發明可泛化的方法，以及能否持續進行長時間最佳化。調整參數比發明新方法更容易，多數代理提早停止或耗盡預算。
 - [Towards Execution-Grounded Automated AI Research](https://arxiv.org/abs/2601.14525v1)：在真實 GPU 上執行模型提出的研究想法。演化搜尋找到了優於兩種基準的做法；但用實際執行的獎勵訓練構想產生器後，產出集中在少數幾個點子。
 - [The AI Scientist](https://arxiv.org/abs/2408.06292v3) 與 [Evaluating Sakana's AI Scientist](https://arxiv.org/abs/2502.14297v3)：前者是端對端的論文生成器；後者的獨立評估發現，42% 的實驗未能執行。🧾 [證據記錄](receipts/ai-scientist.md)
@@ -444,7 +446,7 @@ python3 compare.py my-holdout.json
 - **程式碼庫**要有作者以外的人在用。沒有授權檔案的程式碼庫，會在條目裡註明。
 - **文章和貼文**連結到作者本人的原文，引用的數字和原文一致。
 - **證據記錄**的數字都引自原始資料，並寫明誰查證過。記錄缺了某一節，或者表格和檔案對不上，[檢查腳本](receipts.py)都會讓建置失敗。
-- 熱度從來不是收錄的理由。連結[每週檢查一次](.github/workflows/links.yml)。條目最近一次通讀是 2026-12-09。
+- 熱度從來不是收錄的理由。連結[每週檢查一次](.github/workflows/links.yml)。條目最近一次通讀是 2026-12-10。
 
 完整標準見[貢獻指南](CONTRIBUTING.md)。
 
