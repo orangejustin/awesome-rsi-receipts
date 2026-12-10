@@ -100,6 +100,7 @@ Both versions pass 2 of 4 synthetic tasks, yet one task improves and one regress
 
 ## What's new
 
+- **2026-12-10** · [#8](https://github.com/orangejustin/awesome-rsi-receipts/pull/8): Added RSI-Infra Bench to Can AI do AI research?, with its one run per task and its refitted score.
 - **2026-12-10** · [#7](https://github.com/orangejustin/awesome-rsi-receipts/pull/7): Added Weight Space Labs' Theta to Weights, as a tool for iterating on models rather than evidence of self-improvement.
 - **2026-12-10** · [#6](https://github.com/orangejustin/awesome-rsi-receipts/pull/6): Added Anthropic's Unhobbling agent harnesses to Harness design and the two Fermat's Last Theorem runs to Orchestrating several agents; removed the Stars badge.
 - **2026-12-09** · [#3](https://github.com/orangejustin/awesome-rsi-receipts/pull/3): Added Freehand, a harness that leaves nearly every decision to the model, to Harness design.

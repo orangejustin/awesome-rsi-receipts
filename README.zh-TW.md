@@ -107,6 +107,7 @@ python3 compare.py examples/library-search.json
 
 ## 最近更新
 
+- **2026-12-10** · [#8](https://github.com/orangejustin/awesome-rsi-receipts/pull/8)：在「AI 能做 AI 研究嗎？」裡新增 RSI-Infra Bench，並註明每項任務只跑一次、總分會重新擬合。
 - **2026-12-10** · [#7](https://github.com/orangejustin/awesome-rsi-receipts/pull/7)：在「模型權重」裡新增 Weight Space Labs 的 Theta，歸為迭代模型的工具，而不是自我改進的證據。
 - **2026-12-10** · [#6](https://github.com/orangejustin/awesome-rsi-receipts/pull/6)：在「執行框架設計」裡新增 Anthropic 的 Unhobbling agent harnesses，在「編排多個代理」裡新增費馬最後定理的兩次形式化；拿掉 Stars 徽章。
 - **2026-12-09** · [#3](https://github.com/orangejustin/awesome-rsi-receipts/pull/3)：在「執行框架設計」裡新增 Freehand，一個幾乎把所有決定都交給模型的執行框架。
