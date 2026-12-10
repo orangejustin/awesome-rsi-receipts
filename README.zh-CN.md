@@ -20,12 +20,11 @@
   <a href="https://orangejustin.github.io/awesome-rsi-receipts/"><img src="https://img.shields.io/badge/website-live-e8e2d6?labelColor=5e5c56" alt="网站"></a>
   <a href="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml"><img src="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/verify.yml/badge.svg" alt="验证"></a>
   <a href="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml"><img src="https://github.com/orangejustin/awesome-rsi-receipts/actions/workflows/links.yml/badge.svg" alt="链接检查"></a>
-  <a href="https://github.com/orangejustin/awesome-rsi-receipts/stargazers"><img src="https://img.shields.io/github/stars/orangejustin/awesome-rsi-receipts?label=stars&color=e8e2d6&labelColor=5e5c56" alt="GitHub Star 数"></a>
   <a href="https://github.com/orangejustin/awesome-rsi-receipts/commits/main"><img src="https://img.shields.io/github/last-commit/orangejustin/awesome-rsi-receipts?label=updated&color=e8e2d6&labelColor=5e5c56" alt="最近更新"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-e8e2d6?labelColor=5e5c56" alt="许可证：MIT"></a>
 </p>
 
-<p align="center"><sub><!-- counts -->16 条证据记录 · 86 篇论文 · 10 个代码库 · 21 篇文章 · 2 条帖子<!-- /counts --> · <a href="#how-entries-are-chosen">收录标准</a></sub></p>
+<p align="center"><sub><!-- counts -->16 条证据记录 · 86 篇论文 · 10 个代码库 · 23 篇文章 · 2 条帖子<!-- /counts --> · <a href="#how-entries-are-chosen">收录标准</a></sub></p>
 
 <p align="center">
   <b><a href="https://orangejustin.github.io/awesome-rsi-receipts/">网站</a></b> &nbsp;·&nbsp;
@@ -108,6 +107,7 @@ python3 compare.py examples/library-search.json
 
 ## 最近更新
 
+- **2026-12-10** · [#6](https://github.com/orangejustin/awesome-rsi-receipts/pull/6)：在“运行框架设计”里新增 Anthropic 的 Unhobbling agent harnesses，在“编排多个智能体”里新增费马大定理的两次形式化；去掉 Stars 徽章。
 - **2026-12-09** · [#3](https://github.com/orangejustin/awesome-rsi-receipts/pull/3)：在“运行框架设计”里新增 Freehand，一个几乎把所有决定都交给模型的运行框架。
 - **2026-12-09** · [#2](https://github.com/orangejustin/awesome-rsi-receipts/pull/2)：新增 47 条资料；新增六个小节，讲多个智能体组成的自我改进循环怎么跑（编排、沙箱、审查与测试、自己写评测、什么时候由人决定、一个还是多个）；新增一条证据记录，记录外部团队对 Hyperagents 消融实验的复跑；新增一张分工图和一个最小可用的循环，说明循环里谁负责什么；重做首页；上线网站。
 - **2026-11-22** · [#1](https://github.com/orangejustin/awesome-rsi-receipts/pull/1)：发布 15 条证据记录、按问题分组的资料来源，以及保证内容可靠的检查脚本。
@@ -310,6 +310,7 @@ flowchart LR
 - Anthropic · [Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps)：在同一个应用需求上，比较“规划、生成、评估”三角色运行框架和单个智能体：前者 6 小时、200 美元，后者 20 分钟、9 美元。没有公布质量评分，作者也说负责评估的模型对模型产出偏宽松。
 - [Freehand](https://arxiv.org/abs/2612.02442v1)（[代码](https://github.com/microsoft/FreeHand)）：一个运行框架，只给模型一个 bash 工具、约 200 词的运行说明、一份它自己能改的对话记录文件和一个成本计数器，其余都交给模型决定。和 Codex、Claude Code、Gemini CLI 相比，它在 5 个基准、11 组前沿模型设置里全部胜出，平均高 5.1 分、成本低 49%（代码库 README 写的是 45%），但单看每组，校正后只有 4 组的分数优势显著；在 Terminal-Bench 4 上换成 3 个较弱的模型，原厂运行框架又赢回来。在只用一个模型的消融实验里，让模型自己管理上下文把成本降了 7%–19%，准确率没有变化。所有基线都由作者自己跑，部分基线的成本记录不完整，所以这些成本偏低；这个工具也没有沙箱，执行命令前不会请求确认。
 - Lauren Tan（poteto）· [All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g)，以及关于[把审查的 token 花在验证上](https://x.com/poteto/status/2117437607940681849)和[信任倒金字塔](https://x.com/poteto/status/2111133080526495985)的帖子：把每一次重复出现的纠正变成 lint 规则、类型或测试；token 花在运行时验证和形式化验证上，而不是对抗式的审查智能体；演讲里说，后者容易纠缠细枝末节。这是一个团队的做法和自报数字，没有对照条件。
+- Anthropic · [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)：文章认为，为弥补旧模型短板而加的结构（反复核对的固定步骤、每次调用工具都过审查、强制分派子智能体、CRITICAL 这类加重语气的词、给得太少的 token 预算、不让模型看到时间），现在得不偿失；文章还附带了审计命令：Claude Code 里的提示词审计，以及 claude-api 技能里给自建运行框架用的提示词审计和运行框架审计。在一个客服工单玩具基准上，审查让单张工单成本约增加 89%，固定的复查步骤约增加 23%，准确率都没有提高；强制分派子智能体约增加 55%。把 8 种反模式逐个埋进去分别跑审计后，单张工单成本平均降低约 23%，准确率从 99.1% 升到 99.9%。这些反模式是作者自己埋进去的，作者也说结果只作示意；Claude Code 针对 Opus 5 和 Fable 5 把系统提示词删掉八成以上，并说在编程评测上“没有可测量的损失”，但没有给出评测数字。
 
 <a name="orchestrating-several-agents"></a>
 
@@ -319,6 +320,7 @@ flowchart LR
 - OpenAI · [Symphony](https://openai.com/index/open-source-codex-orchestration-symphony)（[代码](https://github.com/openai/symphony)）：把工单系统当作控制面：每个未关闭的工单分到一个智能体工作区，运行结束时进入人工审查，而不是直接标为完成。报告中合入 PR 增加 500%，只来自部分内部团队的三周数据，没有质量或回滚数字。
 - Anthropic · [Claude Code agent teams](https://code.claude.com/docs/en/agent-teams) 和 OpenAI · [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)：Claude Code 里主智能体和队友共享任务列表和消息箱；Codex 内置探索和执行两种角色（审查是自定义示例），子智能体继承父智能体的沙箱。两份文档都提醒 token 用量更高、同时改同一文件会冲突，都没有报告实测收益。
 - Lauren Tan · [pstack](https://github.com/cursor/plugins/tree/cdc384e8db8b16cd19717e2d12ed5597c10eaeeb/pstack)：Lauren Tan（poteto）做的技能包，支持 Cursor、Claude Code 和 Codex：爬山式迭代流程（每个被接受的改进单独一个 commit）、多个模型同台竞争的 arena、把独立子任务分给多个智能体的 swarm，以及需要人批准的技能修改建议。没有实测结果。
+- Anthropic · [Formalizing Fermat's Last Theorem](https://www.anthropic.com/research/formalizing-fermats-last-theorem) 和 [Safely scaling multi-agent teams with Claude Fable 5.2](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/)：第一次形式化里，早期尝试的智能体弄丢了项目进度，换到 Prove2Me（一个维护定理依赖图的平台）后才完成：一名研究员和几十个智能体、11 天、约 60 亿输出 token。第二次没有 Prove2Me，也没有研究员指导：1,000 个智能体（1 个主智能体、999 个辅助智能体）各有自己的 git 分支，共用一个 SQL 数据库，没有消息工具，每次调用工具前都由分类器检查；主智能体自己建表，团队用 28.7 小时、三分之一的输出 token 完成证明。两次用的模型不同（第一次是大致相当于 Fable 5.1 的内部模型，第二次是早期版 Fable 5.2），第二次事先拿到了 60 条待证命题、一句话的证明路线概要，以及第一次证明里的 47 个引理，中途在第 18 小时左右重启过一次，作者也称之为玩具实验，所以两次不是对等比较；两份证明都由 Lean 检查。
 
 <a name="sandboxes-keep-the-grader-out-of-reach"></a>
 
