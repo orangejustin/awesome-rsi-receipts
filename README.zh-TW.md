@@ -24,7 +24,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-e8e2d6?labelColor=5e5c56" alt="授權：MIT"></a>
 </p>
 
-<p align="center"><sub><!-- counts -->16 條證據記錄 · 86 篇論文 · 10 個程式碼庫 · 23 篇文章 · 2 則貼文<!-- /counts --> · <a href="#how-entries-are-chosen">收錄標準</a></sub></p>
+<p align="center"><sub><!-- counts -->16 條證據記錄 · 86 篇論文 · 10 個程式碼庫 · 24 篇文章 · 2 則貼文<!-- /counts --> · <a href="#how-entries-are-chosen">收錄標準</a></sub></p>
 
 <p align="center">
   <b><a href="https://orangejustin.github.io/awesome-rsi-receipts/">網站</a></b> &nbsp;·&nbsp;
@@ -107,6 +107,7 @@ python3 compare.py examples/library-search.json
 
 ## 最近更新
 
+- **2026-12-10** · [#7](https://github.com/orangejustin/awesome-rsi-receipts/pull/7)：在「模型權重」裡新增 Weight Space Labs 的 Theta，歸為迭代模型的工具，而不是自我改進的證據。
 - **2026-12-10** · [#6](https://github.com/orangejustin/awesome-rsi-receipts/pull/6)：在「執行框架設計」裡新增 Anthropic 的 Unhobbling agent harnesses，在「編排多個代理」裡新增費馬最後定理的兩次形式化；拿掉 Stars 徽章。
 - **2026-12-09** · [#3](https://github.com/orangejustin/awesome-rsi-receipts/pull/3)：在「執行框架設計」裡新增 Freehand，一個幾乎把所有決定都交給模型的執行框架。
 - **2026-12-09** · [#2](https://github.com/orangejustin/awesome-rsi-receipts/pull/2)：新增 47 條資料；新增六個小節，講多個代理組成的自我改進迴圈怎麼跑（編排、沙箱、審查與測試、自己寫評測、什麼時候由人決定、一個還是多個）；新增一條證據記錄，記錄外部團隊對 Hyperagents 消融實驗的重跑；新增一張分工圖和一個最小可用的迴圈，說明迴圈裡誰負責什麼；重做首頁；上線網站。
@@ -402,6 +403,7 @@ flowchart LR
 - [Frontis-MA1 / OpenMLE](https://arxiv.org/abs/2607.28568v1)：訓練模型執行程式演化步驟，區分模型和框架各自的貢獻。訓練資料與評估基準相互隔離，這一點來自作者自述。
 - [What Do Imperfect Verifiers Teach Models?](https://arxiv.org/abs/2612.10167v1)：先用一個會獎勵「帶標記的錯誤答案」的驗證器訓練，再用正確解答修復模型。兩條修復後的譜系在保留集上準確率相當（69% 和 70%），可一旦有偏的驗證器回來，它們再次鑽空子的頻率差別很大。任務是算術題，兩個模型家族。
 - [Third Eye](https://arxiv.org/abs/2611.12988v1)：每次自我更新，都在當下打一次分、再做一次更新後再打一次分，篩選和打分用不同的題。當下看來最好的那次更新，立刻是 +0.02 分，下一次更新後變成 −1.76 分。模型規模 3–8B，兩個任務。
+- Weight Space Labs · [Theta](https://weightspacelabs.ai/theta/)（[程式碼](https://github.com/weightspacelabs/theta)）：用來迭代模型的工具，不是自我改進的證據。它用 5 萬個開放權重模型訓練一個 VAE，把權重編碼成潛在向量，再透過凍結的解碼器以 Adam 最佳化潛在向量。在一個小型 CIFAR-10 CNN 上，Theta-200M（前 1,500 步固定潛在向量的範數）達到 66% 測試準確率的步數中位數為 2,822；直接對權重用 Adam，沿用 NiNo 論文的學習率要 7,934 步，調校學習率後要 5,804 步（10 個隨機種子）。但依作者註腳估算，Theta 這條路線約 2·10¹⁴ FLOPs，直接對權重用 Adam 約 2·10¹³。在小型 ViT 和 Higgs MLP 上，不加限制的潛在空間最佳化在三種規模的 Theta 下，步數加速比只有 0.97–1.24 倍。同等運算量下是否更強、能否讓下一輪改進更好，都還沒有證據。
 
 <a name="risk-and-governance"></a>
 

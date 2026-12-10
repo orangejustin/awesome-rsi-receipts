@@ -24,7 +24,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-e8e2d6?labelColor=5e5c56" alt="许可证：MIT"></a>
 </p>
 
-<p align="center"><sub><!-- counts -->16 条证据记录 · 86 篇论文 · 10 个代码库 · 23 篇文章 · 2 条帖子<!-- /counts --> · <a href="#how-entries-are-chosen">收录标准</a></sub></p>
+<p align="center"><sub><!-- counts -->16 条证据记录 · 86 篇论文 · 10 个代码库 · 24 篇文章 · 2 条帖子<!-- /counts --> · <a href="#how-entries-are-chosen">收录标准</a></sub></p>
 
 <p align="center">
   <b><a href="https://orangejustin.github.io/awesome-rsi-receipts/">网站</a></b> &nbsp;·&nbsp;
@@ -107,6 +107,7 @@ python3 compare.py examples/library-search.json
 
 ## 最近更新
 
+- **2026-12-10** · [#7](https://github.com/orangejustin/awesome-rsi-receipts/pull/7)：在“模型权重”里新增 Weight Space Labs 的 Theta，归为迭代模型的工具，而不是自我改进的证据。
 - **2026-12-10** · [#6](https://github.com/orangejustin/awesome-rsi-receipts/pull/6)：在“运行框架设计”里新增 Anthropic 的 Unhobbling agent harnesses，在“编排多个智能体”里新增费马大定理的两次形式化；去掉 Stars 徽章。
 - **2026-12-09** · [#3](https://github.com/orangejustin/awesome-rsi-receipts/pull/3)：在“运行框架设计”里新增 Freehand，一个几乎把所有决定都交给模型的运行框架。
 - **2026-12-09** · [#2](https://github.com/orangejustin/awesome-rsi-receipts/pull/2)：新增 47 条资料；新增六个小节，讲多个智能体组成的自我改进循环怎么跑（编排、沙箱、审查与测试、自己写评测、什么时候由人决定、一个还是多个）；新增一条证据记录，记录外部团队对 Hyperagents 消融实验的复跑；新增一张分工图和一个最小可用的循环，说明循环里谁负责什么；重做首页；上线网站。
@@ -402,6 +403,7 @@ flowchart LR
 - [Frontis-MA1 / OpenMLE](https://arxiv.org/abs/2607.28568v1)：训练模型执行程序演化步骤，区分模型和框架各自的贡献。训练数据与评估基准相互隔离，这一点来自作者声明。
 - [What Do Imperfect Verifiers Teach Models?](https://arxiv.org/abs/2612.10167v1)：先用一个会奖励“带标记的错误答案”的验证器训练，再用正确解答修复模型。两条修复后的谱系在留出集上准确率相当（69% 和 70%），可一旦有偏的验证器回来，它们再次钻空子的频率差别很大。任务是算术题，两个模型家族。
 - [Third Eye](https://arxiv.org/abs/2611.12988v1)：每次自我更新，都在当下打一次分、再做一次更新后再打一次分，筛选和打分用不同的题。当下看来最好的那次更新，立刻是 +0.02 分，下一次更新后变成 −1.76 分。模型规模 3–8B，两个任务。
+- Weight Space Labs · [Theta](https://weightspacelabs.ai/theta/)（[代码](https://github.com/weightspacelabs/theta)）：用来迭代模型的工具，不是自我改进的证据。它用 5 万个开放权重模型训练一个 VAE，把权重编码成隐变量，再通过冻结的解码器用 Adam 优化隐变量。在一个小型 CIFAR-10 CNN 上，Theta-200M（前 1,500 步固定隐变量范数）达到 66% 测试准确率的步数中位数为 2,822；直接对权重用 Adam，沿用 NiNo 论文的学习率要 7,934 步，调参后要 5,804 步（10 个随机种子）。但按作者脚注估算，Theta 这条路线约 2·10¹⁴ FLOPs，直接对权重用 Adam 约 2·10¹³。在小型 ViT 和 Higgs MLP 上，不加约束的隐空间优化在三种规模的 Theta 下，步数加速比只有 0.97–1.24 倍。同等算力下是否更强、能否让下一轮改进更好，都还没有证据。
 
 <a name="risk-and-governance"></a>
 
