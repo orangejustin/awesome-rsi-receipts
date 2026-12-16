@@ -24,7 +24,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-e8e2d6?labelColor=5e5c56" alt="许可证：MIT"></a>
 </p>
 
-<p align="center"><sub><!-- counts -->16 条证据记录 · 97 篇论文 · 10 个代码库 · 34 篇文章 · 3 条帖子<!-- /counts --> · <a href="#how-entries-are-chosen">收录标准</a></sub></p>
+<p align="center"><sub><!-- counts -->16 条证据记录 · 99 篇论文 · 10 个代码库 · 35 篇文章 · 3 条帖子<!-- /counts --> · <a href="#how-entries-are-chosen">收录标准</a></sub></p>
 
 <p align="center">
   <b><a href="https://orangejustin.github.io/awesome-rsi-receipts/">网站</a></b> &nbsp;·&nbsp;
@@ -107,6 +107,7 @@ python3 compare.py examples/library-search.json
 
 ## 最近更新
 
+- **2026-12-16** · [#12](https://github.com/orangejustin/awesome-rsi-receipts/pull/12)：在“运行框架设计”里新增 HER-Bench，在“编排多个智能体”里新增 Anthropic 重新设计源代码管理的文章，在“审查与测试”里新增 SCATE。
 - **2026-12-13** · [#11](https://github.com/orangejustin/awesome-rsi-receipts/pull/11)：12 月上半月新增 21 条来源：11 篇论文、9 篇文章和 1 条帖子，涉及接受规则与噪声、集群的可见性、评判模型组合、运行框架对比、一起沙箱事件，以及几套新的 AI 研究基准。
 - **2026-12-10** · [#8](https://github.com/orangejustin/awesome-rsi-receipts/pull/8)：在“AI 能做 AI 研究吗？”里新增 RSI-Infra Bench，并注明每项任务只跑一次、总分会重新拟合。
 - **2026-12-10** · [#7](https://github.com/orangejustin/awesome-rsi-receipts/pull/7)：在“模型权重”里新增 Weight Space Labs 的 Theta，归为迭代模型的工具，而不是自我改进的证据。
@@ -321,6 +322,7 @@ flowchart LR
 - Anthropic · [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)：文章认为，为弥补旧模型短板而加的结构（反复核对的固定步骤、每次调用工具都过审查、强制分派子智能体、CRITICAL 这类加重语气的词、给得太少的 token 预算、不让模型看到时间），现在得不偿失；文章还附带了审计命令：Claude Code 里的提示词审计，以及 claude-api 技能里给自建运行框架用的提示词审计和运行框架审计。在一个客服工单玩具基准上，审查让单张工单成本约增加 89%，固定的复查步骤约增加 23%，准确率都没有提高；强制分派子智能体约增加 55%。把 8 种反模式逐个埋进去分别跑审计后，单张工单成本平均降低约 23%，准确率从 99.1% 升到 99.9%。这些反模式是作者自己埋进去的，作者也说结果只作示意；Claude Code 针对 Opus 5 和 Fable 5 把系统提示词删掉八成以上，并说在编程评测上“没有可测量的损失”，但没有给出评测数字。
 - [MiniMax Code](https://arxiv.org/abs/2612.13801v1)（[代码](https://github.com/MiniMax-AI/minimax-code)）：把同一个冻结的模型检查点放进八套编码运行框架，各用其默认配置，在同样的 230 项任务上用固定的验证器评测。排名前六的成绩彼此相差不到 1.31 分（56.87% 到 58.18%），每项任务消耗的 token 却相差最多 2.3 倍（20.68M 对 48.23M），八套之间相差 2.8 倍，而且报告自家的运行框架与每个一线对手相比，配对区间都包含 0，可见在这里运行框架影响成本远多于影响正确率。这是厂商自己的报告，任务集也由其自行挑选，八套框架的对比只跑了一次。
 - Lauren Tan（poteto） · [A prompt to audit agent-facing text](https://x.com/poteto/status/2128595523787431957)：让智能体把 AGENTS.md、skills 和各类规则文件中能转化的部分改写成代码、类型、lint 和测试，剩下的文字只有通过盲测消融才保留：事先写好裁剪规则，每种条件跑三次相互隔离的重复实验，再由另一个模型对去掉来源信息的 diff 打分。这是一份做法，不是结论，帖子没有给出消融的数据。
+- [HER-Bench](https://arxiv.org/abs/2612.09903v1)（[代码](https://github.com/kekekawaii2839/her-bench)）：让一个“构建者”智能体编写驱动另一个智能体（Claude Haiku 5.5）做研究任务的运行框架，任务取自 37 篇 ICLR 2025 论文；构建者根据开发集上的评测记录改四轮，再自己挑出最好的版本，然后拿另一批论文的 66 项留出任务来打分。七个构建者自选的版本在留出集上全都超过各自的初版，平均分从 0.54 升到 2.08（满分 4），与开发集上的提升相当；延长到九轮后，最强的两个构建者在前几轮就到顶，后面几轮只是更贴合开发集论文，留出集上没有再提高。每个版本只跑一次、由同一个 LLM 评判（Claude Opus 5.5）打分，进化后的运行框架每项任务的成本是初版的 1.6 到 6.0 倍，评分规则也始终固定，所以它测的是一个智能体改另一个智能体的运行框架，而不是模型改进自己。
 
 <a name="orchestrating-several-agents"></a>
 
@@ -334,6 +336,7 @@ flowchart LR
 - Anthropic · [Migrating our Messages API to Rust](https://www.anthropic.com/engineering/migrating-api-to-rust)：由一个协调者 Claude 把 Python 版与 Rust 版之间每一类新的结果差异交给各自的工作智能体在沙箱里处理，修复要拿回放的生产流量来验证，每个 PR 都由工程师审查。测试通过率约 98% 时，真实生产输入的匹配率只有约四分之一；而且复查移植过来的测试时，发现 100 多处断言被削弱。第一方经验，只有这一次迁移，没有给出智能体数量和成本。
 - Anthropic · [Using a "chaos loop" to harden the Claude Docs launch](https://claude.dev/blog/chaos-loop-claude-docs-launch/)：一个 Claude Code 协调者在预发环境上跑了两周的压测加修复循环，最忙的一周同时约有 11 个子智能体，峰值 30 个，审批规则事先定好：改库表结构和存储方式要交给人，容易回滚的改动 Claude 可以自己部署。作者称 9 月上线后 20 亿次请求中只有 60 次服务器错误，按标价算用掉约 12.5 万美元的推理费用。只有这一次上线，没有对照条件，也没说这 20 亿次请求统计的是多长时间。
 - SpaceXSI · [Grok Bot for Engineering](https://grok.com/guides/bot/grok-bot-for-engineering)：一位工程师如何同时运行 200 多个云端智能体（此前手工管理只能到 15 个），靠五个各管一个领域的“工程师 bot”每 30 分钟复查一遍所有待合入的 PR，只有在“审查结论高度确信且影响面很小”时才不经人直接合并。这是厂商自己的指南，只给了一个 PR 数量（某位工程师一个月 2,000 多个 PR），没有回滚率或质量数据。
+- Anthropic · [Redesigning source control at Anthropic](https://www.anthropic.com/engineering/redesigning-source-control)：智能体规模的流量把 git 压垮的经过：合入单体仓库的改动从 2026 年 5 月每天约 2,500 个涨到 9 月每天 30,000 多个，CI 每天检出约 2,500 万次，于是一个七人团队用五个月把 git 换成了 Scion，一个始终在线、以服务端为主的系统。部分代码由 Claude 编写，包括重写数据导入流程，内存降到原来的 1/20、速度提高 4 倍；各个组件由 Claude 实例盯着，设计约束由工程师来定。文章也说 Claude 做对抗式审查时容易过度设计，智能体有时会违反核心约束。这是给大量智能体用的基础设施，不是改进循环，数字都是公司自己给的，作者也说 Scion 只适合非常大的单体仓库。
 
 <a name="sandboxes-keep-the-grader-out-of-reach"></a>
 
@@ -354,6 +357,7 @@ flowchart LR
 - Anthropic · [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)：这个团队检查智能体产出的几条规矩：审查器只从基准分支读取自己的规则，这样 PR 改不动评判自己的标准；连续三轮修不好，Claude 就交给人；要新增一条审查规则，同一类遗漏得在至少两个 PR 里出现过，还要三个智能体尝试推翻它，最后由人在 PR 里批准。这些是做法而不是测量，文中唯一的数字（另设评分量表后任务成功率最多提高 10 分）没有公布方法。
 - [When Solver Progress Outruns Selection](https://arxiv.org/abs/2612.12902v1)：把自我演化的智能体生成的候选结果存下来，再用不同的筛选器在同一批候选上回放，从而把“能产出什么”和“最终选中什么”分开衡量。在 AppWorld 上，这个差距十轮之内从 8.7 分扩大到 23.8 分，换成更强的固定评判模型后依然存在。三套基准、五个随机种子；作者自己的筛选器在那里拿到 4.7 分的提升，而在 SWE-bench Verified 上的 0.8 分提升并不显著。
 - [When Majority Vote Hurts](https://arxiv.org/abs/2612.11523v1)：先把评判模型组合、提示词和投票规则固定下来再打分，然后在对抗性的 AgentDojo 轨迹上，让五家厂商模型的多数投票与单个冻结的评判模型对打。在 185 条针对评判模型见过的任务新生成的注入样本上，单个评判模型以 0.110 的平衡准确率胜出；但在干净的网页轨迹上，十一个开源权重模型组成的评审团看不出差距，而在 SWE-agent 轨迹上多数投票反而更好，所以这是评审团与基准的交互作用，不是一条通用规律。只有一个生成轨迹的智能体、460 个完整样本，交叉拟合得到的主要差距 0.084 其置信区间包含 0，冻结过程没有外部时间戳，而且作者自己的置信度关卡没达到事先设定的阈值。
+- [SCATE](https://arxiv.org/abs/2607.08983v2)：替代那个一直催编码智能体“再多写点测试”的人：一个上下文多臂老虎机监督器读取覆盖率和类复杂度指标，每一轮决定是继续写、加上程序分析，还是停下；新的测试文件必须能编译、能通过、不降低覆盖率才会保留。用 Gemini CLI 在 80 个复杂的 Defects4J 类上，变异分数达到 64.7%，而同一个智能体在无人监督下连续提示八轮只有 59.6% 和 58.1%（p ≤ 0.002），每个类的成本相近。只有一个基准、一种语言，训练和评测的类来自同一批项目，代码要等论文发表后才公开；监督器决定的是要不要继续推，而不是测试该检查什么。
 
 <a name="writing-your-own-eval"></a>
 
