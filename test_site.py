@@ -56,6 +56,19 @@ class Site(unittest.TestCase):
         counts = self.data["counts"]
         self.assertEqual(sum(counts[k] for k in build.KINDS), len(lines))
 
+    def test_sources_json_lists_every_entry(self):
+        index = json.loads((self.out / "sources.json").read_text(encoding="utf-8"))
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        entries = [e for sec in index["sections"] for e in sec["entries"]]
+        self.assertEqual(len(entries), len(source_lines(readme)))
+        self.assertEqual([sec["id"] for sec in index["sections"]], [g["id"] for g in self.data["groups"]])
+        self.assertEqual(len(index["receipts"]), self.data["counts"]["receipts"])
+        for e in entries:
+            self.assertTrue(e["summary"], e["title"])
+            for url in [e["url"], e["receipt"]] + [l["url"] for l in e["links"]]:
+                if url:
+                    self.assertRegex(url, r"^https?://", e["title"])
+
     def test_translations_line_up_with_english(self):
         readmes = {lang: build.parse_readme((ROOT / name).read_text(encoding="utf-8"))
                    for lang, name in build.LANGS.items()}
