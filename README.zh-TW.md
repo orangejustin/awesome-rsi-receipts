@@ -107,7 +107,7 @@ python3 compare.py examples/library-search.json
 
 ## 最近更新
 
-- **2026-12-17** · [#14](https://github.com/orangejustin/awesome-rsi-receipts/pull/14)：新增 11 篇 12 月論文，其中 4 篇放進「審查與測試」，談審查者和驗證器多常錯拒或錯放（RSI-Audit、FalseLead、驗證器判定、驗證器錯誤放行）；另有抗雜訊的接受規則（Onus）、記憶與直接重新取樣的比較、環境悄悄改變、自我改進迴圈的統合分析、token 成本、不靠自我診斷的修復，以及並行代理之間的合併衝突。
+- **2026-12-17** · [#15](https://github.com/orangejustin/awesome-rsi-receipts/pull/15)：新增 11 篇 12 月論文，其中 4 篇放進「審查與測試」，談審查者和驗證器多常錯拒或錯放（RSI-Audit、FalseLead、驗證器判定、驗證器錯誤放行）；另有抗雜訊的接受規則（Onus）、記憶與直接重新取樣的比較、環境悄悄改變、自我改進迴圈的統合分析、token 成本、不靠自我診斷的修復，以及並行代理之間的合併衝突。
 - **2026-12-17** · [#13](https://github.com/orangejustin/awesome-rsi-receipts/pull/13)：在「什麼時候該由人決定？」裡新增 Anthropic 的 Rethinking Claude Code best practices。
 - **2026-12-16** · [#12](https://github.com/orangejustin/awesome-rsi-receipts/pull/12)：在「執行框架設計」裡新增 HER-Bench，在「編排多個代理」裡新增 Anthropic 重新設計原始碼管理的文章，在「審查與測試」裡新增 SCATE。
 - **2026-12-13** · [#11](https://github.com/orangejustin/awesome-rsi-receipts/pull/11)：12 月上半月新增 21 條來源：11 篇論文、9 篇文章和 1 則貼文，涉及接受規則與雜訊、叢集的可見性、評判模型組合、執行框架對比、一起沙箱事件，以及幾套新的 AI 研究基準。
