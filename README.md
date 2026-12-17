@@ -23,7 +23,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-e8e2d6?labelColor=5e5c56" alt="MIT license"></a>
 </p>
 
-<p align="center"><sub><!-- counts -->16 receipts · 99 papers · 10 repositories · 35 articles · 3 posts<!-- /counts --> · <a href="#how-entries-are-chosen">how entries are chosen</a></sub></p>
+<p align="center"><sub><!-- counts -->16 receipts · 99 papers · 10 repositories · 36 articles · 3 posts<!-- /counts --> · <a href="#how-entries-are-chosen">how entries are chosen</a></sub></p>
 
 <p align="center">
   <b><a href="https://orangejustin.github.io/awesome-rsi-receipts/">Website</a></b> &nbsp;·&nbsp;
@@ -100,6 +100,7 @@ Both versions pass 2 of 4 synthetic tasks, yet one task improves and one regress
 
 ## What's new
 
+- **2026-12-17** · [#13](https://github.com/orangejustin/awesome-rsi-receipts/pull/13): Added Anthropic's Rethinking Claude Code best practices to the section on when a human should decide, next to auto mode.
 - **2026-12-16** · [#12](https://github.com/orangejustin/awesome-rsi-receipts/pull/12): Added HER-Bench to Harness design, Anthropic's source control redesign to Orchestrating several agents and SCATE to Reviewers and tests.
 - **2026-12-13** · [#11](https://github.com/orangejustin/awesome-rsi-receipts/pull/11): Added 21 sources in the first half of December: 11 papers, 9 articles and a post, on accept rules and noise, swarm visibility, judge panels, harness comparisons, a sandbox incident and new AI-research benchmarks.
 - **2026-12-10** · [#8](https://github.com/orangejustin/awesome-rsi-receipts/pull/8): Added RSI-Infra Bench to Can AI do AI research?, with its one run per task and its refitted score.
@@ -334,6 +335,7 @@ Each entry says what it is and where its evidence stops. Unless an entry says ot
 ### When should a human decide?
 
 - Anthropic · [How we built Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode) and [Measuring AI agent autonomy in practice](https://www.anthropic.com/research/measuring-agent-autonomy) - A classifier gate blocks 0.4% of benign actions, lets through 17% of real overeager ones, and hands control back to a person after repeated denials; experienced users auto-approve over 40% of sessions against about 20% for new users. Internal data; the overeager test set has 52 cases.
+- Anthropic · [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/) - Lydia Hallie's playbook for sessions that run for hours with no one watching: cut instructions written for older models, let auto mode approve commands, put what cannot be undone behind deny rules and a sandbox, make a Stop hook exit with code 2 so a failed check sends Claude back to fix it, have a separate Claude session review every PR before a person does, and let one session start the others. Its one measured result is a planted-command test from August: 1,053 paid testers each met one clearly dangerous command swapped in for a permission prompt, and only about 14% caught it, while auto mode blocked 89% of the same commands. The authors say this shows who catches a planted command, not how often one comes up or gets through in normal work, and that auto mode lowers the risk without removing it; the rest is first-party advice without measurements. Also given as a talk at [AI Engineer CODE](https://ai.engineer/code/2026/talks/lydia-hallie) on 2026-11-11.
 - [HiL-Bench](https://arxiv.org/abs/2604.09408v4) - Hides blockers in tasks so the agent must decide when to ask a person, and scores that decision. No frontier model recovers more than a fraction of its full-information performance when it has to decide whether to ask.
 - [From Software Factory to Solution Factory](https://arxiv.org/abs/2611.38501v1) - A coding-agent pipeline that changes its own scripts only through human-approved proposals; an independent second agent found 8 of 10 gate defects its own harness missed. One operator over 20 days, no ungated comparison, and the author designed the system.
 - Anthropic · [Our PRs doubled every 45 days](https://claude.dev/blog/our-prs-doubled-every-45-days/) - Risk tiers decide how many people approve an agent-written change: two for high risk, one for lower risk once the checks pass, and none for some low-risk code, but never none for billing, user data, security, login or credentials. Weekly merges rose from 3,099 to 38,876 while reverts per 1,000 changes fell from 4.9 to 1.6, and 96% of changes landed with one human reviewer or none. Before and after with no control, and the reviewer's "close to 80%" incident catch rate is measured on the internal incident set it was built and tuned on.
