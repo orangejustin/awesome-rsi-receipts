@@ -24,7 +24,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-e8e2d6?labelColor=5e5c56" alt="授權：MIT"></a>
 </p>
 
-<p align="center"><sub><!-- counts -->16 條證據記錄 · 99 篇論文 · 10 個程式碼庫 · 35 篇文章 · 3 則貼文<!-- /counts --> · <a href="#how-entries-are-chosen">收錄標準</a></sub></p>
+<p align="center"><sub><!-- counts -->16 條證據記錄 · 99 篇論文 · 10 個程式碼庫 · 36 篇文章 · 3 則貼文<!-- /counts --> · <a href="#how-entries-are-chosen">收錄標準</a></sub></p>
 
 <p align="center">
   <b><a href="https://orangejustin.github.io/awesome-rsi-receipts/">網站</a></b> &nbsp;·&nbsp;
@@ -107,6 +107,7 @@ python3 compare.py examples/library-search.json
 
 ## 最近更新
 
+- **2026-12-17** · [#13](https://github.com/orangejustin/awesome-rsi-receipts/pull/13)：在「什麼時候該由人決定？」裡新增 Anthropic 的 Rethinking Claude Code best practices。
 - **2026-12-16** · [#12](https://github.com/orangejustin/awesome-rsi-receipts/pull/12)：在「執行框架設計」裡新增 HER-Bench，在「編排多個代理」裡新增 Anthropic 重新設計原始碼管理的文章，在「審查與測試」裡新增 SCATE。
 - **2026-12-13** · [#11](https://github.com/orangejustin/awesome-rsi-receipts/pull/11)：12 月上半月新增 21 條來源：11 篇論文、9 篇文章和 1 則貼文，涉及接受規則與雜訊、叢集的可見性、評判模型組合、執行框架對比、一起沙箱事件，以及幾套新的 AI 研究基準。
 - **2026-12-10** · [#8](https://github.com/orangejustin/awesome-rsi-receipts/pull/8)：在「AI 能做 AI 研究嗎？」裡新增 RSI-Infra Bench，並註明每項任務只跑一次、總分會重新擬合。
@@ -373,6 +374,7 @@ flowchart LR
 ### 什麼時候該由人決定？
 
 - Anthropic · [How we built Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode) 和 [Measuring AI agent autonomy in practice](https://www.anthropic.com/research/measuring-agent-autonomy)：一個分類器把關，誤攔 0.4% 的正常操作，放過 17% 真正越權的操作，連續被拒幾次後把控制權交還給人；老使用者超過 40% 的會話全自動批准，新使用者約 20%。依據是內部資料，越權測試集只有 52 個案例。
+- Anthropic · [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/)：Lydia Hallie 寫給「一跑幾個小時、沒人盯著」的會話的做法：刪掉為舊模型寫的指令，讓 auto mode 核准命令，撤銷不了的操作交給拒絕規則和沙箱，Stop hook 用結束碼 2 讓檢查失敗時 Claude 回去修，每個 PR 先讓另一個 Claude 會話審再給人看，由一個會話去啟動其他會話。全文唯一的量測結果來自 8 月一次埋雷測試：1,053 名付費測試者在會話中途遇到一條被換成明顯危險命令的權限提示，只有約 14% 的人攔下；同一批命令 auto mode 攔下了 89%。作者自己說明，這只比較誰更會攔埋好的命令，不說明正常工作裡這類命令多常出現、多常漏過，而且 auto mode 只是降低風險，不能消除；其餘內容是官方經驗，沒有量測資料。同名演講見 [AI Engineer CODE](https://ai.engineer/code/2026/talks/lydia-hallie)（2026-11-11）。
 - [HiL-Bench](https://arxiv.org/abs/2604.09408v4)：在任務裡埋下障礙，代理必須自己判斷什麼時候該問人，並對這個判斷打分。需要自己決定要不要問時，沒有一個前沿模型能找回資訊完整時表現的大部分。
 - [From Software Factory to Solution Factory](https://arxiv.org/abs/2611.38501v1)：一條程式設計代理流水線，只能透過人批准的提案修改自己的腳本；另一個獨立代理找出了 10 個關卡缺陷中的 8 個，而流水線自己的執行框架一個都沒發現。只有一位操作者、20 天，沒有無人把關的對照，系統也是作者自己設計的。
 - Anthropic · [Our PRs doubled every 45 days](https://claude.dev/blog/our-prs-doubled-every-45-days/)：按風險分級決定一個由代理寫的改動要幾個人核准：高風險兩人，較低風險在檢查通過後一人，部分低風險程式碼可以沒有人；但計費、使用者資料、安全、登入和憑證相關的程式碼永遠要人。每週合入量從 3,099 漲到 38,876，同期每千次改動的回滾從 4.9 降到 1.6，96% 的改動只經過一位人類審查者或沒有經過人。只有前後對比，沒有對照組；審查器「接近 80%」的事故檢出率，是在它自己建構並調校時所用的內部事故集上測的。
