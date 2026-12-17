@@ -37,7 +37,7 @@
   <b>English</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a>
 </p>
 
-**No self-improvement gain checked here has held up everywhere it was tested.** A harness tuned on HotpotQA [gained 12.34 points on HotpotQA's test set and lost 14.00 on DeepSearchQA](receipts/flashrsi-gepa.md). [A coding agent that rewrites itself](receipts/darwin-godel-machine.md) went from 20% to 50%, measured on 200 of SWE-bench Verified's 500 tasks. [An improver](receipts/stop.md) got better at improving with a strong model and worse with a weak one.
+**Of the nine self-improvement gains here that were tested beyond the tasks they were tuned on, none held up everywhere.** A harness tuned on HotpotQA [gained 12.34 points on HotpotQA's test set and 10.83 on MuSiQue, but lost 14.00 on DeepSearchQA](receipts/flashrsi-gepa.md). [A coding agent that rewrites itself](receipts/darwin-godel-machine.md) went from 20% to 50%, measured on 200 of SWE-bench Verified's 500 tasks. [An improver](receipts/stop.md) got better at improving with a strong model and worse with a weak one.
 
 This list collects the evidence behind claims of recursive self-improvement (RSI) in AI agents, so you can decide what to copy into your own loop and how to test it first. Each entry says what a source found and where its evidence stops. Handing the repo to your own agent? Point it at [AGENTS.md](AGENTS.md): a problem index and 16 rules, each tied to its sources.
 
@@ -45,7 +45,7 @@ This list collects the evidence behind claims of recursive self-improvement (RSI
   <tr>
     <td width="25%" valign="top"><b>🧾 Judge a claim</b><br>Each <a href="#receipts">receipt</a> asks one self-improvement claim the same seven questions and records what did not hold. <a href="#what-the-receipts-show">Four lessons</a> follow from them.</td>
     <td width="25%" valign="top"><b>🛠️ Build a loop</b><br><a href="#build-a-loop-who-does-what">Who does what</a> maps the orchestrator, workers, sandbox, eval, reviewer and human gate to the sources that test each one.</td>
-    <td width="25%" valign="top"><b>🤖 Hand it to your agent</b><br><a href="AGENTS.md">AGENTS.md</a> tells an agent how to read the list against your project: find the problem, apply the rule, open the sources.</td>
+    <td width="25%" valign="top"><b>🤖 Hand it to your agent</b><br><a href="AGENTS.md">AGENTS.md</a> tells an agent how to read the list against your project: find the problem, read the sources, then propose one change and its test.</td>
     <td width="25%" valign="top"><b>🌐 Browse the website</b><br><a href="https://orangejustin.github.io/awesome-rsi-receipts/">The site</a> has search, filters by kind and section, and every page in English, 简体中文 and 繁體中文.</td>
   </tr>
 </table>
@@ -96,7 +96,7 @@ Find the problem your loop has. Each row gives the first thing to change and whe
 | --- | --- | --- |
 | Keeps a change because it scored higher | Write the keep rule before the run, then retest the change task by task on tasks it was not picked on | [FlashRSI](receipts/flashrsi-gepa.md), [Your Research Loop Is Measuring Noise](https://arxiv.org/abs/2612.15967v1), [Make your own receipt](#make-your-own-receipt) |
 | Lets the agent see its tests, scores or keys | Move them out of the workers' sandbox and grade on inputs the agent never saw | [ImpossibleBench](https://arxiv.org/abs/2510.20270v1), [Sandboxes](#sandboxes-keep-the-grader-out-of-reach) |
-| Has a reviewer that is too strict or misses things | Turn corrections it keeps repeating into tests or lint rules, and run it without the coding agent's context | [Claude Code verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/), [Reviewers and tests](#reviewers-and-tests) |
+| Has a reviewer that is too strict or misses things | Turn corrections it keeps repeating into tests or lint rules, and run it without the coding agent's context | [OpenAI, Harness engineering](https://openai.com/index/harness-engineering/), [Cognition](https://cognition.com/blog/multi-agents-working), [Reviewers and tests](#reviewers-and-tests) |
 | Has no clear rule for what a person approves | Set approvals by risk before the run, and keep anything that cannot be undone behind a person | [Our PRs doubled every 45 days](https://claude.dev/blog/our-prs-doubled-every-45-days/), [When should a human decide?](#when-should-a-human-decide) |
 | Runs several agents at once | Give each its own worktree, limit what they see of each other, and compare with one agent on the same budget | [Full Visibility Makes Agent Swarms Converge Prematurely](https://arxiv.org/abs/2612.10221v1), [Build a loop](#build-a-loop-who-does-what) |
 | Has a harness that keeps growing | Remove rules written for older models one at a time, and test each removal | [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/), [Harness design](#harness-design) |
@@ -119,7 +119,7 @@ Find the problem your loop has. Each row gives the first thing to change and whe
 1. **Treat a result as the authors' claim until someone else reruns it.** 11 of the 16 receipts rest on the authors' report alone. Three were rerun by someone else, one was recalculated from released outcomes, and one, [AlphaEvolve](receipts/alphaevolve.md), produced results anyone can check.
 2. **Test every kept change beyond the tasks it was chosen on.** Nine receipts looked beyond the tasks a change was selected on. Seven came back mixed and two did not hold.
 3. **Give the old version the same budget before crediting the new method.** Simpler baselines often explain much of the gain. Given the same search space, [simple baselines match or beat](receipts/simple-baselines.md) published code-evolution methods. On Terminal-Bench, harness evolution [does not beat giving the unchanged harness more attempts](receipts/matched-budget.md), though in long-horizon games the direction reverses. In a study of notes learned from failures, [trying and keeping better-scoring notes without seeing the failures](receipts/failure-traces.md) reached about 60% of the total improvement; seeing the failures added 4.0 points.
-4. **Rerun with your own model before adopting someone else's method.** Other people's runs change the picture. With other models, [ADAS](receipts/adas.md) averaged below plain chain-of-thought in one competing group's rerun. An [outside rerun of Hyperagents](receipts/hyperagents-rerun.md) found that one added prompt sentence substantially narrows the gap the paper credited to self-improvement.
+4. **Rerun it yourself, with your own model and a fair baseline, before adopting someone else's method.** Other people's runs change the picture. With other models, [ADAS](receipts/adas.md) averaged below plain chain-of-thought in one competing group's rerun. An [outside rerun of Hyperagents](receipts/hyperagents-rerun.md) found that one added prompt sentence substantially narrows the gap the paper credited to self-improvement.
 
 ## Build a loop: who does what
 

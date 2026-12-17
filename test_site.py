@@ -63,11 +63,19 @@ class Site(unittest.TestCase):
         self.assertEqual(len(entries), len(source_lines(readme)))
         self.assertEqual([sec["id"] for sec in index["sections"]], [g["id"] for g in self.data["groups"]])
         self.assertEqual(len(index["receipts"]), self.data["counts"]["receipts"])
+        for r in index["receipts"]:
+            self.assertTrue(r["claim"] and r["result"] and r["open"], r["name"])
         for e in entries:
             self.assertTrue(e["summary"], e["title"])
             for url in [e["url"], e["receipt"]] + [l["url"] for l in e["links"]]:
                 if url:
                     self.assertRegex(url, r"^https?://", e["title"])
+
+    def test_rule_count_in_readmes_matches_agents_md(self):
+        rules = len(re.findall(r"^### \d+\. ", (ROOT / "AGENTS.md").read_text(encoding="utf-8"), re.M))
+        for name in build.LANGS.values():
+            text = (ROOT / name).read_text(encoding="utf-8")
+            self.assertRegex(text, rf"\b{rules} (rules|条规则|條規則)", name)
 
     def test_translations_line_up_with_english(self):
         readmes = {lang: build.parse_readme((ROOT / name).read_text(encoding="utf-8"))

@@ -362,11 +362,14 @@ def load_receipts(root):
         if path.name == "TEMPLATE.md":
             continue
         fields, body = receipts.parse(path)
-        claim = re.search(r"^\*\*Claim:\*\*\s*(.*?)(?=\n\s*\n|\Z)", body, re.M | re.S)
+        def para(label):
+            m = re.search(rf"^\*\*{label}:\*\*\s*(.*?)(?=\n\s*\n|\Z)", body, re.M | re.S)
+            return plain(" ".join(m.group(1).split())) if m else ""
         rows.append({"name": path.stem, "title": fields["title"], "question": fields["question"],
                      "system": fields["system"], "year": fields["year"], "changed": fields["changed"],
                      "verified": fields["verified"], "transfer": fields["transfer"],
-                     "claim": plain(" ".join(claim.group(1).split())) if claim else "", "body": body})
+                     "claim": para("Claim"), "result": para("Result"), "open": para("Open"),
+                     "body": body})
     order = list(receipts.CHANGED)
     return sorted(rows, key=lambda r: (order.index(r["changed"]), r["year"], r["title"]))
 
@@ -556,7 +559,7 @@ def sources_index(data):
                  "source found and where its evidence stops. Guidance for agents: " + BLOB + "AGENTS.md",
         "built": data["built"], "repo": REPO, "counts": data["counts"],
         "receipts": [{"name": r["name"], "title": r["title"], "question": r["question"], "claim": r["claim"],
-                      "changed": r["changed"], "verified": r["verified"], "transfer": r["transfer"],
+                      "result": r["result"], "open": r["open"], "changed": r["changed"], "verified": r["verified"], "transfer": r["transfer"],
                       "url": BLOB + f"receipts/{r['name']}.md"} for r in data["receipts"]],
         "sections": [{"id": g["id"], "title": g["title"]["en"], "readme": REPO + "#" + g["id"],
                       "entries": [{"title": e["title"], "url": absolute(e["url"]), "org": e["org"], "kind": e["kind"],
