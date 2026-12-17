@@ -32,20 +32,22 @@
   <b><a href="#receipts">證據記錄</a></b> &nbsp;·&nbsp;
   <b><a href="#sources">資料來源</a></b> &nbsp;·&nbsp;
   <b><a href="#build-a-loop-who-does-what">搭一個迴圈</a></b> &nbsp;·&nbsp;
+  <b><a href="AGENTS.md">給代理看（英文）</a></b> &nbsp;·&nbsp;
   <b><a href="CONTRIBUTING.md">參與貢獻</a></b>
   <br>
   <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <b>繁體中文</b>
 </p>
 
-[一個調校後的執行框架（harness）](receipts/flashrsi-gepa.md)在原測試集上提高了 **12.34 分**，換到一個遷移測試集提高了 **10.83 分**，換到另一個卻下降了 **14.00 分**。[一個自我改進的代理](receipts/darwin-godel-machine.md)把通過率從 20% 提高到了 50%，但測的是 500 道題中的 200 道。[一個改進程式](receipts/stop.md)用強模型時越改越好，換成弱模型卻越改越差。這些結果都是真的，但只看標題，很容易讀出不一樣的結論。
+**這裡有九項自我改進收益在調校任務之外測過，沒有一項處處站得住。** 一個在 HotpotQA 上調校的執行框架（harness），[在 HotpotQA 測試集上提高了 12.34 分，換到 MuSiQue 提高 10.83 分，換到 DeepSearchQA 卻下降了 14.00 分](receipts/flashrsi-gepa.md)。[一個會改寫自身程式碼的程式設計代理](receipts/darwin-godel-machine.md)把通過率從 20% 提高到 50%，但只測了 SWE-bench Verified 500 道題中的 200 道。[一個改進程式](receipts/stop.md)用強模型時越改越好，換成弱模型卻越改越差。
 
-本清單收集 AI 代理「遞迴自我改進」（RSI）主張背後的證據。它不是排行榜，也不執行任何代理。
+本清單收集 AI 代理「遞迴自我改進」（RSI）主張背後的證據，幫你判斷哪些做法值得搬進自己的迴圈，以及搬之前該怎麼測。每一條都寫明來源發現了什麼、證據到哪裡為止。想把這個儲存庫交給自己的代理去讀？讓它從 [AGENTS.md](AGENTS.md) 開始：裡面有按問題整理的索引和 16 條規則，每條都附了出處。
 
 <table>
   <tr>
-    <td width="33%" valign="top"><b>🧾 判斷一項主張</b><br>每條<a href="#receipts">證據記錄</a>都對一項自我改進主張問同樣的七個問題，並寫下哪些地方沒有成立。從中能看出<a href="#what-the-receipts-show">四個規律</a>。</td>
-    <td width="33%" valign="top"><b>🛠️ 搭一個迴圈</b><br><a href="#build-a-loop-who-does-what">誰負責什麼</a>把協調者、執行者、沙箱、評測、審查和人工把關，各自對應到檢驗過它的資料。</td>
-    <td width="33%" valign="top"><b>🌐 線上瀏覽</b><br><a href="https://orangejustin.github.io/awesome-rsi-receipts/">網站</a>可以搜尋，可以按類型和小節篩選，每一頁都有 English、簡體中文和繁體中文。</td>
+    <td width="25%" valign="top"><b>🧾 判斷一項主張</b><br>每條<a href="#receipts">證據記錄</a>都對一項自我改進主張問同樣的七個問題，並寫下哪些地方沒有成立。從中能看出<a href="#what-the-receipts-show">四條經驗</a>。</td>
+    <td width="25%" valign="top"><b>🛠️ 搭一個迴圈</b><br><a href="#build-a-loop-who-does-what">誰負責什麼</a>把協調者、執行者、沙箱、評測、審查和人工把關，各自對應到檢驗過它的資料。</td>
+    <td width="25%" valign="top"><b>🤖 交給你的代理</b><br><a href="AGENTS.md">AGENTS.md</a> 告訴代理怎麼對照你的專案讀這份清單：先找到問題，再讀出處，最後提出一處改動和檢驗它的辦法。</td>
+    <td width="25%" valign="top"><b>🌐 線上瀏覽</b><br><a href="https://orangejustin.github.io/awesome-rsi-receipts/">網站</a>可以搜尋，可以按類型和小節篩選，每一頁都有 English、簡體中文和繁體中文。</td>
   </tr>
 </table>
 
@@ -93,20 +95,23 @@ python3 compare.py examples/library-search.json
 
 ## 從這裡開始
 
-| 想弄明白 | 先讀 |
-| --- | --- |
-| 怎麼用多個代理搭一個迴圈 | [搭一個迴圈：誰負責什麼](#build-a-loop-who-does-what)，再看[編排多個代理](#orchestrating-several-agents) |
-| 為什麼一個亮眼的自我改進數字未必站得住 | [Darwin Gödel Machine](receipts/darwin-godel-machine.md) 的證據記錄，再看 [ADAS](receipts/adas.md) |
-| 改進程式本身到底有沒有變強 | [STOP](receipts/stop.md)，再看[外部團隊對 Hyperagents 的重跑](receipts/hyperagents-rerun.md) |
-| 多個代理之間怎麼分工 | Anthropic 的[多代理研究系統](https://www.anthropic.com/engineering/multi-agent-research-system)，再看 [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893v1) |
-| 人應該在哪些環節把關 | [Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode)，再看 [HiL-Bench](https://arxiv.org/abs/2604.09408v4) |
-| 怎麼在自己的任務上檢驗一次改動 | [製作自己的證據記錄](#make-your-own-receipt)，以及 Hamel Husain 的[實務指南](https://hamel.dev/blog/posts/field-guide/) |
-| 整個領域，包括還沒有證據記錄的工作 | [資料來源](#sources)：按問題分組的論文、稽核、基準和工具 |
+先找到你的迴圈遇到的問題。每一行寫了最先該改什麼、證據在哪裡。完整的索引、16 條規則和各自的出處都在 [AGENTS.md](AGENTS.md)。
+
+| 如果你的迴圈 | 先改這裡 | 去讀 |
+| --- | --- | --- |
+| 因為分數變高就留下改動 | 跑之前先寫好保留規則，再在沒參與挑選的任務上逐題重測 | [FlashRSI](receipts/flashrsi-gepa.md)、[Your Research Loop Is Measuring Noise](https://arxiv.org/abs/2612.15967v1)、[製作自己的證據記錄](#make-your-own-receipt) |
+| 讓代理看得到測試、分數或金鑰 | 把它們移出執行者的沙箱，用代理從沒見過的輸入來評分 | [ImpossibleBench](https://arxiv.org/abs/2510.20270v1)、[沙箱](#sandboxes-keep-the-grader-out-of-reach) |
+| 審查者太嚴，或者老是漏問題 | 把它反覆提的意見寫成測試或 lint 規則，並讓它審查時看不到程式設計代理的上下文 | [OpenAI：Harness engineering](https://openai.com/index/harness-engineering/)、[Cognition](https://cognition.com/blog/multi-agents-working)、[審查與測試](#reviewers-and-tests) |
+| 沒說清哪些事要人批准 | 跑之前按風險定好核准規則，無法撤銷的操作一律留給人 | [Our PRs doubled every 45 days](https://claude.dev/blog/our-prs-doubled-every-45-days/)、[什麼時候該由人決定？](#when-should-a-human-decide) |
+| 同時跑好幾個代理 | 每個用自己的 worktree，限制它們互相能看到多少，並和同等預算下的單個代理比一比 | [Full Visibility Makes Agent Swarms Converge Prematurely](https://arxiv.org/abs/2612.10221v1)、[搭一個迴圈](#build-a-loop-who-does-what) |
+| 執行框架越堆越多 | 為舊模型寫的規則一次刪一條，每刪一條都測一遍 | [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)、[執行框架設計](#harness-design) |
+| 準備照搬別人的方法，或者要換模型 | 先用自己的模型、按自己的保留規則跑一遍 | [ADAS](receipts/adas.md)、[證據記錄說明了什麼](#what-the-receipts-show) |
 
 <a name="whats-new"></a>
 
 ## 最近更新
 
+- **2026-12-17** · [#14](https://github.com/orangejustin/awesome-rsi-receipts/pull/14)：新增 [AGENTS.md](AGENTS.md)，給替自己專案讀這份清單的代理用：按問題整理的索引和 16 條規則；本頁開頭也改成從問題出發。
 - **2026-12-17** · [#15](https://github.com/orangejustin/awesome-rsi-receipts/pull/15)：新增 11 篇 12 月論文，其中 4 篇放進「審查與測試」，談審查者和驗證器多常錯拒或錯放（RSI-Audit、FalseLead、驗證器判定、驗證器錯誤放行）；另有抗雜訊的接受規則（Onus）、記憶與直接重新取樣的比較、環境悄悄改變、自我改進迴圈的統合分析、token 成本、不靠自我診斷的修復，以及並行代理之間的合併衝突。
 - **2026-12-17** · [#13](https://github.com/orangejustin/awesome-rsi-receipts/pull/13)：在「什麼時候該由人決定？」裡新增 Anthropic 的 Rethinking Claude Code best practices。
 - **2026-12-16** · [#12](https://github.com/orangejustin/awesome-rsi-receipts/pull/12)：在「執行框架設計」裡新增 HER-Bench，在「編排多個代理」裡新增 Anthropic 重新設計原始碼管理的文章，在「審查與測試」裡新增 SCATE。
@@ -122,10 +127,10 @@ python3 compare.py examples/library-search.json
 
 ## 證據記錄說明了什麼
 
-1. **大部分證據只有作者自己的報告。** 16 條證據記錄裡，11 條只能依據作者自己的報告。3 條有別人重跑過，1 條有人根據公開結果重新算過，只有 [AlphaEvolve](receipts/alphaevolve.md) 一條的結果任何人都能自己驗證。
-2. **還沒有哪項提升在所有測過的地方都成立。** 有 9 條記錄在篩選改動所用的任務之外也做了測試，其中 7 條有得有失，2 條提升未能維持。
-3. **更簡單的基線常常能解釋很大一部分提升。** 在相同的搜尋空間下，[簡單基線就能追平甚至超過](receipts/simple-baselines.md)已發表的程式碼演化方法。在 Terminal-Bench 上，執行框架演化[比不過讓原框架多試幾次](receipts/matched-budget.md)，不過在長時程遊戲裡方向相反。在一項「從失敗中整理筆記」的研究裡，[不看失敗、只是多試幾次並留下得分更高的筆記](receipts/failure-traces.md)，就拿到了約 60% 的總提升；看到失敗只多出 4.0 個百分點。
-4. **換別人來跑，結論就變了。** 換了模型之後，在一個競爭團隊的重跑裡，[ADAS](receipts/adas.md) 的平均分低於普通的思維鏈。[外部團隊對 Hyperagents 的重跑](receipts/hyperagents-rerun.md)發現，只在提示詞裡加一句話，論文歸功於自我改進的差距就大幅縮小。
+1. **在別人重跑之前，把結果當作作者自己的說法。** 16 條證據記錄裡，11 條只能依據作者自己的報告。3 條有別人重跑過，1 條有人根據公開結果重新算過，只有 [AlphaEvolve](receipts/alphaevolve.md) 一條的結果任何人都能自己驗證。
+2. **每個留下來的改動，都要在挑選它的任務之外再測一遍。** 有 9 條記錄在篩選改動所用的任務之外也做了測試，其中 7 條有得有失，2 條提升未能維持。
+3. **先給舊版本同樣的預算，再把功勞記給新方法。** 更簡單的基線常常能解釋很大一部分提升。在相同的搜尋空間下，[簡單基線就能追平甚至超過](receipts/simple-baselines.md)已發表的程式碼演化方法。在 Terminal-Bench 上，執行框架演化[比不過讓原框架多試幾次](receipts/matched-budget.md)，不過在長時程遊戲裡方向相反。在一項「從失敗中整理筆記」的研究裡，[不看失敗、只是多試幾次並留下得分更高的筆記](receipts/failure-traces.md)，就拿到了約 60% 的總提升；看到失敗只多出 4.0 個百分點。
+4. **照搬別人的方法之前，先用自己的模型和公平的基線跑一遍。** 換別人來跑，結論就變了。換了模型之後，在一個競爭團隊的重跑裡，[ADAS](receipts/adas.md) 的平均分低於普通的思維鏈。[外部團隊對 Hyperagents 的重跑](receipts/hyperagents-rerun.md)發現，只在提示詞裡加一句話，論文歸功於自我改進的差距就大幅縮小。
 
 <a name="build-a-loop-who-does-what"></a>
 
@@ -480,6 +485,15 @@ python3 compare.py my-holdout.json
 <a name="how-entries-are-chosen"></a>
 
 ## 收錄標準
+
+我們從這些地方找資料：
+
+- **論文檢索：**在 [alphaXiv](https://www.alphaxiv.org/) 和 [Hugging Face Papers](https://huggingface.co/papers) 上按關鍵字和日期檢索，也看 [arXiv](https://arxiv.org/list/cs.AI/recent) 的新論文列表。Will Rice 整理的 [LLM Self-Improvement Papers](https://github.com/will-rice/llm-self-improvement-papers) 也是我們逐篇翻過的合集之一。
+- **實驗室和第一線團隊的文章：**Anthropic、OpenAI、METR 等的工程部落格，以及真正在跑這類迴圈的人發的貼文。
+- **程式碼：**GitHub 上的程式碼庫，作者以外也有人在用才收。
+- **頻率：**每週一檢索 alphaXiv 和 Hugging Face 上過去七天的新論文；每月再過一遍過去 30 天討論最多的論文。
+
+論文清單收的是發表了什麼。這份清單只收過了下面這道門檻的來源，而且每一條都寫明證據到哪裡為止。
 
 - **範圍：**聲稱、檢驗或支撐 AI 系統改進自身答案、程式、執行框架、權重或改進程式的工作，以及這類迴圈所依賴的評測和多代理工具。
 - **論文**連結到帶版本號的 arXiv 網址，每一行都寫明論文的證據到哪裡為止。

@@ -31,20 +31,22 @@
   <b><a href="#receipts">Receipts</a></b> &nbsp;·&nbsp;
   <b><a href="#sources">Sources</a></b> &nbsp;·&nbsp;
   <b><a href="#build-a-loop-who-does-what">Build a loop</a></b> &nbsp;·&nbsp;
+  <b><a href="AGENTS.md">For agents</a></b> &nbsp;·&nbsp;
   <b><a href="CONTRIBUTING.md">Contribute</a></b>
   <br>
   <b>English</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a>
 </p>
 
-[One tuned harness](receipts/flashrsi-gepa.md) gained **12.34 points** on its home test and **10.83** on one transfer set, then lost **14.00** on another. [One self-improving agent](receipts/darwin-godel-machine.md) went from 20% to 50%, on 200 of 500 tasks. [One improver](receipts/stop.md) got better at improving with a strong model and worse with a weak one. Each of these is a real result. None of them means what the headline alone suggests.
+**Of the nine self-improvement gains here that were tested beyond the tasks they were tuned on, none held up everywhere.** A harness tuned on HotpotQA [gained 12.34 points on HotpotQA's test set and 10.83 on MuSiQue, but lost 14.00 on DeepSearchQA](receipts/flashrsi-gepa.md). [A coding agent that rewrites itself](receipts/darwin-godel-machine.md) went from 20% to 50%, measured on 200 of SWE-bench Verified's 500 tasks. [An improver](receipts/stop.md) got better at improving with a strong model and worse with a weak one.
 
-This list collects the evidence behind claims of recursive self-improvement (RSI) in AI agents. It is not a leaderboard, and it does not run any agent.
+This list collects the evidence behind claims of recursive self-improvement (RSI) in AI agents, so you can decide what to copy into your own loop and how to test it first. Each entry says what a source found and where its evidence stops. Handing the repo to your own agent? Point it at [AGENTS.md](AGENTS.md): a problem index and 16 rules, each tied to its sources.
 
 <table>
   <tr>
-    <td width="33%" valign="top"><b>🧾 Judge a claim</b><br>Each <a href="#receipts">receipt</a> asks one self-improvement claim the same seven questions and records what did not hold. <a href="#what-the-receipts-show">Four patterns</a> run through them.</td>
-    <td width="33%" valign="top"><b>🛠️ Build a loop</b><br><a href="#build-a-loop-who-does-what">Who does what</a> maps the orchestrator, workers, sandbox, eval, reviewer and human gate to the sources that test each one.</td>
-    <td width="33%" valign="top"><b>🌐 Browse the website</b><br><a href="https://orangejustin.github.io/awesome-rsi-receipts/">The site</a> has search, filters by kind and section, and every page in English, 简体中文 and 繁體中文.</td>
+    <td width="25%" valign="top"><b>🧾 Judge a claim</b><br>Each <a href="#receipts">receipt</a> asks one self-improvement claim the same seven questions and records what did not hold. <a href="#what-the-receipts-show">Four lessons</a> follow from them.</td>
+    <td width="25%" valign="top"><b>🛠️ Build a loop</b><br><a href="#build-a-loop-who-does-what">Who does what</a> maps the orchestrator, workers, sandbox, eval, reviewer and human gate to the sources that test each one.</td>
+    <td width="25%" valign="top"><b>🤖 Hand it to your agent</b><br><a href="AGENTS.md">AGENTS.md</a> tells an agent how to read the list against your project: find the problem, read the sources, then propose one change and its test.</td>
+    <td width="25%" valign="top"><b>🌐 Browse the website</b><br><a href="https://orangejustin.github.io/awesome-rsi-receipts/">The site</a> has search, filters by kind and section, and every page in English, 简体中文 and 繁體中文.</td>
   </tr>
 </table>
 
@@ -88,18 +90,21 @@ Both versions pass 2 of 4 synthetic tasks, yet one task improves and one regress
 
 ## Start here
 
-| To understand | Read |
-| --- | --- |
-| How to build a loop with several agents | [Build a loop: who does what](#build-a-loop-who-does-what), then [Orchestrating several agents](#orchestrating-several-agents) |
-| Why a big self-improvement number may not hold | The [Darwin Gödel Machine](receipts/darwin-godel-machine.md) receipt, then [ADAS](receipts/adas.md) |
-| Whether the improver itself gets better | [STOP](receipts/stop.md), then the [outside rerun of Hyperagents](receipts/hyperagents-rerun.md) |
-| How to split work across several agents | Anthropic's [multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), then [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893v1) |
-| Where a person should stay in the loop | [Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode), then [HiL-Bench](https://arxiv.org/abs/2604.09408v4) |
-| How to test one change on your own tasks | [Make your own receipt](#make-your-own-receipt) and Hamel Husain's [field guide](https://hamel.dev/blog/posts/field-guide/) |
-| The whole field, beyond what has receipts | [Sources](#sources): papers, audits, benchmarks and tools, grouped by the question they help answer |
+Find the problem your loop has. Each row gives the first thing to change and where the evidence is. [AGENTS.md](AGENTS.md) has the full index, with 16 rules and the sources behind each.
+
+| If your loop | Change this first | Read |
+| --- | --- | --- |
+| Keeps a change because it scored higher | Write the keep rule before the run, then retest the change task by task on tasks it was not picked on | [FlashRSI](receipts/flashrsi-gepa.md), [Your Research Loop Is Measuring Noise](https://arxiv.org/abs/2612.15967v1), [Make your own receipt](#make-your-own-receipt) |
+| Lets the agent see its tests, scores or keys | Move them out of the workers' sandbox and grade on inputs the agent never saw | [ImpossibleBench](https://arxiv.org/abs/2510.20270v1), [Sandboxes](#sandboxes-keep-the-grader-out-of-reach) |
+| Has a reviewer that is too strict or misses things | Turn corrections it keeps repeating into tests or lint rules, and run it without the coding agent's context | [OpenAI, Harness engineering](https://openai.com/index/harness-engineering/), [Cognition](https://cognition.com/blog/multi-agents-working), [Reviewers and tests](#reviewers-and-tests) |
+| Has no clear rule for what a person approves | Set approvals by risk before the run, and keep anything that cannot be undone behind a person | [Our PRs doubled every 45 days](https://claude.dev/blog/our-prs-doubled-every-45-days/), [When should a human decide?](#when-should-a-human-decide) |
+| Runs several agents at once | Give each its own worktree, limit what they see of each other, and compare with one agent on the same budget | [Full Visibility Makes Agent Swarms Converge Prematurely](https://arxiv.org/abs/2612.10221v1), [Build a loop](#build-a-loop-who-does-what) |
+| Has a harness that keeps growing | Remove rules written for older models one at a time, and test each removal | [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/), [Harness design](#harness-design) |
+| Is about to adopt someone else's method or switch models | Rerun your own keep rule with your own model first | [ADAS](receipts/adas.md), [What the receipts show](#what-the-receipts-show) |
 
 ## What's new
 
+- **2026-12-17** · [#14](https://github.com/orangejustin/awesome-rsi-receipts/pull/14): Added [AGENTS.md](AGENTS.md), a problem index and 16 rules for an agent reading the list on behalf of its own project, and rewrote the top of this page to start from the problem.
 - **2026-12-17** · [#15](https://github.com/orangejustin/awesome-rsi-receipts/pull/15): Added 11 December papers, four of them to Reviewers and tests: how often reviewers and verifiers wrongly reject or wrongly pass work (RSI-Audit, FalseLead, verifier verdicts, verifier false accepts), plus an accept rule tested against noise (Onus), memory against plain resampling, silent environment drift, a meta-analysis of self-improvement loops, token cost, repair without self-diagnosis and merge conflicts between parallel agents.
 - **2026-12-17** · [#13](https://github.com/orangejustin/awesome-rsi-receipts/pull/13): Added Anthropic's Rethinking Claude Code best practices to the section on when a human should decide, next to auto mode.
 - **2026-12-16** · [#12](https://github.com/orangejustin/awesome-rsi-receipts/pull/12): Added HER-Bench to Harness design, Anthropic's source control redesign to Orchestrating several agents and SCATE to Reviewers and tests.
@@ -113,10 +118,10 @@ Both versions pass 2 of 4 synthetic tasks, yet one task improves and one regress
 
 ## What the receipts show
 
-1. **Most of the evidence is the authors' own.** 11 of the 16 receipts rest on the authors' report alone. Three were rerun by someone else, one was recalculated from released outcomes, and one, [AlphaEvolve](receipts/alphaevolve.md), produced results anyone can check.
-2. **No gain has held everywhere it was tested.** Nine receipts looked beyond the tasks a change was selected on. Seven came back mixed and two did not hold.
-3. **Simpler baselines often explain much of the gain.** Given the same search space, [simple baselines match or beat](receipts/simple-baselines.md) published code-evolution methods. On Terminal-Bench, harness evolution [does not beat giving the unchanged harness more attempts](receipts/matched-budget.md), though in long-horizon games the direction reverses. In a study of notes learned from failures, [trying and keeping better-scoring notes without seeing the failures](receipts/failure-traces.md) reached about 60% of the total improvement; seeing the failures added 4.0 points.
-4. **Other people's runs change the picture.** With other models, [ADAS](receipts/adas.md) averaged below plain chain-of-thought in one competing group's rerun. An [outside rerun of Hyperagents](receipts/hyperagents-rerun.md) found that one added prompt sentence substantially narrows the gap the paper credited to self-improvement.
+1. **Treat a result as the authors' claim until someone else reruns it.** 11 of the 16 receipts rest on the authors' report alone. Three were rerun by someone else, one was recalculated from released outcomes, and one, [AlphaEvolve](receipts/alphaevolve.md), produced results anyone can check.
+2. **Test every kept change beyond the tasks it was chosen on.** Nine receipts looked beyond the tasks a change was selected on. Seven came back mixed and two did not hold.
+3. **Give the old version the same budget before crediting the new method.** Simpler baselines often explain much of the gain. Given the same search space, [simple baselines match or beat](receipts/simple-baselines.md) published code-evolution methods. On Terminal-Bench, harness evolution [does not beat giving the unchanged harness more attempts](receipts/matched-budget.md), though in long-horizon games the direction reverses. In a study of notes learned from failures, [trying and keeping better-scoring notes without seeing the failures](receipts/failure-traces.md) reached about 60% of the total improvement; seeing the failures added 4.0 points.
+4. **Rerun it yourself, with your own model and a fair baseline, before adopting someone else's method.** Other people's runs change the picture. With other models, [ADAS](receipts/adas.md) averaged below plain chain-of-thought in one competing group's rerun. An [outside rerun of Hyperagents](receipts/hyperagents-rerun.md) found that one added prompt sentence substantially narrows the gap the paper credited to self-improvement.
 
 ## Build a loop: who does what
 
@@ -425,6 +430,15 @@ python3 compare.py my-holdout.json
 The output lists the tasks that were gained and regressed, and `sign_test_p`: how often flips this one-sided would happen if the change made no difference. Seven flips split five to two is not evidence of anything.
 
 ## How entries are chosen
+
+Where we look:
+
+- **Paper search:** [alphaXiv](https://www.alphaxiv.org/) and [Hugging Face Papers](https://huggingface.co/papers) by keyword and date, and [arXiv](https://arxiv.org/list/cs.AI/recent) listings. Will Rice's [LLM Self-Improvement Papers](https://github.com/will-rice/llm-self-improvement-papers) is one of the collections we read through.
+- **Lab and practitioner writing:** engineering blogs such as Anthropic's, OpenAI's and METR's, and posts by people who run these loops.
+- **Code:** GitHub repositories, kept only when someone beyond the authors uses them.
+- **How often:** every Monday, a search of the past seven days on alphaXiv and Hugging Face; once a month, a pass over the past 30 days' most-discussed papers.
+
+A paper list collects what was published. This one keeps a source only when it passes the bar below, and its line says where the evidence stops.
 
 - **Scope:** work that claims, tests or enables an AI system improving its own answer, program, harness, weights or improver, plus the evaluation and multi-agent tooling such loops run on.
 - **Papers** link a versioned arXiv URL, and each line says where the paper's evidence stops.

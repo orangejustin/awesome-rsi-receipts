@@ -32,20 +32,22 @@
   <b><a href="#receipts">证据记录</a></b> &nbsp;·&nbsp;
   <b><a href="#sources">资料来源</a></b> &nbsp;·&nbsp;
   <b><a href="#build-a-loop-who-does-what">搭一个循环</a></b> &nbsp;·&nbsp;
+  <b><a href="AGENTS.md">给智能体看（英文）</a></b> &nbsp;·&nbsp;
   <b><a href="CONTRIBUTING.md">参与贡献</a></b>
   <br>
   <a href="README.md">English</a> · <b>简体中文</b> · <a href="README.zh-TW.md">繁體中文</a>
 </p>
 
-[一个调优后的运行框架（harness）](receipts/flashrsi-gepa.md)在原测试集上提高了 **12.34 分**，换到一个迁移测试集提高了 **10.83 分**，换到另一个却下降了 **14.00 分**。[一个自我改进的智能体](receipts/darwin-godel-machine.md)把通过率从 20% 提高到了 50%，但测的是 500 道题中的 200 道。[一个改进程序](receipts/stop.md)用强模型时越改越好，换成弱模型却越改越差。这些结果都是真的，但只看标题，很容易读出不一样的结论。
+**这里有九项自我改进收益在调优任务之外测过，没有一项处处站得住。** 一个在 HotpotQA 上调优的运行框架（harness），[在 HotpotQA 测试集上提高了 12.34 分，换到 MuSiQue 提高 10.83 分，换到 DeepSearchQA 却下降了 14.00 分](receipts/flashrsi-gepa.md)。[一个会改写自身代码的编程智能体](receipts/darwin-godel-machine.md)把通过率从 20% 提高到 50%，但只测了 SWE-bench Verified 500 道题中的 200 道。[一个改进程序](receipts/stop.md)用强模型时越改越好，换成弱模型却越改越差。
 
-本清单收集 AI 智能体「递归自我改进」（RSI）主张背后的证据。它不是排行榜，也不运行任何智能体。
+本清单收集 AI 智能体「递归自我改进」（RSI）主张背后的证据，帮你判断哪些做法值得搬进自己的循环，以及搬之前该怎么测。每一条都写明来源发现了什么、证据到哪里为止。想把这个仓库交给自己的智能体去读？让它从 [AGENTS.md](AGENTS.md) 开始：里面有按问题整理的索引和 16 条规则，每条都附了出处。
 
 <table>
   <tr>
-    <td width="33%" valign="top"><b>🧾 判断一项主张</b><br>每条<a href="#receipts">证据记录</a>都对一项自我改进主张问同样的七个问题，并写下哪些地方没有成立。从中能看出<a href="#what-the-receipts-show">四个规律</a>。</td>
-    <td width="33%" valign="top"><b>🛠️ 搭一个循环</b><br><a href="#build-a-loop-who-does-what">谁负责什么</a>把协调者、执行者、沙箱、评测、审查和人工把关，各自对应到检验过它的资料。</td>
-    <td width="33%" valign="top"><b>🌐 在线浏览</b><br><a href="https://orangejustin.github.io/awesome-rsi-receipts/">网站</a>可以搜索，可以按类型和小节筛选，每一页都有 English、简体中文和繁體中文。</td>
+    <td width="25%" valign="top"><b>🧾 判断一项主张</b><br>每条<a href="#receipts">证据记录</a>都对一项自我改进主张问同样的七个问题，并写下哪些地方没有成立。从中能看出<a href="#what-the-receipts-show">四条经验</a>。</td>
+    <td width="25%" valign="top"><b>🛠️ 搭一个循环</b><br><a href="#build-a-loop-who-does-what">谁负责什么</a>把协调者、执行者、沙箱、评测、审查和人工把关，各自对应到检验过它的资料。</td>
+    <td width="25%" valign="top"><b>🤖 交给你的智能体</b><br><a href="AGENTS.md">AGENTS.md</a> 告诉智能体怎么对照你的项目读这份清单：先找到问题，再读出处，最后提出一处改动和检验它的办法。</td>
+    <td width="25%" valign="top"><b>🌐 在线浏览</b><br><a href="https://orangejustin.github.io/awesome-rsi-receipts/">网站</a>可以搜索，可以按类型和小节筛选，每一页都有 English、简体中文和繁體中文。</td>
   </tr>
 </table>
 
@@ -93,20 +95,23 @@ python3 compare.py examples/library-search.json
 
 ## 从这里开始
 
-| 想弄明白 | 先读 |
-| --- | --- |
-| 怎么用多个智能体搭一个循环 | [搭一个循环：谁负责什么](#build-a-loop-who-does-what)，再看[编排多个智能体](#orchestrating-several-agents) |
-| 为什么一个亮眼的自我改进数字未必站得住 | [Darwin Gödel Machine](receipts/darwin-godel-machine.md) 的证据记录，再看 [ADAS](receipts/adas.md) |
-| 改进程序本身到底有没有变强 | [STOP](receipts/stop.md)，再看[外部团队对 Hyperagents 的复跑](receipts/hyperagents-rerun.md) |
-| 多个智能体之间怎么分工 | Anthropic 的[多智能体研究系统](https://www.anthropic.com/engineering/multi-agent-research-system)，再看 [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893v1) |
-| 人应该在哪些环节把关 | [Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode)，再看 [HiL-Bench](https://arxiv.org/abs/2604.09408v4) |
-| 怎么在自己的任务上检验一次改动 | [制作自己的证据记录](#make-your-own-receipt)，以及 Hamel Husain 的[实践指南](https://hamel.dev/blog/posts/field-guide/) |
-| 整个领域，包括还没有证据记录的工作 | [资料来源](#sources)：按问题分组的论文、审计、基准和工具 |
+先找到你的循环遇到的问题。每一行写了最先该改什么、证据在哪里。完整的索引、16 条规则和各自的出处都在 [AGENTS.md](AGENTS.md)。
+
+| 如果你的循环 | 先改这里 | 去读 |
+| --- | --- | --- |
+| 因为分数变高就留下改动 | 跑之前先写好保留规则，再在没参与挑选的任务上逐题复测 | [FlashRSI](receipts/flashrsi-gepa.md)、[Your Research Loop Is Measuring Noise](https://arxiv.org/abs/2612.15967v1)、[制作自己的证据记录](#make-your-own-receipt) |
+| 让智能体看得到测试、分数或密钥 | 把它们移出执行者的沙箱，用智能体从没见过的输入来评分 | [ImpossibleBench](https://arxiv.org/abs/2510.20270v1)、[沙箱](#sandboxes-keep-the-grader-out-of-reach) |
+| 审查者太严，或者老是漏问题 | 把它反复提的意见写成测试或 lint 规则，并让它审查时看不到编程智能体的上下文 | [OpenAI：Harness engineering](https://openai.com/index/harness-engineering/)、[Cognition](https://cognition.com/blog/multi-agents-working)、[审查与测试](#reviewers-and-tests) |
+| 没说清哪些事要人批准 | 跑之前按风险定好审批规则，无法撤销的操作一律留给人 | [Our PRs doubled every 45 days](https://claude.dev/blog/our-prs-doubled-every-45-days/)、[什么时候该由人决定？](#when-should-a-human-decide) |
+| 同时跑好几个智能体 | 每个用自己的 worktree，限制它们互相能看到多少，并和同等预算下的单个智能体比一比 | [Full Visibility Makes Agent Swarms Converge Prematurely](https://arxiv.org/abs/2612.10221v1)、[搭一个循环](#build-a-loop-who-does-what) |
+| 运行框架越堆越多 | 为老模型写的规则一次删一条，每删一条都测一遍 | [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)、[运行框架设计](#harness-design) |
+| 准备照搬别人的方法，或者要换模型 | 先用自己的模型、按自己的保留规则跑一遍 | [ADAS](receipts/adas.md)、[证据记录说明了什么](#what-the-receipts-show) |
 
 <a name="whats-new"></a>
 
 ## 最近更新
 
+- **2026-12-17** · [#14](https://github.com/orangejustin/awesome-rsi-receipts/pull/14)：新增 [AGENTS.md](AGENTS.md)，给替自己项目读这份清单的智能体用：按问题整理的索引和 16 条规则；本页开头也改成从问题出发。
 - **2026-12-17** · [#15](https://github.com/orangejustin/awesome-rsi-receipts/pull/15)：新增 11 篇 12 月论文，其中 4 篇放进“审查与测试”，讲审查者和验证器多常错拒或错放（RSI-Audit、FalseLead、验证器判定、验证器错误放行）；另有抗噪声的接受规则（Onus）、记忆与直接重采样的对比、环境悄然变化、自我改进循环的元分析、token 成本、不靠自我诊断的修复，以及并行智能体之间的合并冲突。
 - **2026-12-17** · [#13](https://github.com/orangejustin/awesome-rsi-receipts/pull/13)：在“什么时候该由人决定？”里新增 Anthropic 的 Rethinking Claude Code best practices。
 - **2026-12-16** · [#12](https://github.com/orangejustin/awesome-rsi-receipts/pull/12)：在“运行框架设计”里新增 HER-Bench，在“编排多个智能体”里新增 Anthropic 重新设计源代码管理的文章，在“审查与测试”里新增 SCATE。
@@ -122,10 +127,10 @@ python3 compare.py examples/library-search.json
 
 ## 证据记录说明了什么
 
-1. **大部分证据只有作者自己的报告。** 16 条证据记录里，11 条只能依据作者自己的报告。3 条有别人复跑过，1 条有人根据公开结果重新算过，只有 [AlphaEvolve](receipts/alphaevolve.md) 一条的结果任何人都能自己验证。
-2. **还没有哪项提升在所有测过的地方都成立。** 有 9 条记录在筛选改动所用的任务之外也做了测试，其中 7 条有得有失，2 条收益未能保持。
-3. **更简单的基线常常能解释很大一部分提升。** 在相同的搜索空间下，[简单基线就能追平甚至超过](receipts/simple-baselines.md)已发表的代码演化方法。在 Terminal-Bench 上，运行框架演化[比不过让原框架多试几次](receipts/matched-budget.md)，不过在长时程游戏里方向相反。在一项「从失败中总结笔记」的研究里，[不看失败、只是多试几次并留下得分更高的笔记](receipts/failure-traces.md)，就拿到了约 60% 的总提升；看到失败只多出 4.0 个百分点。
-4. **换别人来跑，结论就变了。** 换了模型之后，在一个竞争团队的复跑里，[ADAS](receipts/adas.md) 的平均分低于普通的思维链。[外部团队对 Hyperagents 的复跑](receipts/hyperagents-rerun.md)发现，只在提示词里加一句话，论文归功于自我改进的差距就大幅缩小。
+1. **在别人复跑之前，把结果当作作者自己的说法。** 16 条证据记录里，11 条只能依据作者自己的报告。3 条有别人复跑过，1 条有人根据公开结果重新算过，只有 [AlphaEvolve](receipts/alphaevolve.md) 一条的结果任何人都能自己验证。
+2. **每个留下来的改动，都要在挑选它的任务之外再测一遍。** 有 9 条记录在筛选改动所用的任务之外也做了测试，其中 7 条有得有失，2 条收益未能保持。
+3. **先给旧版本同样的预算，再把功劳记给新方法。** 更简单的基线常常能解释很大一部分提升。在相同的搜索空间下，[简单基线就能追平甚至超过](receipts/simple-baselines.md)已发表的代码演化方法。在 Terminal-Bench 上，运行框架演化[比不过让原框架多试几次](receipts/matched-budget.md)，不过在长时程游戏里方向相反。在一项「从失败中总结笔记」的研究里，[不看失败、只是多试几次并留下得分更高的笔记](receipts/failure-traces.md)，就拿到了约 60% 的总提升；看到失败只多出 4.0 个百分点。
+4. **照搬别人的方法之前，先用自己的模型和公平的基线跑一遍。** 换别人来跑，结论就变了。换了模型之后，在一个竞争团队的复跑里，[ADAS](receipts/adas.md) 的平均分低于普通的思维链。[外部团队对 Hyperagents 的复跑](receipts/hyperagents-rerun.md)发现，只在提示词里加一句话，论文归功于自我改进的差距就大幅缩小。
 
 <a name="build-a-loop-who-does-what"></a>
 
@@ -480,6 +485,15 @@ python3 compare.py my-holdout.json
 <a name="how-entries-are-chosen"></a>
 
 ## 收录标准
+
+我们从这些地方找资料：
+
+- **论文检索：**在 [alphaXiv](https://www.alphaxiv.org/) 和 [Hugging Face Papers](https://huggingface.co/papers) 上按关键词和日期检索，也看 [arXiv](https://arxiv.org/list/cs.AI/recent) 的新论文列表。Will Rice 整理的 [LLM Self-Improvement Papers](https://github.com/will-rice/llm-self-improvement-papers) 也是我们逐篇翻过的合集之一。
+- **实验室和一线团队的文章：**Anthropic、OpenAI、METR 等的工程博客，以及真正在跑这类循环的人发的帖子。
+- **代码：**GitHub 上的代码库，作者以外也有人在用才收。
+- **频率：**每周一检索 alphaXiv 和 Hugging Face 上过去七天的新论文；每月再过一遍过去 30 天讨论最多的论文。
+
+论文清单收的是发表了什么。这份清单只收过了下面这道门槛的来源，而且每一条都写明证据到哪里为止。
 
 - **范围：**声称、检验或支撑 AI 系统改进自身答案、程序、运行框架、权重或改进程序的工作，以及这类循环所依赖的评测和多智能体工具。
 - **论文**链接到带版本号的 arXiv 地址，每一行都写明论文的证据到哪里为止。

@@ -5,7 +5,8 @@
     python3 site/build.py --out DIR   # writes DIR/
 
 Standard library only. The index is one HTML file with its data inlined as JSON; each
-receipt gets its own static page. The output makes no network requests.
+receipt gets its own static page; sources.json is the list as data for agents. The output
+makes no network requests.
 """
 
 import argparse
@@ -361,11 +362,14 @@ def load_receipts(root):
         if path.name == "TEMPLATE.md":
             continue
         fields, body = receipts.parse(path)
-        claim = re.search(r"^\*\*Claim:\*\*\s*(.*?)(?=\n\s*\n|\Z)", body, re.M | re.S)
+        def para(label):
+            m = re.search(rf"^\*\*{label}:\*\*\s*(.*?)(?=\n\s*\n|\Z)", body, re.M | re.S)
+            return plain(" ".join(m.group(1).split())) if m else ""
         rows.append({"name": path.stem, "title": fields["title"], "question": fields["question"],
                      "system": fields["system"], "year": fields["year"], "changed": fields["changed"],
                      "verified": fields["verified"], "transfer": fields["transfer"],
-                     "claim": plain(" ".join(claim.group(1).split())) if claim else "", "body": body})
+                     "claim": para("Claim"), "result": para("Result"), "open": para("Open"),
+                     "body": body})
     order = list(receipts.CHANGED)
     return sorted(rows, key=lambda r: (order.index(r["changed"]), r["year"], r["title"]))
 
@@ -542,6 +546,31 @@ def logo(root):
     return svg.replace("<svg", '<svg class="logo" aria-hidden="true" focusable="false"', 1)
 
 
+def sources_index(data):
+    """A machine-readable copy of the list, in English, for agents that read it as data.
+    Sections keep the README's order; an entry's section is its tag."""
+    def absolute(url):
+        if not url or urlsplit(url).scheme:
+            return url
+        m = re.fullmatch(r"receipts/([\w.-]+)\.html(#.*)?", url)
+        return BLOB + f"receipts/{m.group(1)}.md" + (m.group(2) or "") if m else url
+    return {
+        "about": "Evidence behind claims that AI agents improve themselves. Each summary says what the "
+                 "source found and where its evidence stops. Guidance for agents: " + BLOB + "AGENTS.md",
+        "built": data["built"], "repo": REPO, "counts": data["counts"],
+        "receipts": [{"name": r["name"], "title": r["title"], "question": r["question"], "claim": r["claim"],
+                      "result": r["result"], "open": r["open"], "changed": r["changed"], "verified": r["verified"], "transfer": r["transfer"],
+                      "url": BLOB + f"receipts/{r['name']}.md"} for r in data["receipts"]],
+        "sections": [{"id": g["id"], "title": g["title"]["en"], "readme": REPO + "#" + g["id"],
+                      "entries": [{"title": e["title"], "url": absolute(e["url"]), "org": e["org"], "kind": e["kind"],
+                                   "summary": e["text"]["en"],
+                                   "receipt": BLOB + f"receipts/{e['receipt']}.md" if e["receipt"] else None,
+                                   "links": [{"text": l["text"], "url": absolute(l["url"])} for l in e["links"]]}
+                                  for e in g["entries"]]}
+                     for g in data["groups"]],
+    }
+
+
 def build(out=ROOT / "_site", root=ROOT):
     template = (Path(__file__).resolve().parent / "template.html").read_text(encoding="utf-8")
     data, rows = collect(root)
@@ -562,6 +591,8 @@ def build(out=ROOT / "_site", root=ROOT):
     (out / "receipts").mkdir(parents=True)
     (out / "index.html").write_text(page, encoding="utf-8")
     (out / MARKER).write_text("built by site/build.py\n", encoding="utf-8")
+    (out / "sources.json").write_text(json.dumps(sources_index(data), ensure_ascii=False, indent=1) + "\n",
+                                      encoding="utf-8")
     for i, r in enumerate(rows):
         prev = rows[i - 1] if i else None
         nxt = rows[i + 1] if i + 1 < len(rows) else None
