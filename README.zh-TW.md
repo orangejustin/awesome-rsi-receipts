@@ -24,7 +24,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-e8e2d6?labelColor=5e5c56" alt="授權：MIT"></a>
 </p>
 
-<p align="center"><sub><!-- counts -->16 條證據記錄 · 99 篇論文 · 10 個程式碼庫 · 36 篇文章 · 3 則貼文<!-- /counts --> · <a href="#how-entries-are-chosen">收錄標準</a></sub></p>
+<p align="center"><sub><!-- counts -->16 條證據記錄 · 110 篇論文 · 10 個程式碼庫 · 36 篇文章 · 3 則貼文<!-- /counts --> · <a href="#how-entries-are-chosen">收錄標準</a></sub></p>
 
 <p align="center">
   <b><a href="https://orangejustin.github.io/awesome-rsi-receipts/">網站</a></b> &nbsp;·&nbsp;
@@ -107,6 +107,7 @@ python3 compare.py examples/library-search.json
 
 ## 最近更新
 
+- **2026-12-17** · [#14](https://github.com/orangejustin/awesome-rsi-receipts/pull/14)：新增 11 篇 12 月論文，其中 4 篇放進「審查與測試」，談審查者和驗證器多常錯拒或錯放（RSI-Audit、FalseLead、驗證器判定、驗證器錯誤放行）；另有抗雜訊的採納規則（Onus）、記憶與直接重新取樣的比較、環境悄悄改變、自我改進迴圈的統合分析、token 成本、不靠自我診斷的修復，以及並行代理之間的合併衝突。
 - **2026-12-17** · [#13](https://github.com/orangejustin/awesome-rsi-receipts/pull/13)：在「什麼時候該由人決定？」裡新增 Anthropic 的 Rethinking Claude Code best practices。
 - **2026-12-16** · [#12](https://github.com/orangejustin/awesome-rsi-receipts/pull/12)：在「執行框架設計」裡新增 HER-Bench，在「編排多個代理」裡新增 Anthropic 重新設計原始碼管理的文章，在「審查與測試」裡新增 SCATE。
 - **2026-12-13** · [#11](https://github.com/orangejustin/awesome-rsi-receipts/pull/11)：12 月上半月新增 21 條來源：11 篇論文、9 篇文章和 1 則貼文，涉及接受規則與雜訊、叢集的可見性、評判模型組合、執行框架對比、一起沙箱事件，以及幾套新的 AI 研究基準。
@@ -228,6 +229,7 @@ flowchart LR
 - [Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://arxiv.org/abs/2507.09089v2)：一項隨機試驗：開發者預計 AI 工具會讓自己快 24%，實際卻慢了 19%。雖然不是關於自我改進的研究，卻直觀說明實測效果可以和所有人的預期相反。
 - [Harness-Delta Attribution](https://arxiv.org/abs/2610.22466v1)（[程式碼](https://github.com/Wenwen-D/HarnessDeltaAttribution)，沒有授權檔案）：把執行框架演化帶來的收益拆成三塊：對搜尋集的過擬合、測試時擴展能解釋的部分，以及剩下的部分。覆蓋 11 個執行模型和 3 個框架。在搜尋集收益顯著的 21 種設定中，前兩塊平均分別佔收益的 54% 和 14%，驗證集訊號也沒能阻止過擬合。
 - [Which Failure Does an Intervention Repair?](https://arxiv.org/abs/2611.29290v2)（[程式碼](https://github.com/Zihan-Zoe/same-skill-different-harness)）：析因實驗，覆蓋 9 個基準、4 個模型、4 種技能條件、4 檔執行框架和 3 檔預算，每次只改一個維度。代理從自身經驗裡演化出的技能，很少勝過一段簡短的人寫技能，換個模型還可能失效：在一個任務上，更強的模型不用這個技能答對 62.0%，用了只有 13.6%。
+- [DejaVuBench](https://arxiv.org/abs/2612.10884v1)：檢驗「記住之前的嘗試」是否比普通的獨立取樣更好：九個模型、六套超長時程任務，每次執行用掉 600 萬到 3,500 萬 token。答案常常是否定的：在只給對錯回饋的 SWE-Marathon 上，由代理自己管理的檔案記憶對 GPT-6 Astra 只與 Best-of-10 打平，對 Opus 5.5 多解出一道題。記憶還讓結果依賴執行路徑：有記憶時不同隨機種子間的標準差最高達 41 分，沒有記憶時最多 5 分，因為代理會把錯誤的或只適用於某道題的結論存下來，之後不加檢查地照搬。環境是模擬的，每組三個隨機種子，沒有公開程式碼。
 
 <a name="is-the-benchmark-measuring-what-you-think"></a>
 
@@ -262,6 +264,7 @@ flowchart LR
 - [evalci](https://github.com/Shreyaskc/evalci)（[論文](https://arxiv.org/abs/2607.04429v1)）：一個 Python 庫，用逐題結果算置信區間、配對檢驗、統計功效和多重比較校正。案例是一個靜態的 MMLU 排行榜，不是同一代理的不同版本；只有一位作者。
 - [Your Research Loop Is Measuring Noise](https://arxiv.org/abs/2612.15967v1)：把一套已發表的蒸餾加量化流程的 16 種設定各重跑 30 次，再用這 480 次執行回放各種接受規則。只要有一次跑得更好就保留改動，會接受 45.8% 毫無作用的改動，每跑一次就看一眼則接受 11.4%，而名目水準是 5%；這套流程本想找的效果並沒有被測到。只有一條流程，而且規則是在存下來的執行結果上回放，不是在真實的代理迴圈裡跑。
 - [StackEvolve](https://arxiv.org/abs/2612.16914v1)：讓編碼代理最佳化三套在跑的 8 卡 AI 系統（verl、Slime、vLLM），前面擋著四道固定的接受關卡，其中一道會在同一台機器上按 AB 和 BA 兩種順序各測一遍。471 個代理提案中，36 個最終合入，6 個被回滾；在對 239 個提案的回放中，被拒的 176 個裡有 66 個的結果正負號會隨測試順序改變。這些計數來自作者在自己實驗室回放自己的關卡，程式碼未公開。
+- [Onus: Guilty Until Proven Better](https://arxiv.org/abs/2612.21080v1)（[程式碼](https://github.com/AIDAChip-Inc/Onus)）：多家廠商模型組成的 LLM 評審團只能提出改動，不能直接採納；一個改動只有在它對應的測試從失敗變為通過、預先登記的配對評測支持它在目標用例上有提升、而且陰性對照仍然通過時，才會保留。對記錄下來的基線執行重新抽樣後，「留下分數最高的候選」這條規則在單個候選的比較中有 30% 會採納純雜訊，八選一時達到 58%，而這條規則只有 0.07% 和 0.81%；按這條規則重新分析，12 項有原始資料的已報告提升裡只有 1 項站得住。只有一家公司的晶片設計平臺，用例不公開；126 個實驗裡只有 11 個能證明預登記早於執行，也沒有對留出任務的結論。
 
 <a name="does-the-gain-carry-over-and-keep-going"></a>
 
@@ -278,6 +281,8 @@ flowchart LR
 - [Beneath the Surface](https://arxiv.org/abs/2611.07624v1)：用重複執行和逐個元件干預，重新評估四種執行框架演化方法。16 個演化出的代理全都在新做對一些任務的同時，丟掉了原本做對的任務；得分最高的代理，在四個池裡都不是平均提升最大的。
 - [Can Coding Agents Sustain Continual Evolution without Forgetting?](https://arxiv.org/abs/2611.03219v1)（[程式碼](https://github.com/THU-Agent/continual-harness-evolution)）：按六種資料集順序演化同一個程式設計代理的執行框架，每輪之後重測之前的資料集。有一次 Meta-Harness 執行在 SWE-Bench 上達到 94.0%，再在 FeatureBench 上演化五輪後，它的 SWE-Bench 成績降到 32.0%。演化只用了 SWE-Bench Verified 裡抽的 50 個樣本。
 - [Improving the Improver](https://arxiv.org/abs/2612.14010v1)：在三套網頁搜尋基準上，把負責改進執行框架的「創建者」演化八輪，再把每一代放在相同條件下用保留任務評分。提升並不會累積：在 BrowseComp-Plus 上，用 DeepSeek Flash V4.1 時，第一代演化創建者就已追平最後一代，在那裡把創建者凍結在中途反而得到最強的執行者；而在 WideSearch 上一直演化到最後才最好，所以該在哪停下取決於任務。每種設定只報告了一次執行，保留集 40 個任務，沒有信賴區間。
+- [RSI-Drift](https://arxiv.org/abs/2612.21771v1)（[程式碼](https://github.com/SAIL-Research-Lab/RSI-Drift)）：在三個模擬網頁平臺上設計了 165 個多輪任務，平臺會在不通知代理的情況下變化一次；同一個檢查點也在不變的環境裡跑一遍，以分離出變化本身的影響。在八個模型中，閉源模型在同樣工作上的準確率在悄然變化後從 91–100% 跌到 41–60%，而且代理把超過 83% 的錯誤結果報告為已完成，所以問題出在沒有察覺，而不是能力不夠。讓代理改寫自己的改進流程，只對八個模型中的三個有幫助，也沒有一個回到不變環境下的水平。平臺是模擬的，每個任務在六輪裡只變化一次。
+- [Recursive Self-Improvement of Large Language Models: A Meta-Analysis](https://arxiv.org/abs/2612.14864v1)：彙總 55 項研究中的 720 條結果序列，研究對象都是在可驗證的數學和程式設計基準上更新權重的自我改進迴圈，每條序列都換算成改進前後配對的對數優勢比。多輪迴圈讓答對的對數優勢提高 0.35（95% CI 0.24 到 0.45），換算到所有迴圈合併相當於 6.2 個準確率點，單個迴圈的中位數為 3.8 點；每輪的增量越來越小，平均軌跡看不到加速，每一類迴圈的預測區間都包含退步。文獻篩選和資料提取由同一模型家族的語言模型代理完成，還沒有人工稽核，研究方案沒有預先登記，也沒有提取算力匹配的對照組。
 
 <a name="agents-that-edit-themselves"></a>
 
@@ -308,6 +313,7 @@ flowchart LR
 - OpenAI · [Build an agent improvement loop with traces, evals, and Codex](https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop)：把軌跡中反覆出現的失敗變成迴歸測試案例，做一項經過審查的修改，再重新執行評測。這是用合成任務示範的完整範例，不是有對照的基準實驗。
 - [RSIHub](https://arxiv.org/abs/2610.32253v1)（[程式碼](https://github.com/simple-agent-lab/RSIHub)）：在同一個框架裡重新實現四種執行框架演化方法（AHE、Hyperagents、A-Evolve、GEPA），評測器放在候選版本改不到的地方。最大的 pass@1 提升是 13.5 分，方法排名隨設定變化，收益也不總能遷移到保留任務。只測了兩個基準。
 - [Do LLM Agents Still Need to Be Told How to Self-Improve?](https://arxiv.org/abs/2611.23219v1)：只給一個凍結的模型工具和預算，不給改進迴圈，讓它自己設計練習遊戲、改寫玩家的提示詞和筆記。新一代模型在保留遊戲上有提升，老一代沒有（3 個隨機種子），而且在研究的 20 次更新內就進入平台期。
+- [PinPatch](https://arxiv.org/abs/2612.25716v1)（[程式碼](https://github.com/BaiCubed/PinPatch)）：檢驗代理是否必須先用文字診斷出自己的失敗才能修復自己，結論是診斷沒有幫助：按模型自己的診斷給候選修復排序，平均要試 4.23 次才找到第一個修復，接近隨機順序的 4.37 次，還不如只用回合結果訓練的探針的 3.57 次。論文還列出了學習出來的動作守衛在調參時的代價：召回率 1.000、誤攔率 1.4% 時，留出任務成功 121 次；召回率 0.853、誤攔率 0.09% 時成功 134 次。四個 AgentGym 環境、7B 級策略模型，每個消融只跑一次。
 
 <a name="harness-design"></a>
 
@@ -324,6 +330,7 @@ flowchart LR
 - [MiniMax Code](https://arxiv.org/abs/2612.13801v1)（[程式碼](https://github.com/MiniMax-AI/minimax-code)）：把同一個凍結的模型檢查點放進八套編碼執行框架，各用其預設設定，在同樣的 230 項任務上用固定的驗證器評測。排名前六的成績彼此相差不到 1.31 分（56.87% 到 58.18%），每項任務消耗的 token 卻相差最多 2.3 倍（20.68M 對 48.23M），八套之間相差 2.8 倍，而且報告自家的執行框架與每個一線對手相比，配對區間都包含 0，可見在這裡執行框架影響成本遠多於影響正確率。這是廠商自己的報告，任務集也由其自行挑選，八套框架的對比只跑了一次。
 - Lauren Tan（poteto） · [A prompt to audit agent-facing text](https://x.com/poteto/status/2128595523787431957)：讓代理把 AGENTS.md、skills 和各類規則檔案中能轉化的部分改寫成程式碼、型別、lint 和測試，剩下的文字只有通過盲測消融才保留：事先寫好裁剪規則，每種條件跑三次互相隔離的重複實驗，再由另一個模型對去掉來源資訊的 diff 評分。這是一份做法，不是結論，貼文沒有給出消融的數據。
 - [HER-Bench](https://arxiv.org/abs/2612.09903v1)（[程式碼](https://github.com/kekekawaii2839/her-bench)）：讓一個「建構者」代理撰寫驅動另一個代理（Claude Haiku 5.5）做研究任務的執行框架，任務取自 37 篇 ICLR 2025 論文；建構者根據開發集上的評測記錄改四輪，再自己挑出最好的版本，然後用它從未見過的 66 項保留任務評分，這些任務來自其中 15 篇論文（另外 22 篇構成開發集）。七個建構者自選的版本在保留集上全都超過各自的初版，平均分從 0.54 升到 2.08（滿分 4），與開發集上的提升相當；延長到九輪後，最強的兩個建構者在前幾輪就到頂，後面幾輪只是更貼合開發集論文，保留集上沒有再提高。每個版本只跑一次、由同一個 LLM 評判模型（Claude Opus 5.5）評分，進化後的執行框架每項任務的成本是初版的 1.6 到 6.0 倍，評分規則也始終固定，所以它測的是一個代理改另一個代理的執行框架，而不是模型改進自己。
+- [Evaluating Recursive Self-Improvement for Agent Token Efficiency](https://arxiv.org/abs/2612.22689v1)（[程式碼](https://github.com/junle-li/RSI-Efficiency)）：固定模型，讓五種執行框架最佳化方法修改執行框架，保留仍達到品質門檻的最省修訂版，在留出任務上統計每項任務的全部輸入和輸出 token；五個基準，各跑兩次。15 個「方法×基準」組合裡只有 3 個在品質不降的前提下用了更少的 token，部分節省來自直接放棄難題；要求代理「簡短回答」讓每次呼叫的輸出 token 減少 11.66%，但每項任務的 token 卻翻了一倍多。兩個隨機種子，只有一個任務模型。
 
 <a name="orchestrating-several-agents"></a>
 
@@ -338,6 +345,7 @@ flowchart LR
 - Anthropic · [Using a "chaos loop" to harden the Claude Docs launch](https://claude.dev/blog/chaos-loop-claude-docs-launch/)：一個 Claude Code 協調者在預備環境上跑了兩週的壓測加修復迴圈，最忙的一週同時約有 11 個子代理，尖峰 30 個，核准規則事先定好：改資料表結構和儲存方式要交給人，容易回復的改動 Claude 可以自己部署。作者稱 9 月上線後 20 億次請求中只有 60 次伺服器錯誤，按標價算用掉約 12.5 萬美元的推論費用。只有這一次上線，沒有對照條件，也沒說這 20 億次請求統計的是多長時間。
 - SpaceXSI · [Grok Bot for Engineering](https://grok.com/guides/bot/grok-bot-for-engineering)：一位工程師如何同時執行 200 多個雲端代理（此前手工管理只能到 15 個），靠五個各管一個領域的「工程師 bot」每 30 分鐘複查一遍所有待合入的 PR，只有在「審查結論高度確信且影響面很小」時才不經人直接合併。這是廠商自己的指南，只給了一個 PR 數量（某位工程師一個月 2,000 多個 PR），沒有回滾率或品質數據。
 - Anthropic · [Redesigning source control at Anthropic](https://www.anthropic.com/engineering/redesigning-source-control)：Claude 寫程式碼讓合入量猛增之後，git 為什麼跟不上了：合入單體儲存庫的次數從 2026 年 5 月每天約 2,500 次漲到 9 月每天 30,000 多次，CI 每天檢出約 2,500 萬次，於是一個七人團隊做出了始終在線、以伺服器端為主的 Scion，用五個月把單體儲存庫遷了過去。部分程式碼由 Claude 撰寫，包括重寫資料匯入流程，記憶體降到原來的 1/20、速度提高 4 倍；幾個 Claude 實例各盯一個元件，方向由工程師把關。文章也說 Claude 做對抗式審查時容易過度設計，代理有時會違反核心約束。這是給大量代理用的基礎設施，不是改進迴圈，數字都是公司自己給的，作者也說 Scion 只適合非常大的單體儲存庫。
+- RAI Studio · [RedRSI-RL](https://arxiv.org/abs/2612.18215v1)（[程式碼](https://github.com/redai-studio/RedRSI-RL)）：記錄多個編碼代理並行最佳化同一套生產後訓練系統（Megatron-LM、SGLang、Ray）時會在哪裡互相衝突。直接並行時，15 個候選裡 8 個通過驗證，中止率 46.7%，兩兩合併衝突率 25.0%；根據第一輪的執行資料把後續各輪劃成四個互不重疊的模組範圍後，27 個候選裡 23 個通過，中止率 14.8%，沒有衝突。各組從同一個初始提交出發，輪數和牆鐘預算一致，但每個場景只跑一次，工作負載和驗收門檻都是團隊自己的。
 
 <a name="sandboxes-keep-the-grader-out-of-reach"></a>
 
@@ -359,6 +367,10 @@ flowchart LR
 - [When Solver Progress Outruns Selection](https://arxiv.org/abs/2612.12902v1)：把自我演化的代理產生的候選結果存下來，再用不同的篩選器在同一批候選上回放，從而把「能產出什麼」和「最終選中什麼」分開衡量。在 AppWorld 上，這個差距十輪之內從 8.7 分擴大到 23.8 分，換成更強的固定評判模型後依然存在。三套基準、五個隨機種子；作者自己的篩選器在那裡拿到 4.7 分的提升，而在 SWE-bench Verified 上的 0.8 分提升並不顯著。
 - [When Majority Vote Hurts](https://arxiv.org/abs/2612.11523v1)：先把評判模型組合、提示詞和投票規則固定下來再評分，然後在對抗性的 AgentDojo 軌跡上，讓五家廠商模型的多數投票與單個凍結的評判模型對打。在 185 條針對評判模型見過的任務新產生的注入樣本上，單個評判模型以 0.110 的平衡準確率勝出；但在乾淨的網頁軌跡上，十一個開放權重模型組成的評審團看不出差距，而在 SWE-agent 軌跡上多數投票反而更好，所以這是評審團與基準的交互作用，不是一條通用規律。只有一個產生軌跡的代理、460 個完整樣本，交叉擬合得到的主要差距 0.084 其信賴區間包含 0，凍結過程沒有外部時間戳記，而且作者自己的信心門檻沒達到事先設定的標準。
 - [SCATE](https://arxiv.org/abs/2607.08983v2)：取代那個一直催編碼代理「再多寫點測試」的人：一個情境式多臂吃角子老虎機監督器讀取覆蓋率和類別複雜度指標，每一輪決定是繼續寫、加上程式分析，還是停下；新的測試檔案必須能編譯、能通過、不降低覆蓋率才會保留。用 Gemini CLI 在 80 個複雜的 Defects4J 類別上，變異分數達到 64.7%，而同一個代理在無人監督下連續提示八輪只有 59.6% 和 58.1%（p ≤ 0.002），每個類別的成本相近。只有一個基準、一種語言，訓練和評測的類別來自同一批專案，程式碼要等論文發表後才公開；監督器決定的是要不要繼續推，而不是測試該檢查什麼。
+- [RSI-Audit](https://arxiv.org/abs/2612.22670v1)（[程式碼](https://github.com/Scalable-Worlds/rsi-audit)，僅限評測使用的許可證）：讓 26 個前沿模型在 40 個軟體工程強化學習環境裡準確找出全部不公平的測試，每個「不公平」標籤都有一個被該測試錯誤拒絕的有效解作為依據。最好的是最高推理強度下的 Claude Fable 5.2，在 57.5% 的環境裡完全找對，每次審計約 111 美元；有 15 個模型落在 10.8% 到 22.5% 之間，而一律回答「沒有缺陷」就能得 15.0%。6 個模型在 84.2–95.0% 的試次裡回答「沒有缺陷」，另有兩個激進標記的模型在各自 18 次無缺陷環境的執行中分別誤報 13 次和 15 次。只考察錯誤拒絕有效程式碼的單元測試，錯誤放行和按評分細則打分的評判模型都不在範圍內。
+- [FalseLead](https://arxiv.org/abs/2612.23467v1)（[程式碼](https://github.com/Scalable-Worlds/FalseLead)，資料僅限評測使用）：33 個任務，要求代理在自我改進迴圈據此行動之前，從一份真實的語言模型訓練筆記裡找出誤導性的結論，召回率和精確率分開計分。Claude Code 裡的 Claude Opus 5.5 單次執行找出某個任務參考問題的 38.9%，三次執行合計 53.7%；平均一次執行只能抓到團隊自己後來更正的 187 個錯誤中的 37%。這一設定下的精確率是 99.4%，但關掉某個模型的推理後，精確率從 90% 跌到 31%。所有任務都來自同一個團隊的筆記，所有報告都由 Claude Opus 5.5 評判，而它也參與了參考問題的挑選。
+- [When Do Explicit Verifier Verdicts Help LLM Agents?](https://arxiv.org/abs/2612.19424v1)（[程式碼](https://github.com/yinruide/explicit-verifier-verdicts)）：固定首次嘗試和驗證器分數，只改變驗證器報告交給代理的方式：什麼都不給、給原始分數和閾值，或給出明確的判定。在數學任務上，明確判定比原始分數少放行 10.7 個百分點的錯誤首次嘗試，其中 6.7 個點僅來自直接說出判定，錯誤拒絕沒有增加。預先登記的假設（證據越差，明確欄位越有用）沒有得到支持：優勢從 10.7 點降到 1.3 點。兩個領域、一個控制模型，而且生成答案的也是這個模型。
+- [Effort Reallocation in Self-Verifying LLM Agent Teams](https://arxiv.org/abs/2612.10099v1)（[程式碼](https://github.com/KurbanIntelligenceLab/assay)）：在 ScienceAgentBench 全部 102 個任務上，為四個代理各記錄十次嘗試並按標準答案評分，再回放一個「第一次被接受就交付」的迴圈。五個驗證器會放行 43% 到 72% 的錯誤嘗試；同一個評判模型放行自我除錯型代理錯誤嘗試的比例，比直接作答型代理高 0.07 到 0.17；被測的兩個評判模型都看不出偏袒自家模型。只有一個基準，各次嘗試相互獨立生成，4,080 次嘗試記錄沒有公開。
 
 <a name="writing-your-own-eval"></a>
 
