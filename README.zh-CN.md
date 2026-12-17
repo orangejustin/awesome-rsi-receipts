@@ -486,6 +486,15 @@ python3 compare.py my-holdout.json
 
 ## 收录标准
 
+我们从这些地方找资料：
+
+- **论文检索：**在 [alphaXiv](https://www.alphaxiv.org/) 和 [Hugging Face Papers](https://huggingface.co/papers) 上按关键词和日期检索，也看 [arXiv](https://arxiv.org/list/cs.AI/recent) 的新论文列表。Will Rice 整理的 [LLM Self-Improvement Papers](https://github.com/will-rice/llm-self-improvement-papers) 也是我们逐篇翻过的合集之一。
+- **实验室和一线团队的文章：**Anthropic、OpenAI、METR 等的工程博客，以及真正在跑这类循环的人发的帖子。
+- **代码：**GitHub 上的代码库，作者以外也有人在用才收。
+- **频率：**每周一检索 alphaXiv 和 Hugging Face 上过去七天的新论文；每月再过一遍过去 30 天讨论最多的论文。
+
+论文清单收的是发表了什么。这份清单只收过了下面这道门槛的来源，而且每一条都写明证据到哪里为止。
+
 - **范围：**声称、检验或支撑 AI 系统改进自身答案、程序、运行框架、权重或改进程序的工作，以及这类循环所依赖的评测和多智能体工具。
 - **论文**链接到带版本号的 arXiv 地址，每一行都写明论文的证据到哪里为止。
 - **代码库**要有作者以外的人在用。没有许可证文件的代码库，会在条目里注明。

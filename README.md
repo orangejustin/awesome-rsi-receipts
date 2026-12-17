@@ -431,6 +431,15 @@ The output lists the tasks that were gained and regressed, and `sign_test_p`: ho
 
 ## How entries are chosen
 
+Where we look:
+
+- **Paper search:** [alphaXiv](https://www.alphaxiv.org/) and [Hugging Face Papers](https://huggingface.co/papers) by keyword and date, and [arXiv](https://arxiv.org/list/cs.AI/recent) listings. Will Rice's [LLM Self-Improvement Papers](https://github.com/will-rice/llm-self-improvement-papers) is one of the collections we read through.
+- **Lab and practitioner writing:** engineering blogs such as Anthropic's, OpenAI's and METR's, and posts by people who run these loops.
+- **Code:** GitHub repositories, kept only when someone beyond the authors uses them.
+- **How often:** every Monday, a search of the past seven days on alphaXiv and Hugging Face; once a month, a pass over the past 30 days' most-discussed papers.
+
+A paper list collects what was published. This one keeps a source only when it passes the bar below, and its line says where the evidence stops.
+
 - **Scope:** work that claims, tests or enables an AI system improving its own answer, program, harness, weights or improver, plus the evaluation and multi-agent tooling such loops run on.
 - **Papers** link a versioned arXiv URL, and each line says where the paper's evidence stops.
 - **Repositories** need some use beyond their authors. One with no license file says so on its line.

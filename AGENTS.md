@@ -10,7 +10,7 @@ If instead you were asked to **edit this repository**, skip to [Editing this rep
 
 A curated list of evidence about agents that improve themselves: papers, lab write-ups, repositories and a few posts, grouped by the question each one helps answer. Each source line in [README.md](README.md) says what the source found and, for most sources, **where its evidence stops**. Keep that second half when you pass a finding on. Nothing here needs installing. The one tool for your own results is [compare.py](compare.py), which runs on the Python 3.9+ standard library.
 
-Unless a line says otherwise, results are the authors' own and were not rerun for this list. Treat a number as "the authors report", not as settled.
+Unless a line says otherwise, results are the authors' own and were not rerun for this list. Treat a number as "the authors report", not as settled. New sources come from a weekly search of alphaXiv and Hugging Face Papers plus lab blogs, practitioner posts and GitHub; the [What's new](README.md#whats-new) log dates each addition, and [How entries are chosen](README.md#how-entries-are-chosen) gives the bar and when the entries were last read.
 
 ## How to use it on a project
 
