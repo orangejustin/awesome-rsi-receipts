@@ -102,6 +102,7 @@ Check the artifact or the behaviour, not the agent's summary of it. Be most care
 - Orca's workers report finished work as succeeded even when the results are bad. [Orca](https://github.com/stablyai/orca)
 - When about 98% of tests passed, only about a quarter of production inputs matched, and an audit of the ported tests found more than 100 weakened assertions. First-party, one migration. [Migrating our Messages API to Rust](https://www.anthropic.com/engineering/migrating-api-to-rust)
 - Grade the outcome, not the agent's claim, and pin the environment and time limits. [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+- Graded against gold labels, five LLM verifiers accepted 43% to 72% of wrong attempts on ScienceAgentBench, and a judge accepted a self-debugging agent's wrong attempts more often than a direct agent's. One benchmark, and the logged attempts are not released. [Effort Reallocation in Self-Verifying LLM Agent Teams](https://arxiv.org/abs/2612.10099v1)
 
 Full entries: [Is the benchmark measuring what you think?](README.md#is-the-benchmark-measuring-what-you-think), [Orchestrating several agents](README.md#orchestrating-several-agents).
 
@@ -122,16 +123,20 @@ Run the reviewer in a fresh context, have it read its rules from the base branch
 - Review agents worked best when they shared no context with the coding agent. Self-reported. [Cognition, Multi-Agents: What's Actually Working](https://cognition.com/blog/multi-agents-working)
 - Eight frontier models found only 15–31% of the issues people flagged in real pull requests, so a reviewer's pass is not full coverage. One author; the LLM grader was validated at kappa 0.75. [SWE-PRBench](https://arxiv.org/abs/2603.26130v1)
 
+- Asked to name the unfair tests in 40 RL coding environments, six of 26 models answered "no defects" on 84.2–95.0% of trials, while two aggressive flaggers raised false alarms on 13 and 15 of their 18 clean-environment runs. Covers only unit tests that wrongly reject valid code. [RSI-Audit](https://arxiv.org/abs/2612.22670v1)
+- Checking a training notebook for misleading conclusions, Claude Opus 5.5 in Claude Code found 38.9% of a task's reference problems per run at 99.4% precision: a reviewer that rarely raises false alarms can still miss most problems. One team's notebook, judged by the same model. [FalseLead](https://arxiv.org/abs/2612.23467v1)
+
 Full entries: [Reviewers and tests](README.md#reviewers-and-tests).
 
-The list has no source yet that measures how often a code reviewer rejects good changes (its false-positive rate). The closest figure is auto mode's classifier, which blocked 0.4% of benign actions (rule 10). If the project's reviewer seems too strict, label a sample of the changes it blocked by hand before tuning it.
+These sources measure how often a model auditing tests or analyses flags too much or too little; none measures a code reviewer on pull requests. If the project's reviewer seems too strict, label a sample of the changes it blocked by hand before tuning it, and count what it passed that later broke.
 
 ### 9. Recheck the judge when the thing it grades changes
 
-An LLM judge calibrated on one version of the agent can be wrong about the next. Recalibrate it against people when the agent changes, and check what it picks, not only what the agent produces.
+An LLM judge calibrated on one version of the agent can be wrong about the next. Recalibrate it against people when the agent changes, and check what it picks, not only what the agent produces. When a verifier reports back to the agent, state its verdict plainly rather than passing on raw scores.
 
 - Reusing an older version's calibration raised a judge's comparison error from 3.8 to 19.5 points. One author, observational. [Frozen Judges, Moving Agents](https://arxiv.org/abs/2609.34198v2)
 - The gap between the best candidate a self-evolving agent produced and the one its selector picked grew from 8.7 to 23.8 points over ten rounds on AppWorld. [When Solver Progress Outruns Selection](https://arxiv.org/abs/2612.12902v1)
+- Holding attempts and scores fixed, giving the agent the verifier's explicit verdict instead of raw scores and thresholds accepted 10.7 points fewer wrong first attempts in mathematics, with no rise in false rejects. Two domains and one controller model, which is also the generator. [When Do Explicit Verifier Verdicts Help LLM Agents?](https://arxiv.org/abs/2612.19424v1)
 - A grader is better if it is a different model from the one tested, and should agree with experts about as often as experts agree with each other. Written for safety evals. [Building strong safety evaluations](https://www.anthropic.com/engineering/building-strong-safety-evaluations)
 
 Full entries: [Reviewers and tests](README.md#reviewers-and-tests), [Writing your own eval](README.md#writing-your-own-eval).
