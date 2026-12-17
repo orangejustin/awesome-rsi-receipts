@@ -104,6 +104,7 @@ Find the problem your loop has. Each row gives the first thing to change and whe
 
 ## What's new
 
+- **2026-12-17** · [#14](https://github.com/orangejustin/awesome-rsi-receipts/pull/14): Added [AGENTS.md](AGENTS.md), a problem index and 16 rules for an agent reading the list on behalf of its own project, and rewrote the top of this page to start from the problem.
 - **2026-12-17** · [#13](https://github.com/orangejustin/awesome-rsi-receipts/pull/13): Added Anthropic's Rethinking Claude Code best practices to the section on when a human should decide, next to auto mode.
 - **2026-12-16** · [#12](https://github.com/orangejustin/awesome-rsi-receipts/pull/12): Added HER-Bench to Harness design, Anthropic's source control redesign to Orchestrating several agents and SCATE to Reviewers and tests.
 - **2026-12-13** · [#11](https://github.com/orangejustin/awesome-rsi-receipts/pull/11): Added 21 sources in the first half of December: 11 papers, 9 articles and a post, on accept rules and noise, swarm visibility, judge panels, harness comparisons, a sandbox incident and new AI-research benchmarks.

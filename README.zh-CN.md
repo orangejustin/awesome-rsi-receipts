@@ -111,6 +111,7 @@ python3 compare.py examples/library-search.json
 
 ## 最近更新
 
+- **2026-12-17** · [#14](https://github.com/orangejustin/awesome-rsi-receipts/pull/14)：新增 [AGENTS.md](AGENTS.md)，给替自己项目读这份清单的智能体用：按问题整理的索引和 16 条规则；本页开头也改成从问题出发。
 - **2026-12-17** · [#13](https://github.com/orangejustin/awesome-rsi-receipts/pull/13)：在“什么时候该由人决定？”里新增 Anthropic 的 Rethinking Claude Code best practices。
 - **2026-12-16** · [#12](https://github.com/orangejustin/awesome-rsi-receipts/pull/12)：在“运行框架设计”里新增 HER-Bench，在“编排多个智能体”里新增 Anthropic 重新设计源代码管理的文章，在“审查与测试”里新增 SCATE。
 - **2026-12-13** · [#11](https://github.com/orangejustin/awesome-rsi-receipts/pull/11)：12 月上半月新增 21 条来源：11 篇论文、9 篇文章和 1 条帖子，涉及接受规则与噪声、集群的可见性、评判模型组合、运行框架对比、一起沙箱事件，以及几套新的 AI 研究基准。
