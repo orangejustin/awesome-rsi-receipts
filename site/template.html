@@ -147,7 +147,7 @@ noscript .static{display:block;margin:20px 0}
     <p class="name">Awesome RSI Receipts</p>
     <h1 id="tagline">__TAGLINE__</h1>
     <p class="pitch" id="pitch">__PITCH__</p>
-    <div class="cta"><a class="primary" href="#receipts" data-i="cta.receipts">Browse the receipts</a><a href="#sources" data-i="cta.sources">Search sources</a><a href="https://github.com/orangejustin/awesome-rsi-receipts" data-i="cta.star">Star on GitHub</a></div>
+    <div class="cta"><a class="primary" href="#receipts" data-i="cta.receipts">Browse the receipts</a><a href="#sources" data-i="cta.sources">Search sources</a></div>
     <div class="stats" id="stats"></div>
     <div class="leads" id="lead">__LEAD__</div>
   </section>
@@ -195,7 +195,7 @@ noscript .static{display:block;margin:20px 0}
 "use strict";
 const DATA=JSON.parse(document.getElementById("data").textContent);
 const UI={
- en:{skip:"Skip to content","cta.receipts":"Browse the receipts","cta.sources":"Search sources","cta.star":"Star on GitHub","nav.grid":"Grid","nav.receipts":"Receipts","nav.sources":"Sources","nav.new":"What's new",
+ en:{skip:"Skip to content","cta.receipts":"Browse the receipts","cta.sources":"Search sources","nav.grid":"Grid","nav.receipts":"Receipts","nav.sources":"Sources","nav.new":"What's new",
   "grid.title":"What changed × who checked","rc.title":"Receipts","rc.sub":"Each receipt reads one claim with the same seven questions, including what did not hold. Select a cell in the grid to filter.",
   "src.title":"Sources","src.label":"Search sources","src.ph":"Search titles, organisations, descriptions…","new.title":"What's new",
   "ft.repo":"GitHub repository","ft.contrib":"Contributing guide","ft.template":"Receipt template","ft.license":"MIT license",
@@ -206,7 +206,7 @@ const UI={
   receipt:"Receipt",read:"Read the receipt",corner:"What changed ↓ · Who checked →",cellLabel:(n,c,v)=>`${n} receipt${n==1?"":"s"}: ${c}, ${v}`,
   showing:n=>`Showing ${n} receipt${n==1?"":"s"}:`,clear:"Show all",elsewhere:"Elsewhere",
   fallback:{held:"Held"}},
- "zh-CN":{skip:"跳到正文","cta.receipts":"浏览证据记录","cta.sources":"搜索资料来源","cta.star":"去 GitHub 点个 Star","nav.grid":"网格","nav.receipts":"证据记录","nav.sources":"资料来源","nav.new":"最近更新",
+ "zh-CN":{skip:"跳到正文","cta.receipts":"浏览证据记录","cta.sources":"搜索资料来源","nav.grid":"网格","nav.receipts":"证据记录","nav.sources":"资料来源","nav.new":"最近更新",
   "grid.title":"改了什么 × 谁核验过","rc.title":"证据记录","rc.sub":"每条证据记录都用同样的七个问题审视一项主张，也记录哪些结论没有成立。点网格里的格子可以筛选。",
   "src.title":"资料来源","src.label":"搜索资料来源","src.ph":"搜索标题、机构、说明…","new.title":"最近更新",
   "ft.repo":"GitHub 仓库","ft.contrib":"贡献指南","ft.template":"证据记录模板","ft.license":"MIT 许可证",
@@ -217,7 +217,7 @@ const UI={
   receipt:"证据记录",read:"阅读证据记录（英文）",corner:"改了什么 ↓ · 谁核验过 →",cellLabel:(n,c,v)=>`${n} 条证据记录：${c}，${v}`,
   showing:n=>`当前显示 ${n} 条：`,clear:"显示全部",elsewhere:"迁移表现",
   fallback:{held:"收益保持"}},
- "zh-TW":{skip:"跳到正文","cta.receipts":"瀏覽證據記錄","cta.sources":"搜尋資料來源","cta.star":"到 GitHub 給顆星星","nav.grid":"網格","nav.receipts":"證據記錄","nav.sources":"資料來源","nav.new":"最近更新",
+ "zh-TW":{skip:"跳到正文","cta.receipts":"瀏覽證據記錄","cta.sources":"搜尋資料來源","nav.grid":"網格","nav.receipts":"證據記錄","nav.sources":"資料來源","nav.new":"最近更新",
   "grid.title":"改了什麼 × 誰查證過","rc.title":"證據記錄","rc.sub":"每條證據記錄都用同樣的七個問題審視一項主張，也記錄哪些結論沒有成立。點網格裡的格子可以篩選。",
   "src.title":"資料來源","src.label":"搜尋資料來源","src.ph":"搜尋標題、機構、說明…","new.title":"最近更新",
   "ft.repo":"GitHub 儲存庫","ft.contrib":"貢獻指南","ft.template":"證據記錄範本","ft.license":"MIT 授權條款",
