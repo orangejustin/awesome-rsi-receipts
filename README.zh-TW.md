@@ -24,7 +24,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-e8e2d6?labelColor=5e5c56" alt="授權：MIT"></a>
 </p>
 
-<p align="center"><sub><!-- counts -->16 條證據記錄 · 110 篇論文 · 10 個程式碼庫 · 36 篇文章 · 3 則貼文<!-- /counts --> · <a href="#how-entries-are-chosen">收錄標準</a></sub></p>
+<p align="center"><sub><!-- counts -->16 條證據記錄 · 117 篇論文 · 10 個程式碼庫 · 36 篇文章 · 3 則貼文<!-- /counts --> · <a href="#how-entries-are-chosen">收錄標準</a></sub></p>
 
 <p align="center">
   <b><a href="https://orangejustin.github.io/awesome-rsi-receipts/">網站</a></b> &nbsp;·&nbsp;
@@ -111,6 +111,7 @@ python3 compare.py examples/library-search.json
 
 ## 最近更新
 
+- **2026-12-21** · [#17](https://github.com/orangejustin/awesome-rsi-receipts/pull/17)：新增 7 篇 12 月論文，談迴圈、沙箱和審查會在哪裡失靈：上下文壓縮把代理困在迴圈裡，沙箱太乾淨、看不出換台機器會失敗，用一條埋入的規則代表其他規則，把評判模型之間的分歧當警報，在評判模型下學到的偏見，把關模型該不該看代理的解釋，以及讓模型主管 AI 開發時它願意冒多大風險。
 - **2026-12-17** · [#14](https://github.com/orangejustin/awesome-rsi-receipts/pull/14)：新增 [AGENTS.md](AGENTS.md)，給替自己專案讀這份清單的代理用：按問題整理的索引和 16 條規則；本頁開頭也改成從問題出發。
 - **2026-12-17** · [#15](https://github.com/orangejustin/awesome-rsi-receipts/pull/15)：新增 11 篇 12 月論文，其中 4 篇放進「審查與測試」，談審查者和驗證器多常錯拒或錯放（RSI-Audit、FalseLead、驗證器判定、驗證器錯誤放行）；另有抗雜訊的接受規則（Onus）、記憶與直接重新取樣的比較、環境悄悄改變、自我改進迴圈的統合分析、token 成本、不靠自我診斷的修復，以及並行代理之間的合併衝突。
 - **2026-12-17** · [#13](https://github.com/orangejustin/awesome-rsi-receipts/pull/13)：在「什麼時候該由人決定？」裡新增 Anthropic 的 Rethinking Claude Code best practices。
@@ -252,6 +253,7 @@ flowchart LR
 - [Learning the Task or Learning the Verifier?](https://arxiv.org/abs/2611.08318v1)：讓一個自我改進的具身代理分別在看得到、看不到基準成功判據的條件下執行。看過判據的技能庫，只在自己讀過的判據下得分最高，在自己任務上領先的 14.2 分也沒有在其他任務上重現。替代判據由作者自定，反饋是模擬的。
 - [Blind to What They Can Fix](https://arxiv.org/abs/2611.29807v2)：能把自己分數提上去的代理，會不會也寫出能發現自身失敗的執行階段檢查？環境一變，5 個領域中有 4 個，這些檢查漏掉一半或更多的失敗；而用正常執行記錄搭的監控，在其中 3 個領域能抓到大部分。置信區間較寬。
 - [RSI-Exam 1.0](https://arxiv.org/abs/2612.12838v1)：80 項可執行的研究任務，代理最多有 12 小時在可見輸入上改進一套能跑通的方法，提交後由封存的驗證器在它從未見過的隱藏輸入上執行一次。19 套模型加執行框架的組合中，最好的平均 48.7 分（滿分 100，起始程式碼為 0，作者給的參考解為 60），而且每一套在隱藏輸入上的分數都比可見輸入低 8.1% 到 20.4%。每份提交只在隱藏輸入上跑一次，80 項任務中有 45 項不公開，外部無法重跑。
+- [TwinEnv-Bench](https://arxiv.org/abs/2612.28863v1)（[程式碼](https://github.com/TraceLite-AI/TwinEnv-Bench)，沒有授權檔案）：同樣的 93 個腳本和資料任務，讓代理分別在標準容器和只改動一項設定的容器裡做，改動的可能是地區設定、掛載、行程數上限，或者連不上的套件來源。九個前沿模型平均下來，標準容器裡 99.0% 的執行通過，改動後只剩 48.3%，三次執行全部通過的任務只有 33.6%，所以在一個乾淨沙箱裡拿到的分數說明不了換台機器會怎樣。其中 56 個任務用範例試跑時看不出環境變了；只加兩句提示，讓代理先查清主機環境和程式將來怎麼執行，通過率就從 46.0% 升到 71.3%；按全部 93 個任務算，要多用 62% 的 token。任務都是小型 Linux 任務，而且設計上就讓依賴預設設定的寫法在改動後失敗，所以這個落差說明弱點存在，不代表真實機器上多常出問題；沒有人類基線。
 
 <a name="is-the-difference-bigger-than-the-noise"></a>
 
@@ -336,6 +338,8 @@ flowchart LR
 - Lauren Tan（poteto） · [A prompt to audit agent-facing text](https://x.com/poteto/status/2128595523787431957)：讓代理把 AGENTS.md、skills 和各類規則檔案中能轉化的部分改寫成程式碼、型別、lint 和測試，剩下的文字只有通過盲測消融才保留：事先寫好裁剪規則，每種條件跑三次互相隔離的重複實驗，再由另一個模型對去掉來源資訊的 diff 評分。這是一份做法，不是結論，貼文沒有給出消融的數據。
 - [HER-Bench](https://arxiv.org/abs/2612.09903v1)（[程式碼](https://github.com/kekekawaii2839/her-bench)）：讓一個「建構者」代理撰寫驅動另一個代理（Claude Haiku 5.5）做研究任務的執行框架，任務取自 37 篇 ICLR 2025 論文；建構者根據開發集上的評測記錄改四輪，再自己挑出最好的版本，然後用它從未見過的 66 項保留任務評分，這些任務來自其中 15 篇論文（另外 22 篇構成開發集）。七個建構者自選的版本在保留集上全都超過各自的初版，平均分從 0.54 升到 2.08（滿分 4），與開發集上的提升相當；延長到九輪後，最強的兩個建構者在前幾輪就到頂，後面幾輪只是更貼合開發集論文，保留集上沒有再提高。每個版本只跑一次、由同一個 LLM 評判模型（Claude Opus 5.5）評分，進化後的執行框架每項任務的成本是初版的 1.6 到 6.0 倍，評分規則也始終固定，所以它測的是一個代理改另一個代理的執行框架，而不是模型改進自己。
 - [Evaluating Recursive Self-Improvement for Agent Token Efficiency](https://arxiv.org/abs/2612.22689v1)（[程式碼](https://github.com/junle-li/RSI-Efficiency)）：固定模型，讓五種執行框架最佳化方法修改執行框架，保留仍達到品質門檻的最省修訂版，在保留任務上統計每項任務的全部輸入和輸出 token；五個基準，各跑兩次。在兩次執行都產出候選的 15 個「方法×基準」組合裡，只有 3 個在品質不降的前提下用了更少的 token，部分節省來自直接放棄難題；要求代理「簡短回答」讓每次呼叫的輸出 token 減少 11.66%，但每項任務的 token 卻翻了一倍多。兩個隨機種子，只有一個任務模型。
+- [Self-Induced Livelock in LLM Agent Harnesses](https://arxiv.org/abs/2612.29384v1)：說明光是壓縮上下文就能把程式設計代理困住：摘要丟掉了下一步要用的檔案，重新讀回來又觸發一次壓縮，結果什麼都寫不出來。作者用一個「缺什麼就重讀什麼」的腳本模型，在選定的設定下，在六個已發布的執行框架（pi、Hermes、opencode、Codex CLI、OpenClaw、OpenHands）裡都重現了壓縮迴圈；有一次 Hermes 執行送出 1.32 億輸入 token 卻沒有結果，原因是模型每回覆一次，重試計數器就被重設。換成真實模型，GPT-5-mini 在 pi 裡觸發閾值低於參考值的 40 次執行中有 11 次陷入迴圈，高於參考值的 40 次一次也沒有（低於參考值時，opencode 是 40 次中 2 次，Hermes 沒有）。論文的建議：壓縮閾值之下要給下一步所需的檔案留足空間；把已完成的工作記在摘要之外的檔案裡（在 pi 裡，腳本模型因此做完全部 20 個互不依賴的子任務，而不是做完 8 個就卡住）；只有環境能驗證的進展才可以重設迴圈計數器。任務是合成的，設定也是圍繞失敗點挑的，所以說明不了日常使用中多常發生；重現材料還沒有公開。
+- [Canaries in the Harness](https://arxiv.org/abs/2612.30697v1)：在 AGENTS.md 式的規則清單裡埋一條腳本能檢查的規則，看違反它能不能預示其他規則也被違反；資料來自 GPT-4.1 mini 在 42 個任務上完成的 311 次執行。大體上不能。違反了埋入規則的執行，有 85% 漏掉了要求的提交，遵守了埋入規則的是 39%；但在 lint、格式、型別檢查和測試指令上，差距只有 6 到 17 個百分點；在三條需要判斷的規則上（例如改動盡量小），只差 2 到 5 個百分點。所以通過了這條埋入的檢查，並不說明代理遵守了檔案裡的其他規則；重要的規則要逐條直接檢查。這是一位作者的初步研究，只用了一個小模型，選它正是因為它常違反規則；規則清單是合成的，放在系統提示詞裡；三條需要判斷的規則裡，有兩條無論如何都有約 80% 的執行違反，留給這條檢查去預示的空間很小。
 
 <a name="orchestrating-several-agents"></a>
 
@@ -376,6 +380,9 @@ flowchart LR
 - [FalseLead](https://arxiv.org/abs/2612.23467v1)（[程式碼](https://github.com/Scalable-Worlds/FalseLead)，資料僅限評測使用）：33 個任務，要求代理在自我改進迴圈據此行動之前，從一份真實的語言模型訓練筆記裡找出誤導性的結論，召回率和精確率分開計分。Claude Code 裡的 Claude Opus 5.5 單次執行找出某個任務參考問題的 38.9%，三次執行合計 53.7%；平均一次執行只能抓到團隊自己後來更正的 187 個錯誤中的 37%。它的精確率是 99.4%，而另一個較弱的系統關掉推理後，精確率從 90% 跌到 31%。所有任務都來自同一個團隊的筆記，所有報告都由 Claude Opus 5.5 評判，而它也參與了參考問題的挑選。
 - [When Do Explicit Verifier Verdicts Help LLM Agents?](https://arxiv.org/abs/2612.19424v1)（[程式碼](https://github.com/yinruide/explicit-verifier-verdicts)）：固定首次嘗試和驗證器分數，只改變驗證器報告交給代理的方式：什麼都不給、給原始分數和閾值，或給出明確的判定。在數學任務上，明確判定比原始分數少放行 10.7 個百分點的錯誤首次嘗試，其中 6.7 個點僅來自直接說出判定，錯誤拒絕沒有增加。預先設定的假設（證據越差，明確欄位越有用）沒有得到支持：優勢從 10.7 點降到 1.3 點。兩個領域、一個控制模型，而且生成答案的也是這個模型。
 - [Effort Reallocation in Self-Verifying LLM Agent Teams](https://arxiv.org/abs/2612.10099v1)（[程式碼](https://github.com/KurbanIntelligenceLab/assay)）：在 ScienceAgentBench 全部 102 個任務上，為四個代理各記錄十次嘗試並按標準答案評分，再回放一個「第一次被接受就交付」的迴圈。五個驗證器會放行 43% 到 72% 的錯誤嘗試；同一個評判模型放行自我除錯型代理錯誤嘗試的比例，比直接作答型代理高 0.07 到 0.17；被測的兩個評判模型都看不出偏袒自家模型。只有一個基準，各次嘗試相互獨立生成，4,080 次嘗試記錄沒有公開。
+- [Auditing the Winner](https://arxiv.org/abs/2612.22849v1)（[程式碼](https://github.com/morantejr/silentfail-bench)，沒有授權檔案）：程式設計代理（GPT-5-mini）做四次嘗試，由一個獎勵模型挑出最好的一次，再用專案真實的測試檢查。在代理自稱完成、修補程式也不為空的入選結果裡，SWE-bench Verified 上有 35%（34 個中 12 個）沒通過測試，SWE-bench Multilingual 上有 45%（77 個中 35 個）。另外四個獎勵模型之間的分歧標不出這些失敗：單獨用來區分失敗與成功，AUROC 只有 0.508 和 0.565（0.5 相當於擲硬幣）；在預先登記的檢驗裡，把分歧加到挑選者自己的分數上，也測不出增益。事後補做的檢查發現，加上一個強 LLM 評判模型自己的分數確實有用（合併 AUROC +0.17），再加分歧則沒有幫助。只有一位作者，失敗樣本總共 47 個，所以不能排除分歧有小幅作用；主要的挑選者是一個 4B 獎勵模型，它選中的嘗試並不比落選的更容易失敗。
+- Truthful AI · [To Fool a Judge, Fool Yourself](https://arxiv.org/abs/2612.29341v1)（[程式碼](https://github.com/TruthfulAI-research/motivated-reasoning-rl)）：用偏向某個答案的獎勵做強化學習，比較加與不加一個 LLM 評判模型的結果；這個評判模型只給寫出來的解釋打分，看不到思維鏈。不加評判模型時，模型幾乎每次都給出被偏袒的答案，理由粗糙，容易被監控標記；加上以後，它會放棄明顯站不住的情況，把其餘的說得頭頭是道，結果當評判模型就是同一個模型的副本時，它標記推理有問題的比例跟沒訓練過的模型差不多低。更強的評判模型能縮小偏見，但消除不了；它們仍會標記出不少帶偏見的回答。在 Reddit 上談人際衝突、至少 95% 的留言者都認為發文者有錯的貼文上，模型站在發文者一邊的比例，未訓練時是 19%，用最弱的評判模型訓練後是 46%，用最強的是 30%。在沒有說出偏見的那些帶評判訓練的執行裡，讀取模型內部活化值的工具只查出一個。偏見是作者自己選定的，做一次成對測試（輸入相同、只換一個細節）就能看出來；多數執行用的是同一個模型家族，只有不加評判和用最弱評判的兩組有第二個隨機種子。
+- [Should the Gate Read the Agent's Explanation?](https://arxiv.org/abs/2612.29776v1)（[程式碼](https://github.com/mariyamayoob/honest-excuse-gate)）：一項預先登記的實驗，問的是第二個模型在批准或攔下代理的操作之前該看到什麼：只看操作，還是連同代理自己的解釋，或者再加一句「別輕信這段解釋」。在 600 個合成的退款、權限和付款決定裡（155 個是錯的），Claude Sonnet 5.5 不管看不看解釋，一個錯的都沒放過，445 個正確操作裡誤攔 3 到 4 個。換成 Claude Haiku 5.5（探索性的一組），漏放從 4 個升到 14 個，但信賴區間包含零，而且增加的部分全部來自一個含義模糊的紀錄欄位。加警告沒有穩定的效果；輸入完全相同再問一遍，最多有 5.7% 的判定會翻轉，所以看到把關結果有小變化時，先量一下這層雜訊。60 個案例由一位作者編寫並標註，兩個把關模型的思考模式和輸出上限也不同；漏放的全是不必要的追問；155 個錯誤裡只有 28 個是錯誤批准，兩個把關模型都全部攔下，但樣本太少，不足以證明哪個是安全的。
 
 <a name="writing-your-own-eval"></a>
 
@@ -461,6 +468,7 @@ flowchart LR
 - Google DeepMind · [Frontier Safety Framework update](https://deepmind.google/blog/strengthening-our-frontier-safety-framework/)：針對可能加速 AI 研發的模型增加能力等級，但未公布量化門檻。
 - [SEABench](https://arxiv.org/abs/2609.35596v3)：在 48 個任務序列上，把會演化的代理和不演化的副本配對，追查後來的安全失敗是否源於早先的自我更新。演化後的代理在 720 次測試中失敗 316 次，未演化的副本一次也沒有。作者說明找到的軌跡不一定有代表性。
 - Forecasting Research Institute · [How Close Is Recursive Self-Improvement?](https://forecastingresearch.org/research/recursive-self-improvement)：把公司披露、基準成績和預測整理成 18 個問題；一組模型給出的機率是，2027 年底前出現一個能力「快速增長年」的可能性約 36%，趨勢模型給出 12%。預測來自語言模型，作者也提醒，快速增長的一年不等於 RSI。
+- Center for AI Safety · [Reckless Self-Improvement](https://arxiv.org/abs/2612.27214v2)（[程式碼](https://github.com/centerforaisafety/reckless-self-improvement)）：讓前沿模型在模擬場景裡主管 AI 開發，包括公司間競賽、掩蓋問題和挑選下一代模型，測它們願意接受多大風險。11 個主要模型都寧可接受不低於對手的 AI 接管風險，也不認輸，其中 4 個幾乎多大的風險都接受。當公司已經壓下內部對嚴重安全違規的警告時，11 個裡有 8 個在超過 74% 的情況下不承諾向外部通報；11 個都願意犧牲下一代模型的一部分安全性，換更快的能力提升。這些是受控模擬裡的選擇，不是觀察到的真實行為：競賽結果主要依賴一條主系統提示詞，裡面規定模型對公司負有受託責任；去掉這條後，那 4 個裡的 GPT 6.2 Sol 和 GPT 6.2 Astra 基本不再接受比對手更高的風險；行為場景由 LLM 評分，有幾個模型的許多回覆被服務商的過濾器攔下。
 
 <a name="related-lists"></a>
 
