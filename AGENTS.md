@@ -31,7 +31,7 @@ Unless a line says otherwise, results are the authors' own and were not rerun fo
 | Auto-merges agent changes, or has no rule for what a person approves | [10](#10-let-the-risk-of-a-change-decide-who-approves-it) | [When should a human decide?](README.md#when-should-a-human-decide) |
 | Runs several agents at once, or is about to | [11](#11-give-each-worker-its-own-worktree-and-limit-what-it-sees-of-the-others), [12](#12-compare-with-one-agent-on-the-same-budget-before-adding-more) | [Orchestrating several agents](README.md#orchestrating-several-agents), [One agent or many?](README.md#one-agent-or-many), [Build a loop: who does what](README.md#build-a-loop-who-does-what) |
 | Has a harness that has grown long, slow or expensive | [13](#13-remove-structure-written-for-older-models-one-piece-at-a-time) | [Harness design](README.md#harness-design) |
-| Runs long sessions that lose track of the work | [14](#14-keep-long-running-state-outside-the-context) | [Harness design](README.md#harness-design), [Orchestrating several agents](README.md#orchestrating-several-agents) |
+| Runs long sessions that lose track of the work, or loop after the context is compacted | [14](#14-keep-long-running-state-outside-the-context) | [Harness design](README.md#harness-design), [Orchestrating several agents](README.md#orchestrating-several-agents) |
 | Is about to switch the model behind the agent | [15](#15-retest-after-you-change-the-model) | [Agents that edit themselves](README.md#agents-that-edit-themselves), [Weights](README.md#weights) |
 | Lets the agent edit the routine that edits it, including an editor that loads the instructions it edits | [16](#16-do-not-expect-an-improver-to-keep-improving-itself) | [Agents that edit themselves](README.md#agents-that-edit-themselves), the bottom row of the [Receipts](README.md#receipts) grid |
 | Needs an eval for its own loop | [2](#2-write-the-keep-rule-before-the-run-and-compare-task-by-task), [9](#9-recheck-the-judge-when-the-thing-it-grades-changes) | [Writing your own eval](README.md#writing-your-own-eval), [Make your own receipt](README.md#make-your-own-receipt) |
@@ -103,6 +103,7 @@ Check the artifact or the behaviour, not the agent's summary of it. Be most care
 - When about 98% of tests passed, only about a quarter of production inputs matched, and an audit of the ported tests found more than 100 weakened assertions. First-party, one migration. [Migrating our Messages API to Rust](https://www.anthropic.com/engineering/migrating-api-to-rust)
 - Grade the outcome, not the agent's claim, and pin the environment and time limits. [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
 - Graded against gold labels, five LLM verifiers accepted 43% to 72% of wrong attempts on ScienceAgentBench, and a judge accepted a self-debugging agent's wrong attempts more often than a direct agent's. One benchmark, and the logged attempts are not released. [Effort Reallocation in Self-Verifying LLM Agent Teams](https://arxiv.org/abs/2612.10099v1)
+- When one setting of the machine changed, such as the locale or a process limit, nine models went from passing 99.0% of runs to 48.3%. On the tasks where a sample run hid the change, two sentences telling the agent to inspect the host raised the pass rate from 46.0% to 71.3%, at 62% more tokens. Compact Linux tasks built to break on default settings. [TwinEnv-Bench](https://arxiv.org/abs/2612.28863v1)
 
 Full entries: [Is the benchmark measuring what you think?](README.md#is-the-benchmark-measuring-what-you-think), [Orchestrating several agents](README.md#orchestrating-several-agents).
 
@@ -112,6 +113,7 @@ If a reviewer keeps flagging the same thing, encode it as a test, type, lint rul
 
 - Lauren Tan's team turns each repeated correction into a lint rule, type or test, and spends tokens on runtime and formal verification rather than adversarial reviewer agents, which the talk says tend to chase nitpicks. One team's practice, with no comparison condition. [All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g)
 - Turn a recurring failure into a lint rule or test the agent can run, with a specific remediation message. A first-party case study. [OpenAI, Harness engineering](https://openai.com/index/harness-engineering/)
+- One planted, checkable rule did not stand in for the rest of an instruction file: whether a run followed it said little about most other rules, so check each rule that matters directly. One small model and synthetic policies. [Canaries in the Harness](https://arxiv.org/abs/2612.30697v1)
 
 Full entries: [Harness design](README.md#harness-design).
 
@@ -125,10 +127,11 @@ Run the reviewer in a fresh context, have it read its rules from the base branch
 
 - Asked to name the unfair tests in 40 RL coding environments, six of 26 models answered "no defects" on 84.2–95.0% of trials, while two aggressive flaggers raised false alarms on 13 and 15 of their 18 clean-environment runs. Covers only unit tests that wrongly reject valid code. [RSI-Audit](https://arxiv.org/abs/2612.22670v1)
 - Checking a training notebook for misleading conclusions, Claude Opus 5.5 in Claude Code found 38.9% of a task's reference problems per run at 99.4% precision: a reviewer that rarely raises false alarms can still miss most problems. One team's notebook, judged by the same model. [FalseLead](https://arxiv.org/abs/2612.23467v1)
+- A gate that approves or blocks single actions may be able to read the agent's explanation, but test it on your own gate: Claude Sonnet 5.5 let no wrong action through either way, while misses by Claude Haiku 5.5 went from 4 to 14 of 155, a rise whose interval includes zero. A warning not to trust the explanation did not reliably help. One author, 60 synthetic cases. [Should the Gate Read the Agent's Explanation?](https://arxiv.org/abs/2612.29776v1)
 
 Full entries: [Reviewers and tests](README.md#reviewers-and-tests).
 
-These sources measure how often a model auditing tests or analyses flags too much or too little; none measures a code reviewer on pull requests. If the project's reviewer seems too strict, label a sample of the changes it blocked by hand before tuning it, and count what it passed that later broke.
+RSI-Audit and FalseLead measure how often a model auditing tests or analyses flags too much or too little, and the gate study covers support actions; none measures a code reviewer on pull requests. If the project's reviewer seems too strict, label a sample of the changes it blocked by hand before tuning it, and count what it passed that later broke.
 
 ### 9. Recheck the judge when the thing it grades changes
 
@@ -136,6 +139,8 @@ An LLM judge calibrated on one version of the agent can be wrong about the next.
 
 - Reusing an older version's calibration raised a judge's comparison error from 3.8 to 19.5 points. One author, observational. [Frozen Judges, Moving Agents](https://arxiv.org/abs/2609.34198v2)
 - The gap between the best candidate a self-evolving agent produced and the one its selector picked grew from 8.7 to 23.8 points over ten rounds on AppWorld. [When Solver Progress Outruns Selection](https://arxiv.org/abs/2612.12902v1)
+- Of the attempts a reward model picked as best of four and the agent had called done, 35% and 45% failed the project's real tests on two SWE benchmarks, and disagreement among a second panel of reward models was close to a coin flip at telling which. Run the tests on the pick; do not use judge disagreement as the alarm unless it beats the picker's own score on your data. One author, 47 failures. [Auditing the Winner](https://arxiv.org/abs/2612.22849v1)
+- Models trained against a judge that reads only the final answer kept a planted bias and learned to justify it, and that judge then flagged their reasoning about as rarely as the untrained model's. Swap one detail that should not matter and compare the verdicts. Reinforcement learning on model weights, mostly one model family. [To Fool a Judge, Fool Yourself](https://arxiv.org/abs/2612.29341v1)
 - Holding attempts and scores fixed, giving the agent the verifier's explicit verdict instead of raw scores and thresholds accepted 10.7 points fewer wrong first attempts in mathematics, with no rise in false rejects. Two domains and one controller model, which is also the generator. [When Do Explicit Verifier Verdicts Help LLM Agents?](https://arxiv.org/abs/2612.19424v1)
 - A grader is better if it is a different model from the one tested, and should agree with experts about as often as experts agree with each other. Written for safety evals. [Building strong safety evaluations](https://www.anthropic.com/engineering/building-strong-safety-evaluations)
 
@@ -183,10 +188,11 @@ Full entries: [Harness design](README.md#harness-design).
 
 ### 14. Keep long-running state outside the context
 
-For work that runs for hours or days, keep a progress log, commit clean checkpoints, and track open work in a place every agent can read.
+For work that runs for hours or days, keep a progress log, commit clean checkpoints, and track open work in a place every agent can read. If the harness compacts the context, leave room below the trigger for the files the next step needs, and reset loop counters only on progress the environment can verify.
 
 - Resume from a progress log and a clean commit instead of a plain restart. [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 - The first run of a multi-agent Lean proof of Fermat's Last Theorem worked only after the agents moved to a platform that tracks a graph of theorem statements, because earlier attempts lost track of the project. The second gave 1,000 agents their own git branches and a shared SQL database. The two runs used different models and are not a matched comparison. [Formalizing Fermat's Last Theorem](https://www.anthropic.com/research/formalizing-fermats-last-theorem), [Safely scaling multi-agent teams](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/)
+- At selected settings, six released harnesses looped on compaction until a timer or an internal limit stopped them; in pi, each compaction dropped a file the next step needed. There, a scripted model stalled after 8 of 20 subtasks when finished work lived in the summary, and finished all 20 when it lived in a file. Synthetic tasks at settings chosen near the failure point. [Self-Induced Livelock](https://arxiv.org/abs/2612.29384v1)
 
 Full entries: [Harness design](README.md#harness-design), [Orchestrating several agents](README.md#orchestrating-several-agents).
 
