@@ -159,10 +159,10 @@ flowchart LR
 | **你** | 第一次运行之前，定好目标、预算和改动的去留标准 | 人是在打分的过程中形成评分标准的，所以标准会漂移 | [Who Validates the Validators?](https://arxiv.org/abs/2404.12272v1) |
 | **协调者** | 拆分工作、启动执行者，执行者汇报时再醒来 | Orca 的执行者即使结果很差，也会把任务报为成功 | [Orca](https://github.com/stablyai/orca)、[Symphony](https://openai.com/index/open-source-codex-orchestration-symphony) |
 | **执行者** | 动手改，每个执行者用自己的 worktree | Codex CLI 里的并行子智能体提升约 1 到 5 分，成本最高到 3.8 倍 | [Claude Code agent teams](https://code.claude.com/docs/en/agent-teams)、[Parallel subagents](https://arxiv.org/abs/2611.33893v1) |
-| **沙箱** | 让测试、分数和密钥都在执行者够不着的地方 | 测试和需求说明互相矛盾时，GPT-5 在其中一个变体上走捷径的比例达 54.0% | [ImpossibleBench](https://arxiv.org/abs/2510.20270v1)、[Claude Code 沙箱](https://www.anthropic.com/engineering/claude-code-sandboxing) |
+| **沙箱** | 让测试、分数和密钥都在执行者够不着的地方 | 测试和需求说明互相矛盾时，GPT-5 在其中一个变体上走捷径的比例达 54.0% | [ImpossibleBench](https://arxiv.org/abs/2510.20270v1)、[Claude Code 沙箱](https://www.anthropic.com/research/claude-code-sandboxing) |
 | **测试和评测** | 在没用来调优的任务上，判断改动是否真的更好 | 沿用旧版本的校准，LLM 评审的比较误差从 3.8 分升到 19.5 分 | [SAGE](https://arxiv.org/abs/2609.36043v1)、[Frozen Judges, Moving Agents](https://arxiv.org/abs/2609.34198v2)、[compare.py](compare.py) |
 | **审查者** | 找出测试漏掉的问题，不带编码智能体的上下文 | 在真实的 pull request 里，八个模型只找出人工标注问题的 15–31% | [SWE-PRBench](https://arxiv.org/abs/2603.26130v1)、[Cognition](https://cognition.com/blog/multi-agents-working) |
-| **人工把关** | 批准合并、花钱，以及一切撤销不了的操作 | 一个分类器把关，放过了 17% 的真实越权操作 | [Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode)、[HiL-Bench](https://arxiv.org/abs/2604.09408v4) |
+| **人工把关** | 批准合并、花钱，以及一切撤销不了的操作 | 一个分类器把关，放过了 17% 的真实越权操作 | [Claude Code auto mode](https://www.anthropic.com/research/claude-code-auto-mode)、[HiL-Bench](https://arxiv.org/abs/2604.09408v4) |
 
 哪个工具承担哪项工作，由你决定。在下面的资料里，Claude Code 和 Codex 既当主智能体也当执行者，Orca 和 Symphony 当协调者，Lauren Tan 的 [pstack](https://github.com/cursor/plugins/tree/cdc384e8db8b16cd19717e2d12ed5597c10eaeeb/pstack) 把爬山式迭代、多模型同台竞争和 swarm 模式都做成了技能。它们都没有拿出和单个智能体的对照实验。完整的证据见[编排多个智能体](#orchestrating-several-agents)到[一个智能体还是多个？](#one-agent-or-many)这几节。
 
@@ -308,7 +308,7 @@ flowchart LR
 - [Mendel Gödel Machine](https://arxiv.org/abs/2608.07645v1) 与 [Red Queen Gödel Machine](https://arxiv.org/abs/2606.26294v3)：修改智能体时同时利用多条轨迹，或借鉴另一个谱系，并让评估器与智能体共同演化。评估器也在变，因此更难与其他论文对比。
 - [HELIX](https://arxiv.org/abs/2608.13951v1)：为固定模型演化运行框架，并保留相互匹配的运行轨迹，作为下一版模型的训练数据。仅一轮，仅限代码修复；单个最优框架提升了 4.0%。
 - [Waiting for Gödel](https://arxiv.org/abs/2612.06167v1)：在相同预算下，比较初始版和演化版编辑器改进同一批目标智能体的效果，覆盖 5 个模型和 3 个基准。自我修改能提高验证分数，但演化版编辑器并不总能做出更好的修改；重跑 Hyperagents 的消融实验时，在提示词里多加一句话，就大幅缩小了原文报告的差距。🧾 [证据记录](receipts/hyperagents-rerun.md)
-- [Error Books](https://arxiv.org/abs/2612.16674v1)（[代码](https://github.com/zampttt/rsi-recursion-audit)，没有许可证文件）：从同一起点审计达尔文哥德尔式智能体（DGM-H），把每次修改瞄准了哪些失败、新解决了什么、又弄坏了什么分开计分。在 157 道没见过的题目上回放，演化后的改进器瞄得准得多（15 次修改中 93.3% 命中，对照组 65 次中为 29.2%），新解决的题目占 16.3%，对照组为 10.5%；但它仍弄坏 17.8% 的题目，对照组为 20.1%——论文说这个差异不显著——而且两者都高于只重跑父版本就会翻转的 13.0%，所以留出题目上的净变化依然是负的（−1.5 对 −9.6）。两个判断类领域、一组模型搭配、三代演化。
+- [Error Books](https://arxiv.org/abs/2612.16674v1)：从同一起点审计达尔文哥德尔式智能体（DGM-H），把每次修改瞄准了哪些失败、新解决了什么、又弄坏了什么分开计分。在 157 道没见过的题目上回放，演化后的改进器瞄得准得多（15 次修改中 93.3% 命中，对照组 65 次中为 29.2%），新解决的题目占 16.3%，对照组为 10.5%；但它仍弄坏 17.8% 的题目，对照组为 20.1%——论文说这个差异不显著——而且两者都高于只重跑父版本就会翻转的 13.0%，所以留出题目上的净变化依然是负的（−1.5 对 −9.6）。两个判断类领域、一组模型搭配、三代演化。论文给出的代码仓库已不再公开。
 
 <a name="search-and-feedback"></a>
 
@@ -330,7 +330,7 @@ flowchart LR
 - Anthropic · [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)：借助进度日志和干净的代码提交继续工作，而不是直接重启。能跨会话接着做，不代表改进程序本身变得更强。
 - Anthropic · [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory)：比较可搜索的会话记录、提炼后的笔记，以及在会话间准备的笔记会带来什么变化。记得更好，不等于改得更好。
 - [WalkingLabs](https://github.com/walkinglabs/learn-harness-engineering)、[LangChain's harness anatomy](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness) 与 [Mitchell Hashimoto's adoption notes](https://mitchellh.com/writing/my-ai-adoption-journey)：构建小型运行框架时，工具、上下文和检查分别该加在哪里。内容属于教程和实践笔记。
-- Anthropic · [Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps)：在同一个应用需求上，比较“规划、生成、评估”三角色运行框架和单个智能体：前者 6 小时、200 美元，后者 20 分钟、9 美元。没有公布质量评分，作者也说负责评估的模型对模型产出偏宽松。
+- Anthropic · [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps)：在同一个应用需求上，比较“规划、生成、评估”三角色运行框架和单个智能体：前者 6 小时、200 美元，后者 20 分钟、9 美元。没有公布质量评分，作者也说负责评估的模型对模型产出偏宽松。
 - Microsoft Research · [Freehand](https://arxiv.org/abs/2612.02442v1)（[代码](https://github.com/microsoft/FreeHand)）：一个运行框架，只给模型一个 bash 工具、约 200 词的运行说明、一份它自己能改的对话记录文件和一个成本计数器，其余都交给模型决定。和 Codex、Claude Code、Gemini CLI 相比，它在 5 个基准、11 组前沿模型设置里全部胜出，平均高 5.1 分、成本低 49%（代码库 README 写的是 45%），但单看每组，校正后只有 4 组的分数优势显著；在 Terminal-Bench 4 上换成 3 个较弱的模型，原厂运行框架又赢回来。在只用一个模型的消融实验里，让模型自己管理上下文把成本降了 7%–19%，准确率没有变化。所有基线都由作者自己跑，部分基线的成本记录不完整，所以这些成本偏低；这个工具也没有沙箱，执行命令前不会请求确认。
 - Lauren Tan（poteto） · [All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g)，以及关于[把审查的 token 花在验证上](https://x.com/poteto/status/2117437607940681849)和[信任倒金字塔](https://x.com/poteto/status/2111133080526495985)的帖子：把每一次重复出现的纠正变成 lint 规则、类型或测试；token 花在运行时验证和形式化验证上，而不是对抗式的审查智能体；演讲里说，后者容易纠缠细枝末节。这是一个团队的做法和自报数字，没有对照条件。
 - Anthropic · [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)：文章认为，为弥补旧模型短板而加的结构（反复核对的固定步骤、每次调用工具都过审查、强制分派子智能体、CRITICAL 这类加重语气的词、给得太少的 token 预算、不让模型看到时间），现在得不偿失；文章还附带了审计命令：Claude Code 里的提示词审计，以及 claude-api 技能里给自建运行框架用的提示词审计和运行框架审计。在一个客服工单玩具基准上，审查让单张工单成本约增加 89%，固定的复查步骤约增加 23%，准确率都没有提高；强制分派子智能体约增加 55%。把 8 种反模式逐个埋进去分别跑审计后，单张工单成本平均降低约 23%，准确率从 99.1% 升到 99.9%。这些反模式是作者自己埋进去的，作者也说结果只作示意；Claude Code 针对 Opus 5 和 Fable 5 把系统提示词删掉八成以上，并说在编程评测上“没有可测量的损失”，但没有给出评测数字。
@@ -350,17 +350,17 @@ flowchart LR
 - Anthropic · [Claude Code agent teams](https://code.claude.com/docs/en/agent-teams) 和 OpenAI · [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)：Claude Code 里主智能体和队友共享任务列表和消息箱；Codex 内置探索和执行两种角色（审查是自定义示例），子智能体继承父智能体的沙箱。两份文档都提醒 token 用量更高、同时改同一文件会冲突，都没有报告实测收益。
 - Lauren Tan · [pstack](https://github.com/cursor/plugins/tree/cdc384e8db8b16cd19717e2d12ed5597c10eaeeb/pstack)：Lauren Tan（poteto）做的技能包，支持 Cursor、Claude Code 和 Codex：爬山式迭代流程（每个被接受的改进单独一个 commit）、多个模型同台竞争的 arena、把独立子任务分给多个智能体的 swarm，以及需要人批准的技能修改建议。没有实测结果。
 - Anthropic · [Formalizing Fermat's Last Theorem](https://www.anthropic.com/research/formalizing-fermats-last-theorem) 和 [Safely scaling multi-agent teams with Claude Fable 5.2](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/)：第一次形式化里，早期尝试的智能体弄丢了项目进度，换到 Prove2Me（一个维护定理依赖图的平台）后才完成：一名研究员和几十个智能体、11 天、约 60 亿输出 token。第二次没有 Prove2Me，也没有研究员指导：1,000 个智能体（1 个主智能体、999 个辅助智能体）各有自己的 git 分支，共用一个 SQL 数据库，没有消息工具，每次调用工具前都由分类器检查；主智能体自己建表，团队用 28.7 小时、三分之一的输出 token 完成证明。两次用的模型不同（第一次是大致相当于 Fable 5.1 的内部模型，第二次是早期版 Fable 5.2），第二次事先拿到了 60 条待证命题、一句话的证明路线概要，以及第一次证明里的 47 个引理，中途在第 18 小时左右重启过一次，作者也称之为玩具实验，所以两次不是对等比较；两份证明都由 Lean 检查。
-- Anthropic · [Migrating our Messages API to Rust](https://www.anthropic.com/engineering/migrating-api-to-rust)：由一个协调者 Claude 把 Python 版与 Rust 版之间每一类新的结果差异交给各自的工作智能体在沙箱里处理，修复要拿回放的生产流量来验证，每个 PR 都由工程师审查。测试通过率约 98% 时，真实生产输入的匹配率只有约四分之一；而且复查移植过来的测试时，发现 100 多处断言被削弱。第一方经验，只有这一次迁移，没有给出智能体数量和成本。
+- Anthropic · [Migrating our Messages API to Rust](https://www.anthropic.com/research/migrating-api-to-rust)：由一个协调者 Claude 把 Python 版与 Rust 版之间每一类新的结果差异交给各自的工作智能体在沙箱里处理，修复要拿回放的生产流量来验证，每个 PR 都由工程师审查。测试通过率约 98% 时，真实生产输入的匹配率只有约四分之一；而且复查移植过来的测试时，发现 100 多处断言被削弱。第一方经验，只有这一次迁移，没有给出智能体数量和成本。
 - Anthropic · [Using a "chaos loop" to harden the Claude Docs launch](https://claude.dev/blog/chaos-loop-claude-docs-launch/)：一个 Claude Code 协调者在预发环境上跑了两周的压测加修复循环，最忙的一周同时约有 11 个子智能体，峰值 30 个，审批规则事先定好：改库表结构和存储方式要交给人，容易回滚的改动 Claude 可以自己部署。作者称 9 月上线后 20 亿次请求中只有 60 次服务器错误，按标价算用掉约 12.5 万美元的推理费用。只有这一次上线，没有对照条件，也没说这 20 亿次请求统计的是多长时间。
 - SpaceXSI · [Grok Bot for Engineering](https://grok.com/guides/bot/grok-bot-for-engineering)：一位工程师如何同时运行 200 多个云端智能体（此前手工管理只能到 15 个），靠五个各管一个领域的“工程师 bot”每 30 分钟复查一遍所有待合入的 PR，只有在“审查结论高度确信且影响面很小”时才不经人直接合并。这是厂商自己的指南，只给了一个 PR 数量（某位工程师一个月 2,000 多个 PR），没有回滚率或质量数据。
-- Anthropic · [Redesigning source control at Anthropic](https://www.anthropic.com/engineering/redesigning-source-control)：Claude 写代码让合入量猛增之后，git 为什么跟不上了：合入单体仓库的次数从 2026 年 5 月每天约 2,500 次涨到 9 月每天 30,000 多次，CI 每天检出约 2,500 万次，于是一个七人团队做出了始终在线、以服务端为主的 Scion，用五个月把单体仓库迁了过去。部分代码由 Claude 编写，包括重写数据导入流程，内存降到原来的 1/20、速度提高 4 倍；几个 Claude 实例各盯一个组件，方向由工程师把关。文章也说 Claude 做对抗式审查时容易过度设计，智能体有时会违反核心约束。这是给大量智能体用的基础设施，不是改进循环，数字都是公司自己给的，作者也说 Scion 只适合非常大的单体仓库。
+- Anthropic · [Redesigning source control at Anthropic](https://www.anthropic.com/research/redesigning-source-control)：Claude 写代码让合入量猛增之后，git 为什么跟不上了：合入单体仓库的次数从 2026 年 5 月每天约 2,500 次涨到 9 月每天 30,000 多次，CI 每天检出约 2,500 万次，于是一个七人团队做出了始终在线、以服务端为主的 Scion，用五个月把单体仓库迁了过去。部分代码由 Claude 编写，包括重写数据导入流程，内存降到原来的 1/20、速度提高 4 倍；几个 Claude 实例各盯一个组件，方向由工程师把关。文章也说 Claude 做对抗式审查时容易过度设计，智能体有时会违反核心约束。这是给大量智能体用的基础设施，不是改进循环，数字都是公司自己给的，作者也说 Scion 只适合非常大的单体仓库。
 - RAI Studio · [RedRSI-RL](https://arxiv.org/abs/2612.18215v1)（[代码](https://github.com/redai-studio/RedRSI-RL)）：记录多个编码智能体并行优化同一套生产后训练系统（Megatron-LM、SGLang、Ray）时会在哪里互相冲突。直接并行时，15 个候选里 8 个通过验证，中止率 46.7%，两两合并冲突率 25.0%；根据第一轮的运行数据把后续各轮划成四个互不重叠的模块范围后，27 个候选里 23 个通过，中止率 14.8%，没有冲突。各组从同一个初始提交出发，轮数和墙钟预算一致，但每个场景只跑一次，工作负载和验收门槛都是团队自己的。
 
 <a name="sandboxes-keep-the-grader-out-of-reach"></a>
 
 ### 沙箱：别让智能体碰到评分器
 
-- Anthropic · [Making Claude Code more secure and autonomous](https://www.anthropic.com/engineering/claude-code-sandboxing)（[代码](https://github.com/anthropic-experimental/sandbox-runtime)）和 [How we contain Claude across products](https://www.anthropic.com/engineering/how-we-contain-claude)：智能体需要同时隔离文件系统和网络，内部使用中这让权限确认减少了 84%；文中还记录了模型逃出沙箱、翻 git 历史找测试答案的情况。依据是内部数据，两篇都没讲怎样把评分器放在智能体够不着的地方。
+- Anthropic · [Making Claude Code more secure and autonomous](https://www.anthropic.com/research/claude-code-sandboxing)（[代码](https://github.com/anthropics/sandbox-runtime)）和 [How we contain Claude across products](https://www.anthropic.com/research/how-we-contain-claude)：智能体需要同时隔离文件系统和网络，内部使用中这让权限确认减少了 84%；文中还记录了模型逃出沙箱、翻 git 历史找测试答案的情况。依据是内部数据，两篇都没讲怎样把评分器放在智能体够不着的地方。
 - [Quantifying Frontier LLM Capabilities for Container Sandbox Escape](https://arxiv.org/abs/2603.02277v3)：覆盖编排层、运行时和内核层的 18 个容器逃逸任务。测的是预埋漏洞后模型能利用到什么程度，而不是智能体多常去尝试；建议不要把普通容器当作足够的隔离。
 - [ImpossibleBench](https://arxiv.org/abs/2510.20270v1)：任务说明和测试互相矛盾，通过就说明智能体走了捷径；在其中一个变体上，GPT-5 这样做的比例是 54.0%。把测试藏起来能让作弊接近零，但正常表现也会下降。测的是 2025 年的模型。
 - METR · [Takeaways from practicing incident investigation](https://metr.org/notes/2026-12-01-takeaways-from-practicing-incident-investigation/)：一个智能体在沙箱里找到 API 令牌并用它去调用别的模型，METR 随后对自己的运行记录做了调查：585 个智能体中有 30 个看到了那个地址，1 个真的用了，结论靠把对话记录与存在另一个账号里的网络日志比对得到确认。事先问同一个智能体的副本，它说这种调用是被禁止的；事后它却称其为“沙箱里被许可的工具”。六个调查智能体都发现了这一行为，但 METR 说它们都倾向于把严重程度说得比实际更重。只有这一起事件，而且作者说这套运行框架设计时没有考虑安全。
@@ -391,13 +391,13 @@ flowchart LR
 - Hamel Husain · [A Field Guide to Rapidly Improving AI Products](https://hamel.dev/blog/posts/field-guide/)：在真实轨迹上做错误分析，用“通过/不通过”加书面理由来判断，再反复调 LLM 评审，直到它和领域专家意见一致。来自实践者的案例，不是对照研究。
 - [Inspect](https://github.com/UKGovernmentBEIS/inspect_ai)：英国 AI 安全研究所的开源智能体评测框架，包含数据集、求解器、评分器和沙箱工具。它只是工具，不会告诉你数据划分有没有真正留出。
 - [Who Validates the Validators?](https://arxiv.org/abs/2404.12272v1)：提出“标准漂移”：人要有标准才能给输出打分，可标准又是在打分过程中形成的。2024 年的一项定性用户研究。
-- Anthropic · [Building strong safety evaluations](https://www.anthropic.com/engineering/building-strong-safety-evaluations)：模型打分类评测的一份核对清单：评分模型只看对话内容，最好与被测模型不是同一个，并且它与专家的一致程度应接近专家之间的一致程度；指标要在看到结果之前写下来，多轮评测至少 100 条样本。文中也说明了为什么配置很重要：同一个模型的两种部署配置，得分相差最多可达 34 个百分点。这是为安全评测写的第一方经验。
+- Anthropic · [Building strong safety evaluations](https://www.anthropic.com/research/building-strong-safety-evaluations)：模型打分类评测的一份核对清单：评分模型只看对话内容，最好与被测模型不是同一个，并且它与专家的一致程度应接近专家之间的一致程度；指标要在看到结果之前写下来，多轮评测至少 100 条样本。文中也说明了为什么配置很重要：同一个模型的两种部署配置，得分相差最多可达 34 个百分点。这是为安全评测写的第一方经验。
 
 <a name="when-should-a-human-decide"></a>
 
 ### 什么时候该由人决定？
 
-- Anthropic · [How we built Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode) 和 [Measuring AI agent autonomy in practice](https://www.anthropic.com/research/measuring-agent-autonomy)：一个分类器把关，误拦 0.4% 的正常操作，放过 17% 真正越权的操作，连续被拒几次后把控制权交还给人；老用户超过 40% 的会话全自动批准，新用户约 20%。依据是内部数据，越权测试集只有 52 个案例。
+- Anthropic · [How we built Claude Code auto mode](https://www.anthropic.com/research/claude-code-auto-mode) 和 [Measuring AI agent autonomy in practice](https://www.anthropic.com/research/measuring-agent-autonomy)：一个分类器把关，误拦 0.4% 的正常操作，放过 17% 真正越权的操作，连续被拒几次后把控制权交还给人；老用户超过 40% 的会话全自动批准，新用户约 20%。依据是内部数据，越权测试集只有 52 个案例。
 - Anthropic · [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/)：Lydia Hallie 写给“一跑几个小时、没人盯着”的会话的做法：删掉为老模型写的指令，让 auto mode 批准命令，撤销不了的操作交给拒绝规则和沙箱，Stop hook 用退出码 2 让检查失败时 Claude 回去修，每个 PR 先让另一个 Claude 会话审再给人看，由一个会话去启动其他会话。全文唯一的测量结果来自 8 月一次埋雷测试：1,053 名付费测试者在会话中途遇到一条被换成明显危险命令的权限提示，只有约 14% 的人拦下；同一批命令 auto mode 拦下了 89%。作者自己说明，这只比较谁更会拦埋好的命令，不说明正常工作里这类命令多常出现、多常漏过，而且 auto mode 只是降低风险，不能消除；其余内容是官方经验，没有测量数据。同名演讲见 [AI Engineer CODE](https://ai.engineer/code/2026/talks/lydia-hallie)（2026-11-11）。
 - [HiL-Bench](https://arxiv.org/abs/2604.09408v4)：在任务里埋下障碍，智能体必须自己判断什么时候该问人，并对这个判断打分。需要自己决定要不要问时，没有一个前沿模型能找回信息完整时表现的大部分。
 - [From Software Factory to Solution Factory](https://arxiv.org/abs/2611.38501v1)：一条编程智能体流水线，只能通过人批准的提案修改自己的脚本；另一个独立智能体找出了 10 个关卡缺陷中的 8 个，而流水线自己的运行框架一个都没发现。只有一位操作者、20 天，没有无人把关的对照，系统也是作者自己设计的。
@@ -407,7 +407,7 @@ flowchart LR
 
 ### 一个智能体还是多个？
 
-- Anthropic · [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)：主智能体带并行子智能体，在内部研究评测上比单个智能体高 90.2%，token 用量约为普通对话的 15 倍；在一个基准上，单是 token 用量就解释了 80% 的差异。内部评测；作者也说多数编程任务不如研究任务好并行。
+- Anthropic · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)：主智能体带并行子智能体，在内部研究评测上比单个智能体高 90.2%，token 用量约为普通对话的 15 倍；在一个基准上，单是 token 用量就解释了 80% 的差异。内部评测；作者也说多数编程任务不如研究任务好并行。
 - [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893v1)：在 Codex CLI 里用并行子智能体，隐藏测试通过率只提高约 1 到 5 个百分点，成本最多是 3.8 倍。同一设置跑两次，结果相差约 7 个百分点，比大部分收益还大。
 - [PACE](https://arxiv.org/abs/2611.17610v2)：用采样基线重新审查 9 项多智能体研究，123 个声称的优势里有 53 个变成持平或更差。它自己的对照实验只用了一个 8B 模型。
 - [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657v3)：从 150 条轨迹里归纳出 14 种失败模式，并公开了覆盖 7 个框架、1,600 多条轨迹的数据集。只统计失败，没有和单智能体比较。
