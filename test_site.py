@@ -141,6 +141,7 @@ class Parsing(unittest.TestCase):
         self.assertEqual(build.parse_entry("[T](https://x.com/u/status/1)：说明", link)["kind"], "post")
         self.assertEqual(build.parse_entry("[T](https://twitter.com/u/status/1) - d", link)["kind"], "post")
         self.assertEqual(build.parse_entry("[T](https://github.com/o/r) - d", link)["kind"], "repo")
+        self.assertEqual(build.parse_entry("[T](https://openreview.net/forum?id=abc) - d", link)["kind"], "paper")
         self.assertEqual(build.parse_entry("[T](https://example.com/a-b) - d - e", link)["text"], "d - e")
 
     def test_links_resolve_to_pages_or_github(self):

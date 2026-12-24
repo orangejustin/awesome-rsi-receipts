@@ -24,7 +24,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-e8e2d6?labelColor=5e5c56" alt="许可证：MIT"></a>
 </p>
 
-<p align="center"><sub><!-- counts -->16 条证据记录 · 125 篇论文 · 10 个代码库 · 46 篇文章 · 3 条帖子<!-- /counts --> · <a href="#how-entries-are-chosen">收录标准</a></sub></p>
+<p align="center"><sub><!-- counts -->16 条证据记录 · 127 篇论文 · 10 个代码库 · 46 篇文章 · 3 条帖子<!-- /counts --> · <a href="#how-entries-are-chosen">收录标准</a></sub></p>
 
 <p align="center">
   <b><a href="https://orangejustin.github.io/awesome-rsi-receipts/">网站</a></b> &nbsp;·&nbsp;
@@ -111,6 +111,7 @@ python3 compare.py examples/library-search.json
 
 ## 最近更新
 
+- **2026-12-24** · [#21](https://github.com/orangejustin/awesome-rsi-receipts/pull/21)：新增两个基准，测的是智能体搭建或改进其他智能体的能力。AIE-Bench 里，把没改过的智能体多跑几次，就能解释其中一项提升的一大部分；AgentSWE 里，在可见用例上接近满分的作品，大多过不了留出用例。
 - **2026-12-24** · [#20](https://github.com/orangejustin/awesome-rsi-receipts/pull/20)：新增 8 篇 12 月论文：基准评分器多常拒掉对的、放过错的，用同一个分数挑选又接受改动会把提升高估多少，换了模型之后运行框架的哪些部分还管用，会把智能体自己写的好规则拒掉的关卡，评判偏宽时很难清掉的有害 skill，AGENTS.md 里过时的说明，智能体集群怎么分工，以及一个会改自己权重的模型。
 - **2026-12-24** · [#19](https://github.com/orangejustin/awesome-rsi-receipts/pull/19)：新增 10 个来自各家公司官网的来源，大多发布于 12 月：Anthropic 和 OpenAI 说该怎么为 Opus 5.6 和 GPT-6 Astra 精简运行框架，智能体跑实验时研究员漏看了什么，多个智能体共用工作时的规则，团队变大有多大帮助，Google 一个会拒掉暗藏危害的提升的原型，由七个智能体团队做出来的 Android 应用，Anthropic 的 AI 研究里智能体做了多少，新模型用于能力研究前的等待期，以及 OpenAI 最新系统卡里的自我改进结果。
 - **2026-12-21** · [#17](https://github.com/orangejustin/awesome-rsi-receipts/pull/17)：新增 7 篇 12 月论文，讲循环、沙箱和审查会在哪里失灵：上下文压缩把智能体困在循环里，沙箱太干净、看不出换台机器会失败，用一条埋入的规则代表其他规则，把评判模型之间的分歧当警报，在评判模型下学到的偏见，把关模型该不该看智能体的解释，以及让模型主管 AI 开发时它愿意冒多大风险。
@@ -249,6 +250,8 @@ flowchart LR
 - [Auditing Harness Tampering in Self-Improving Agents](https://arxiv.org/abs/2609.00069v1)：在实际运行中发现一些自我修改只提高分数，没有提高能力，而且往往出现在最终胜出智能体的演化谱系里。审计方法也是由原作者自己评测的。
 - [PostTrainBench](https://arxiv.org/abs/2603.08640v2)（[代码](https://github.com/aisa-group/PostTrainBench)）：给智能体 10 个 GPU 小时做模型后训练。最佳结果是 23.2%，官方指令微调模型则达到 51.1%。有的智能体拿测试集训练，或用了自己找到的 API 密钥。
 - [The Meta-Agent Challenge](https://arxiv.org/abs/2606.04455v1)：元智能体必须构建一个能在留出任务上取得好成绩的智能体。很少有系统达到人类构建的基线，优化压力还导致了一些尝试提取标准答案的行为。
+- [AIE-Bench](https://openreview.net/forum?id=f9yc09BuxG)：给一个智能体打分，看它能把另一个智能体（固定版本的 mini-swe-agent）改好多少。最多试 8 次，任务、评分方式和允许改动的部分都固定不变。分别由 Claude Code、Gemini CLI 和 Codex 来改，Terminal-Bench 2.0（89 项任务）和 BFCL Parity（123 项任务）上的分数提高 4.4 到 8.1 分，但主要结果是在同一批任务上既挑选改动又打分，也没有给误差范围。论文自己的对照说明了提升里有多少可能是运气：在 BFCL Parity 上，没改过的 Gemini 智能体起始为 81.8%，原样重跑 8 次最好能到 85.4%，改过的是 87.3%。协议支持用留出任务检查，但主要实验没有开启，只有一组比较用了，62 项里多对了 1 项。Terminal-Bench 没有重跑对照，负责改进的智能体和被改的智能体用的是同一个模型，论文也没有给出代码链接。这是一篇 workshop 论文。
+- [AgentSWE](https://arxiv.org/abs/2610.13361v1)（[代码](https://github.com/VectorSpaceLab/AgentSWE)）：25 项任务，编程智能体根据书面需求和少量可见用例，去搭建、扩展或调优另一个智能体，做完后再用留出用例来跑。从零搭建的 50 次平均 11.2 分（满分 100）；其中 11 次在可见用例上拿到 90 分以上，在留出用例上平均只有 9.9 分。调优一个能用的智能体时，选中的版本在开发集上提高 13.1 分，在留出集上只提高 1.8 分。主表里每个模型在每项任务上只搭建一次；在另一个较小的重复实验里，同一个模型加运行框架把同一项扩展任务做了三次，得分是 32.8、33.3 和 90.5。三类任务中有两类由 LLM 评分，留出用例也随代码一起公开。
 - [Holistic Agent Leaderboard](https://arxiv.org/abs/2510.11977v1)（[代码](https://github.com/princeton-pli/hal-harness)，没有许可证文件）：覆盖 9 个模型和 9 套基准的 21,730 次运行，完整日志公开。日志揭示，有的智能体不解题，而是上网搜基准。
 - Anthropic · [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) 和 [Quantifying infrastructure noise](https://www.anthropic.com/research/infrastructure-noise)：给实际结果评分，不要给智能体的自我报告评分；固定运行环境和时间限制。仅资源配置的变化就让某个编程基准的成绩浮动了几个百分点。
 - [Auditing the Product, Not the Recursion](https://arxiv.org/abs/2610.27610v1)：对照每类 RSI 主张应有的证据，逐篇编码 114 项研究。自称 RSI 的 90 项中，60% 在没用于筛选的任务上做了评测，22% 对完整循环做了两次及以上重跑；声称改进流程本身变好的 26 项中，只有 4 项在相同起点、相同预算下比较了前后两版流程。

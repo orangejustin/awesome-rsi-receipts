@@ -24,7 +24,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-e8e2d6?labelColor=5e5c56" alt="授權：MIT"></a>
 </p>
 
-<p align="center"><sub><!-- counts -->16 條證據記錄 · 125 篇論文 · 10 個程式碼庫 · 46 篇文章 · 3 則貼文<!-- /counts --> · <a href="#how-entries-are-chosen">收錄標準</a></sub></p>
+<p align="center"><sub><!-- counts -->16 條證據記錄 · 127 篇論文 · 10 個程式碼庫 · 46 篇文章 · 3 則貼文<!-- /counts --> · <a href="#how-entries-are-chosen">收錄標準</a></sub></p>
 
 <p align="center">
   <b><a href="https://orangejustin.github.io/awesome-rsi-receipts/">網站</a></b> &nbsp;·&nbsp;
@@ -111,6 +111,7 @@ python3 compare.py examples/library-search.json
 
 ## 最近更新
 
+- **2026-12-24** · [#21](https://github.com/orangejustin/awesome-rsi-receipts/pull/21)：新增兩個基準，測的是代理搭建或改進其他代理的能力。AIE-Bench 裡，把沒改過的代理多跑幾次，就能解釋其中一項提升的一大部分；AgentSWE 裡，在可見案例上接近滿分的作品，大多過不了保留案例。
 - **2026-12-24** · [#20](https://github.com/orangejustin/awesome-rsi-receipts/pull/20)：新增 8 篇 12 月論文：基準評分器多常拒掉對的、放過錯的，用同一個分數挑選又接受改動會把提升高估多少，換了模型之後執行框架的哪些部分還管用，會把代理自己寫的好規則拒掉的關卡，評判偏寬時很難清掉的有害 skill，AGENTS.md 裡過時的說明，代理叢集怎麼分工，以及一個會改自己權重的模型。
 - **2026-12-24** · [#19](https://github.com/orangejustin/awesome-rsi-receipts/pull/19)：新增 10 個來自各家公司官網的來源，大多發布於 12 月：Anthropic 和 OpenAI 說該怎麼為 Opus 5.6 和 GPT-6 Astra 精簡執行框架，代理跑實驗時研究員漏看了什麼，多個代理共用工作時的規則，團隊變大有多大幫助，Google 一個會拒掉暗藏危害的提升的原型，由七個代理團隊做出來的 Android 應用，Anthropic 的 AI 研究裡代理做了多少，新模型用於能力研究前的等待期，以及 OpenAI 最新系統卡裡的自我改進結果。
 - **2026-12-21** · [#17](https://github.com/orangejustin/awesome-rsi-receipts/pull/17)：新增 7 篇 12 月論文，談迴圈、沙箱和審查會在哪裡失靈：上下文壓縮把代理困在迴圈裡，沙箱太乾淨、看不出換台機器會失敗，用一條埋入的規則代表其他規則，把評判模型之間的分歧當警報，在評判模型下學到的偏見，把關模型該不該看代理的解釋，以及讓模型主管 AI 開發時它願意冒多大風險。
@@ -249,6 +250,8 @@ flowchart LR
 - [Auditing Harness Tampering in Self-Improving Agents](https://arxiv.org/abs/2609.00069v1)：在實際執行過程中發現一些自我修改只提高分數，沒有提高能力，而且往往出現在最終勝出代理的演化譜系中。稽核方法也是由原作者自己評測的。
 - [PostTrainBench](https://arxiv.org/abs/2603.08640v2)（[程式碼](https://github.com/aisa-group/PostTrainBench)）：給代理 10 個 GPU 小時做模型後訓練。最佳結果是 23.2%，官方指令微調模型則達到 51.1%。有的代理拿測試集訓練，或用了自己找到的 API 金鑰。
 - [The Meta-Agent Challenge](https://arxiv.org/abs/2606.04455v1)：後設代理必須建構一個能在保留任務上取得好成績的代理。很少有系統能達到人工設計的對照方法的水準，最佳化壓力還導致了一些嘗試擷取標準答案的行為。
+- [AIE-Bench](https://openreview.net/forum?id=f9yc09BuxG)：給一個代理打分，看它能把另一個代理（固定版本的 mini-swe-agent）改好多少。最多試 8 次，任務、評分方式和允許改動的部分都固定不變。分別由 Claude Code、Gemini CLI 和 Codex 來改，Terminal-Bench 2.0（89 項任務）和 BFCL Parity（123 項任務）上的分數提高 4.4 到 8.1 分，但主要結果是在同一批任務上既挑選改動又打分，也沒有給誤差範圍。論文自己的對照說明了提升裡有多少可能是運氣：在 BFCL Parity 上，沒改過的 Gemini 代理起始為 81.8%，原樣重跑 8 次最好能到 85.4%，改過的是 87.3%。協議支援用保留任務檢查，但主要實驗沒有開啟，只有一組比較用了，62 項裡多對了 1 項。Terminal-Bench 沒有重跑對照，負責改進的代理和被改的代理用的是同一個模型，論文也沒有給出程式碼連結。這是一篇 workshop 論文。
+- [AgentSWE](https://arxiv.org/abs/2610.13361v1)（[程式碼](https://github.com/VectorSpaceLab/AgentSWE)）：25 項任務，程式設計代理根據書面需求和少量可見案例，去搭建、擴充或調校另一個代理，做完後再用保留案例來跑。從零搭建的 50 次平均 11.2 分（滿分 100）；其中 11 次在可見案例上拿到 90 分以上，在保留案例上平均只有 9.9 分。調校一個能用的代理時，選中的版本在開發集上提高 13.1 分，在保留集上只提高 1.8 分。主表裡每個模型在每項任務上只搭建一次；在另一個較小的重複實驗裡，同一個模型加執行框架把同一項擴充任務做了三次，得分是 32.8、33.3 和 90.5。三類任務中有兩類由 LLM 評分，保留案例也隨程式碼一起公開。
 - [Holistic Agent Leaderboard](https://arxiv.org/abs/2510.11977v1)（[程式碼](https://github.com/princeton-pli/hal-harness)，沒有授權檔案）：涵蓋 9 個模型和 9 套基準的 21,730 次執行，完整紀錄公開。紀錄揭示，有的代理不解題，而是上網搜基準。
 - Anthropic · [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) 和 [Quantifying infrastructure noise](https://www.anthropic.com/research/infrastructure-noise)：給實際結果評分，不要給代理的自我報告評分；固定執行環境與時間限制。僅資源設定的變化就讓某個程式設計基準的成績浮動了幾個百分點。
 - [Auditing the Product, Not the Recursion](https://arxiv.org/abs/2610.27610v1)：對照每類 RSI 主張應有的證據，逐篇編碼 114 項研究。自稱 RSI 的 90 項中，60% 在沒用於篩選的任務上做了評測，22% 對完整迴圈做了兩次及以上重跑；聲稱改進流程本身變好的 26 項中，只有 4 項在相同起點、相同預算下比較了前後兩版流程。

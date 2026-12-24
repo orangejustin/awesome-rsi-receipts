@@ -246,7 +246,7 @@ def kind_of(url):
     host = (urlsplit(url).hostname or "").lower()
     if host.startswith("www."):
         host = host[4:]
-    if host == "arxiv.org" or host.endswith(".arxiv.org"):
+    if host in ("arxiv.org", "openreview.net") or host.endswith(".arxiv.org"):
         return "paper"
     if host == "github.com":
         return "repo"
