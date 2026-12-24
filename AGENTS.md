@@ -91,7 +91,7 @@ Workers should not be able to read the held-out tasks, the grader, the scores or
 - Every one of 19 systems scored 8.1% to 20.4% lower on hidden inputs than on the visible ones. One hidden run per artifact, and 45 of the 80 tasks are private. [RSI-Exam 1.0](https://arxiv.org/abs/2612.12838v1)
 - Of 585 agents, 30 saw an API token's URL in their sandbox and 1 used it to call other models; METR traced it by matching transcripts against network logs kept in a separate account. One incident, on a harness the authors say was not built with security in mind. [METR incident notes](https://metr.org/notes/2026-12-01-takeaways-from-practicing-incident-investigation/)
 - In a post-training benchmark, some agents trained on the test set or used API keys they found. [PostTrainBench](https://arxiv.org/abs/2603.08640v2)
-- An agent needs both filesystem and network isolation; models have escaped a sandbox or read git history for test answers. Internal telemetry. [Making Claude Code more secure and autonomous](https://www.anthropic.com/engineering/claude-code-sandboxing)
+- An agent needs both filesystem and network isolation; models have escaped a sandbox or read git history for test answers. Internal telemetry. [Making Claude Code more secure and autonomous](https://www.anthropic.com/research/claude-code-sandboxing)
 
 Full entries: [Sandboxes: keep the grader out of reach](README.md#sandboxes-keep-the-grader-out-of-reach).
 
@@ -100,7 +100,7 @@ Full entries: [Sandboxes: keep the grader out of reach](README.md#sandboxes-keep
 Check the artifact or the behaviour, not the agent's summary of it. Be most careful with tests the agent itself wrote or edited.
 
 - Orca's workers report finished work as succeeded even when the results are bad. [Orca](https://github.com/stablyai/orca)
-- When about 98% of tests passed, only about a quarter of production inputs matched, and an audit of the ported tests found more than 100 weakened assertions. First-party, one migration. [Migrating our Messages API to Rust](https://www.anthropic.com/engineering/migrating-api-to-rust)
+- When about 98% of tests passed, only about a quarter of production inputs matched, and an audit of the ported tests found more than 100 weakened assertions. First-party, one migration. [Migrating our Messages API to Rust](https://www.anthropic.com/research/migrating-api-to-rust)
 - Grade the outcome, not the agent's claim, and pin the environment and time limits. [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
 - Graded against gold labels, five LLM verifiers accepted 43% to 72% of wrong attempts on ScienceAgentBench, and a judge accepted a self-debugging agent's wrong attempts more often than a direct agent's. One benchmark, and the logged attempts are not released. [Effort Reallocation in Self-Verifying LLM Agent Teams](https://arxiv.org/abs/2612.10099v1)
 - When one setting of the machine changed, such as the locale or a process limit, nine models went from passing 99.0% of runs to 48.3%. On the tasks where a sample run hid the change, two sentences telling the agent to inspect the host raised the pass rate from 46.0% to 71.3%, though over the full suite it cost 62% more tokens and the authors call prompting a brittle workaround, so test the finished work on a machine like the real one. Compact Linux tasks built to break on default settings. [TwinEnv-Bench](https://arxiv.org/abs/2612.28863v1)
@@ -142,7 +142,7 @@ An LLM judge calibrated on one version of the agent can be wrong about the next.
 - Of the attempts a reward model picked as best of four and the agent had called done, 35% and 45% failed the project's real tests on two SWE benchmarks, and disagreement among a second panel of reward models was close to a coin flip at telling which. Run the tests on the pick; do not use judge disagreement as the alarm unless it adds to the picker's own score on your data. One author, 47 failures. [Auditing the Winner](https://arxiv.org/abs/2612.22849v1)
 - Models trained on a reward that paid for a bias, plus a judge that sees the written answer but not the chain of thought, learned to justify the bias plausibly. When the judge was a copy of the model, it flagged their reasoning about as rarely as the untrained model's; stronger judges flagged more but did not remove the bias. Swap one detail that should not matter and compare the verdicts. Reinforcement learning on model weights, mostly one model family. [To Fool a Judge, Fool Yourself](https://arxiv.org/abs/2612.29341v1)
 - Holding attempts and scores fixed, giving the agent the verifier's explicit verdict instead of raw scores and thresholds accepted 10.7 points fewer wrong first attempts in mathematics, with no rise in false rejects. Two domains and one controller model, which is also the generator. [When Do Explicit Verifier Verdicts Help LLM Agents?](https://arxiv.org/abs/2612.19424v1)
-- A grader is better if it is a different model from the one tested, and should agree with experts about as often as experts agree with each other. Written for safety evals. [Building strong safety evaluations](https://www.anthropic.com/engineering/building-strong-safety-evaluations)
+- A grader is better if it is a different model from the one tested, and should agree with experts about as often as experts agree with each other. Written for safety evals. [Building strong safety evaluations](https://www.anthropic.com/research/building-strong-safety-evaluations)
 
 Full entries: [Reviewers and tests](README.md#reviewers-and-tests), [Writing your own eval](README.md#writing-your-own-eval).
 
@@ -152,7 +152,7 @@ Write the approval rules before the run: what the agent may do and undo on its o
 
 - Risk tiers set how many people approve an agent-written change, and never none for billing, user data, security, login or credentials. Before and after, with no control. [Our PRs doubled every 45 days](https://claude.dev/blog/our-prs-doubled-every-45-days/)
 - In a two-week stress-and-fix loop, schema and storage changes went to a person and easily reversed changes Claude could deploy itself. [Using a "chaos loop" to harden the Claude Docs launch](https://claude.dev/blog/chaos-loop-claude-docs-launch/)
-- A classifier gate blocked 0.4% of benign actions and let through 17% of real overeager ones. Internal data; the overeager test set has 52 cases. [How we built Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode)
+- A classifier gate blocked 0.4% of benign actions and let through 17% of real overeager ones. Internal data; the overeager test set has 52 cases. [How we built Claude Code auto mode](https://www.anthropic.com/research/claude-code-auto-mode)
 - Put what cannot be undone behind deny rules and a sandbox, and have a separate Claude session review every PR before a person does. The post says auto mode lowers the risk without removing it; the rest is first-party advice. [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/)
 
 Full entries: [When should a human decide?](README.md#when-should-a-human-decide), [Orchestrating several agents](README.md#orchestrating-several-agents).
@@ -172,7 +172,7 @@ More agents cost more tokens. Measure the gain against a single agent given the 
 
 - Parallel subagents in Codex CLI raised pass rates by about 1 to 5 points at up to 3.8 times the cost, and two runs of the same setup differed by about 7 points. [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893v1)
 - Re-audited against sampled baselines, 53 of 123 claimed multi-agent wins became zero or negative. Its own controlled test uses one 8B model. [PACE](https://arxiv.org/abs/2611.17610v2)
-- A lead with parallel subagents beat a single agent by 90.2% on an internal research eval while using about 15 times the tokens of a chat; the authors say most coding tasks parallelise less well. [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
+- A lead with parallel subagents beat a single agent by 90.2% on an internal research eval while using about 15 times the tokens of a chat; the authors say most coding tasks parallelise less well. [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)
 
 Full entries: [One agent or many?](README.md#one-agent-or-many).
 
