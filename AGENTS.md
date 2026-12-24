@@ -48,8 +48,9 @@ Run the changed harness on tasks that played no part in writing or selecting the
 - A harness tuned on HotpotQA gained 12.34 points on HotpotQA's test set and 10.83 on MuSiQue, and lost 14.00 on DeepSearchQA, in separate transfer runs. [FlashRSI receipt](receipts/flashrsi-gepa.md)
 - Across 21 settings with significant gains on the search set, overfitting to that set explained 54% of the gain on average, and validation signals did not stop it. [Harness-Delta Attribution](https://arxiv.org/abs/2610.22466v1)
 - When a loop picked the best of eight edits and accepted it on the same score, it overstated each step's gain by 3.6 to 4.4 points, and only 42–52% of accepted edits helped on held-out tasks. Splitting the validation tasks in half and accepting an edit only when both halves pick it ended 6.6 to 8.8 points higher. Two small coding benchmarks and two older models. [The Winner's Curse in Recursive Self-Improvement](https://arxiv.org/abs/2612.35155v1)
+- Eleven agents built from scratch scored 90 or more on the two cases the builder could see and averaged 9.9 out of 100 on six held-out cases. One build per model and task, graded by an LLM judge. [AgentSWE](https://arxiv.org/abs/2610.13361v1)
 
-Full entries: [Does the gain carry over and keep going?](README.md#does-the-gain-carry-over-and-keep-going), [Agents that edit themselves](README.md#agents-that-edit-themselves), [Is the difference bigger than the noise?](README.md#is-the-difference-bigger-than-the-noise).
+Full entries: [Does the gain carry over and keep going?](README.md#does-the-gain-carry-over-and-keep-going), [Agents that edit themselves](README.md#agents-that-edit-themselves), [Is the difference bigger than the noise?](README.md#is-the-difference-bigger-than-the-noise), [Is the benchmark measuring what you think?](README.md#is-the-benchmark-measuring-what-you-think).
 
 ### 2. Write the keep rule before the run, and compare task by task
 
