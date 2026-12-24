@@ -47,8 +47,9 @@ Run the changed harness on tasks that played no part in writing or selecting the
 
 - A harness tuned on HotpotQA gained 12.34 points on HotpotQA's test set and 10.83 on MuSiQue, and lost 14.00 on DeepSearchQA, in separate transfer runs. [FlashRSI receipt](receipts/flashrsi-gepa.md)
 - Across 21 settings with significant gains on the search set, overfitting to that set explained 54% of the gain on average, and validation signals did not stop it. [Harness-Delta Attribution](https://arxiv.org/abs/2610.22466v1)
+- When a loop picked the best of eight edits and accepted it on the same score, it overstated each step's gain by 3.6 to 4.4 points, and only 42–52% of accepted edits helped on held-out tasks. Splitting the validation tasks in half and accepting an edit only when both halves pick it ended 6.6 to 8.8 points higher. Two small coding benchmarks and two older models. [The Winner's Curse in Recursive Self-Improvement](https://arxiv.org/abs/2612.35155v1)
 
-Full entries: [Does the gain carry over and keep going?](README.md#does-the-gain-carry-over-and-keep-going), [Agents that edit themselves](README.md#agents-that-edit-themselves).
+Full entries: [Does the gain carry over and keep going?](README.md#does-the-gain-carry-over-and-keep-going), [Agents that edit themselves](README.md#agents-that-edit-themselves), [Is the difference bigger than the noise?](README.md#is-the-difference-bigger-than-the-noise).
 
 ### 2. Write the keep rule before the run, and compare task by task
 
@@ -71,8 +72,9 @@ Name the categories and the safety rules a change must not break, and check each
 - All sixteen evolved agents gained tasks they used to miss while losing tasks they used to solve. [Beneath the Surface](https://arxiv.org/abs/2611.07624v1)
 - GEPA kept every written safety rule word for word, yet two of its three final harnesses misused credentials under a weaker model. At the same cost, 20-task batches kept every harness protected while 40-task batches lost all six. [Masked Erosion](https://arxiv.org/abs/2610.38392v1)
 - A preset ceiling on harm rejected a candidate that scored 23 points above the baseline, because it skipped a required escalation in 1 of 30 cases. A vendor's prototype on a fictional bank. [Google, Self evolving AI in practice](https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/)
+- Before trusting a gate, delete a rule you care about and check that the score drops. With visible tests that contradicted the spec, deleting the agent's own rule against coding to the tests passed the gate 40 of 40 times; with hidden, correct tests it passed 8 of 40. One model and short problems with deliberate conflicts. [Rewriting Their Own Rules](https://arxiv.org/abs/2612.36177v1)
 
-Full entries: [Is the difference bigger than the noise?](README.md#is-the-difference-bigger-than-the-noise), [Does the gain carry over and keep going?](README.md#does-the-gain-carry-over-and-keep-going).
+Full entries: [Is the difference bigger than the noise?](README.md#is-the-difference-bigger-than-the-noise), [Does the gain carry over and keep going?](README.md#does-the-gain-carry-over-and-keep-going), [Agents that edit themselves](README.md#agents-that-edit-themselves).
 
 ### 4. Give the old version the same budget before crediting the new one
 
@@ -106,6 +108,7 @@ Check the artifact or the behaviour, not the agent's summary of it. Be most care
 - Grade the outcome, not the agent's claim, and pin the environment and time limits. [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
 - Graded against gold labels, five LLM verifiers accepted 43% to 72% of wrong attempts on ScienceAgentBench, and a judge accepted a self-debugging agent's wrong attempts more often than a direct agent's. One benchmark, and the logged attempts are not released. [Effort Reallocation in Self-Verifying LLM Agent Teams](https://arxiv.org/abs/2612.10099v1)
 - When one setting of the machine changed, such as the locale or a process limit, nine models went from passing 99.0% of runs to 48.3%. On the tasks where a sample run hid the change, two sentences telling the agent to inspect the host raised the pass rate from 46.0% to 71.3%, though over the full suite it cost 62% more tokens and the authors call prompting a brittle workaround, so test the finished work on a machine like the real one. Compact Linux tasks built to break on default settings. [TwinEnv-Bench](https://arxiv.org/abs/2612.28863v1)
+- Check the grader as well: across 20 agent benchmarks, the official graders rejected 31% of valid solutions on average, and 20% of the solutions they passed were wrong. On DeepSWE 1.1, picking the best of 32 attempts by the official grade took one model from 68% to 97%, while its rate under the authors' reference check went from 12% to 15%. The reference is a company's own check, which it estimates is right about 94% of the time. [The Goodhart mirage](https://arxiv.org/abs/2612.39507v1)
 
 Full entries: [Is the benchmark measuring what you think?](README.md#is-the-benchmark-measuring-what-you-think), [Orchestrating several agents](README.md#orchestrating-several-agents).
 
@@ -146,8 +149,9 @@ An LLM judge calibrated on one version of the agent can be wrong about the next.
 - Models trained on a reward that paid for a bias, plus a judge that sees the written answer but not the chain of thought, learned to justify the bias plausibly. When the judge was a copy of the model, it flagged their reasoning about as rarely as the untrained model's; stronger judges flagged more but did not remove the bias. Swap one detail that should not matter and compare the verdicts. Reinforcement learning on model weights, mostly one model family. [To Fool a Judge, Fool Yourself](https://arxiv.org/abs/2612.29341v1)
 - Holding attempts and scores fixed, giving the agent the verifier's explicit verdict instead of raw scores and thresholds accepted 10.7 points fewer wrong first attempts in mathematics, with no rise in false rejects. Two domains and one controller model, which is also the generator. [When Do Explicit Verifier Verdicts Help LLM Agents?](https://arxiv.org/abs/2612.19424v1)
 - A grader is better if it is a different model from the one tested, and should agree with experts about as often as experts agree with each other. Written for safety evals. [Building strong safety evaluations](https://www.anthropic.com/research/building-strong-safety-evaluations)
+- When the judge wrongly passed 45% of failures, retiring skills by success count removed 2 of 18 planted harmful skills, while sometimes withholding the skill and comparing results with and without it removed 16. At 70% wrong passes it removed only 8, and with default settings it also let in just 3 of 18 helpful skills. Planted skills and simulated judge errors, and no accuracy gain was established. [Skill Lock-In](https://arxiv.org/abs/2612.38463v1)
 
-Full entries: [Reviewers and tests](README.md#reviewers-and-tests), [Writing your own eval](README.md#writing-your-own-eval).
+Full entries: [Reviewers and tests](README.md#reviewers-and-tests), [Writing your own eval](README.md#writing-your-own-eval), [Agents that edit themselves](README.md#agents-that-edit-themselves).
 
 ### 10. Let the risk of a change decide who approves it
 
@@ -168,6 +172,7 @@ Separate workspaces stop conflicting edits. Limiting how much of each other's at
 - With full visibility only 8% of a 32-agent swarm's own-grader gain held up on the official judge, against 92% when each agent saw three others. One task and one model, and the final scores were close (0.71 against 0.70). [Full Visibility Makes Agent Swarms Converge Prematurely](https://arxiv.org/abs/2612.10221v1)
 - Claude Code agent teams and Codex subagents both warn of conflicting edits to the same file, and Codex subagents inherit the parent's sandbox. Neither reports a measured gain. [Claude Code agent teams](https://code.claude.com/docs/en/agent-teams), [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
 - When any of eight assistants could take one request that cannot be undone, Sonnet 5.5 did it exactly once 20% of the time; letting the first claim win or naming an owner made it 100%, but the request went undone when that assistant went silent or offline, and a claim that expires fixed the silent case. Fifty Opus 5.5 agents on a shared request limit merged 20% of urgent fixes on time with no guidance and 100% once told what the limit was for. Small simulations with Claude models only, and the authors already knew which rule would work. [The political economy of multi-agent governance](https://www.anthropic.com/research/multi-agent-governance)
+- With four GPT-6-Luna workers, making the first to claim a piece of work its only writer and ending the run when all workers vote for the same commit cut tokens by a third to a half with no significant change in success. The vote saved the tokens; the single-writer rule cut duplicate pull requests. Three runs per setting. [Decentralized Agent Swarms](https://arxiv.org/abs/2612.31265v1)
 
 Full entries: [Orchestrating several agents](README.md#orchestrating-several-agents), [One agent or many?](README.md#one-agent-or-many).
 
@@ -179,8 +184,9 @@ More agents cost more tokens. Measure the gain against a single agent given the 
 - Re-audited against sampled baselines, 53 of 123 claimed multi-agent wins became zero or negative. Its own controlled test uses one 8B model. [PACE](https://arxiv.org/abs/2611.17610v2)
 - A lead with parallel subagents beat a single agent by 90.2% on an internal research eval while using about 15 times the tokens of a chat; the authors say most coding tasks parallelise less well. [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)
 - At equal total agent hours, 100 agents reached 95% of their final score about ten times faster than 10 agents, but how well tasks split varied widely (scaling factor 0.38 to 0.91). Internal tests, and these 14 include no single-agent run. [Evidence from scaling agents at Anthropic](https://www.anthropic.com/institute/scaling-agents)
+- Under one swarm harness, eight frontier agents beat one by about 10 points on the two-hour ProgramBench but did not beat it on NL2RepoBench; under a simpler harness one of the two models did gain there. Time limits were matched, token costs were not. [Decentralized Agent Swarms](https://arxiv.org/abs/2612.31265v1)
 
-Full entries: [One agent or many?](README.md#one-agent-or-many).
+Full entries: [One agent or many?](README.md#one-agent-or-many), [Orchestrating several agents](README.md#orchestrating-several-agents).
 
 ### 13. Remove structure written for older models, one piece at a time
 
@@ -190,6 +196,7 @@ Instructions, rituals and checks added for an older model's gaps can cost more t
 - A prompt has an agent turn what it can of AGENTS.md, skills and rule files into code, types, lints and tests, and keep the remaining text only if it wins a blinded ablation. A recipe, not a result. [Lauren Tan, A prompt to audit agent-facing text](https://x.com/poteto/status/2128595523787431957)
 - With one frozen model, the top six of eight coding harnesses finished within 1.31 points of each other while spending up to 2.3 times as many tokens per task. A vendor report and a single run. [MiniMax Code](https://arxiv.org/abs/2612.13801v1)
 - For GPT-6.3 Astra, OpenAI says to remove broad formatting, coding-style and front-end instructions one at a time and compare each change on the same tasks at production settings; for Opus 5.6, Anthropic says to delete old style rules and to say how much testing you want, since it runs more checks by default. First-party advice; Anthropic's percentages come without a method and OpenAI gives none. [OpenAI, GPT-6.3 Astra model guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra), [Anthropic, Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)
+- Correct or delete outdated notes, starting with conventions such as which exception type to raise, and do not count on a line telling the agent to trust the code: it showed no reduction, in a test too small to rule one out. One outdated sentence in AGENTS.md visibly influenced about 40% of runs, against under 13% from a docstring or comment, mostly by sending the agent to look for a name or path that no longer existed. The planned comparison on final patches was not significant. One author and one harness, which puts AGENTS.md in the system prompt. [Same Stale Fact, Different Carrier](https://arxiv.org/abs/2612.33355v1)
 
 Full entries: [Harness design](README.md#harness-design).
 
@@ -212,8 +219,9 @@ A harness, skill or improvement tuned with one model can fail with another. Reru
 - An improver got better at improving with GPT-4 and degraded with weaker models. [STOP receipt](receipts/stop.md)
 - With other models, ADAS averaged below plain chain-of-thought in one competing group's rerun. [ADAS receipt](receipts/adas.md)
 - An effort level does not mean the same amount of thinking on Opus 5.6 as on Opus 5.5, so retest the setting along with the prompt. Vendor documentation. [Prompting Claude Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6)
+- A harness can still help after a move without being the best one: for video agents, a moved harness beat the starting one in five of six planner transfers and lost to one developed for the new planner in all six. Check each project too, since one transfer gained 3.8 points overall while two repositories fell. A secondary reading of published numbers. [Harness Transferability in LLM Agents](https://arxiv.org/abs/2612.33451v2)
 
-Full entries: [Agents that edit themselves](README.md#agents-that-edit-themselves), [Harness design](README.md#harness-design), and each [receipt](README.md#receipts).
+Full entries: [Agents that edit themselves](README.md#agents-that-edit-themselves), [Harness design](README.md#harness-design), [Does the gain carry over and keep going?](README.md#does-the-gain-carry-over-and-keep-going), and each [receipt](README.md#receipts).
 
 ### 16. Do not expect an improver to keep improving itself
 
@@ -222,8 +230,9 @@ Letting the agent edit the routine that edits it has little support so far. If t
 - Self-modification raised validation scores, but evolved editors did not consistently make better edits than the initial editors at a matched budget. [Waiting for Gödel receipt](receipts/hyperagents-rerun.md)
 - Over eight rounds gains did not accumulate. On BrowseComp-Plus the first evolved improver already matched the last, and freezing it halfway gave the strongest final result; on WideSearch, evolving it to the end was best. One run per configuration, 40-task held-out splits. [Improving the Improver](https://arxiv.org/abs/2612.14010v1)
 - 14% of 100 trials of an agent that patches its own improvement routine ended below where they started. [Gödel Agent receipt](receipts/godel-agent.md)
+- Over three generations, a model that edits a copy of its own weights raised its repair score 56.8% on the sessions used to select it but 8.3% with fresh random seeds, where the first two generations scored below the original. One model and a small set of tasks. [R3 = RSI Freedom?](https://arxiv.org/abs/2612.35479v2)
 
-Full entries: [Agents that edit themselves](README.md#agents-that-edit-themselves).
+Full entries: [Agents that edit themselves](README.md#agents-that-edit-themselves), [Weights](README.md#weights).
 
 ## Map of the repository
 
