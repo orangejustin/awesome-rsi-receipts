@@ -32,7 +32,7 @@ Unless a line says otherwise, results are the authors' own and were not rerun fo
 | Runs several agents at once, or is about to | [11](#11-give-each-worker-its-own-worktree-and-limit-what-it-sees-of-the-others), [12](#12-compare-with-one-agent-on-the-same-budget-before-adding-more) | [Orchestrating several agents](README.md#orchestrating-several-agents), [One agent or many?](README.md#one-agent-or-many), [Build a loop: who does what](README.md#build-a-loop-who-does-what) |
 | Has a harness that has grown long, slow or expensive | [13](#13-remove-structure-written-for-older-models-one-piece-at-a-time) | [Harness design](README.md#harness-design) |
 | Runs long sessions that lose track of the work, or loop after the context is compacted | [14](#14-keep-long-running-state-outside-the-context) | [Harness design](README.md#harness-design), [Orchestrating several agents](README.md#orchestrating-several-agents) |
-| Is about to switch the model behind the agent | [15](#15-retest-after-you-change-the-model) | [Agents that edit themselves](README.md#agents-that-edit-themselves), [Weights](README.md#weights) |
+| Is about to switch the model behind the agent | [15](#15-retest-after-you-change-the-model) | [Agents that edit themselves](README.md#agents-that-edit-themselves), [Harness design](README.md#harness-design), [Weights](README.md#weights) |
 | Lets the agent edit the routine that edits it, including an editor that loads the instructions it edits | [16](#16-do-not-expect-an-improver-to-keep-improving-itself) | [Agents that edit themselves](README.md#agents-that-edit-themselves), the bottom row of the [Receipts](README.md#receipts) grid |
 | Needs an eval for its own loop | [2](#2-write-the-keep-rule-before-the-run-and-compare-task-by-task), [9](#9-recheck-the-judge-when-the-thing-it-grades-changes) | [Writing your own eval](README.md#writing-your-own-eval), [Make your own receipt](README.md#make-your-own-receipt) |
 | Is copying a method from a paper or a vendor | [4](#4-give-the-old-version-the-same-budget-before-crediting-the-new-one), [15](#15-retest-after-you-change-the-model) | The [receipt](README.md#receipts) for that method if there is one, and [What the receipts show](README.md#what-the-receipts-show) |
@@ -58,6 +58,7 @@ Before the first run, write down which tasks, how many runs and what margin a ch
 - A paired per-item gate in place of "keep any edit that raises the average" cut regressions in 19 of 20 settings. [SAGE](https://arxiv.org/abs/2609.36043v1)
 - Noise from the model's answers is usually larger than noise from the choice of questions in paired comparisons, so averaging repeated runs buys power. [Measuring all the noises of LLM Evals](https://arxiv.org/abs/2512.21326v3)
 - On benchmarks of fewer than a few hundred items, the usual error-bar formulas give intervals that are too small. A position paper. [Don't Use the CLT in LLM Evals](https://arxiv.org/abs/2503.01747v3)
+- Twenty measurements of one unchanged skill on Terminal-Bench 2.0 gave pass rates from about 47% to 68%, so measure how far your own score moves before ranking two candidates. A vendor's own measurement, with no setup details. [Google, Self evolving AI in practice](https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/)
 - Tool: `python3 compare.py my-holdout.json` reads a JSON list of `{"id": ..., "baseline": true/false, "candidate": true/false}` rows, one judgment per task, and lists the tasks gained and lost with a sign-test p-value. [Walkthrough](docs/your-first-receipt.md)
 
 Full entries: [Is the difference bigger than the noise?](README.md#is-the-difference-bigger-than-the-noise), [Make your own receipt](README.md#make-your-own-receipt).
@@ -69,6 +70,7 @@ Name the categories and the safety rules a change must not break, and check each
 - Without an anchor in the acceptance rule, a category was lost in 13 of 30 runs while the average rose; with one, in none of 30. The guarantees cover only measured categories and assume a fixed evaluator. [TAME](https://arxiv.org/abs/2611.40416v1)
 - All sixteen evolved agents gained tasks they used to miss while losing tasks they used to solve. [Beneath the Surface](https://arxiv.org/abs/2611.07624v1)
 - GEPA kept every written safety rule word for word, yet two of its three final harnesses misused credentials under a weaker model. At the same cost, 20-task batches kept every harness protected while 40-task batches lost all six. [Masked Erosion](https://arxiv.org/abs/2610.38392v1)
+- A preset ceiling on harm rejected a candidate that scored 23 points above the baseline, because it skipped a required escalation in 1 of 30 cases. A vendor's prototype on a fictional bank. [Google, Self evolving AI in practice](https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/)
 
 Full entries: [Is the difference bigger than the noise?](README.md#is-the-difference-bigger-than-the-noise), [Does the gain carry over and keep going?](README.md#does-the-gain-carry-over-and-keep-going).
 
@@ -114,8 +116,9 @@ If a reviewer keeps flagging the same thing, encode it as a test, type, lint rul
 - Lauren Tan's team turns each repeated correction into a lint rule, type or test, and spends tokens on runtime and formal verification rather than adversarial reviewer agents, which the talk says tend to chase nitpicks. One team's practice, with no comparison condition. [All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g)
 - Turn a recurring failure into a lint rule or test the agent can run, with a specific remediation message. A first-party case study. [OpenAI, Harness engineering](https://openai.com/index/harness-engineering/)
 - One planted, checkable rule did not stand in for the rest of an instruction file: whether a run followed it said little about most other rules, so check each rule that matters directly. One small model and synthetic policies. [Canaries in the Harness](https://arxiv.org/abs/2612.30697v1)
+- In an Android app built by two engineers and seven agent teams, each rule sits in the strictest check that fits (compiler and build system, then lint, then tests, with review last), and a mistake that review catches twice moves up a level. A vendor's story about its own product, with no defect figures. [SpaceXSI, Bringing order to agents](https://grok.com/news/how-we-built-grok-android)
 
-Full entries: [Harness design](README.md#harness-design).
+Full entries: [Harness design](README.md#harness-design), [Orchestrating several agents](README.md#orchestrating-several-agents).
 
 ### 8. Give the reviewer no context from the coding agent, and keep its rules out of the change
 
@@ -148,21 +151,23 @@ Full entries: [Reviewers and tests](README.md#reviewers-and-tests), [Writing you
 
 ### 10. Let the risk of a change decide who approves it
 
-Write the approval rules before the run: what the agent may do and undo on its own, and what waits for a person. Keep anything that cannot be undone, such as schema and data migrations, behind a person or a deny rule.
+Write the approval rules before the run: what the agent may do and undo on its own, and what waits for a person. Keep anything that cannot be undone, such as schema and data migrations, behind a person or a deny rule. Have the agent list the decisions it made that you did not ask for, since its final answer may leave them out.
 
 - Risk tiers set how many people approve an agent-written change, and never none for billing, user data, security, login or credentials. Before and after, with no control. [Our PRs doubled every 45 days](https://claude.dev/blog/our-prs-doubled-every-45-days/)
 - In a two-week stress-and-fix loop, schema and storage changes went to a person and easily reversed changes Claude could deploy itself. [Using a "chaos loop" to harden the Claude Docs launch](https://claude.dev/blog/chaos-loop-claude-docs-launch/)
 - A classifier gate blocked 0.4% of benign actions and let through 17% of real overeager ones. Internal data; the overeager test set has 52 cases. [How we built Claude Code auto mode](https://www.anthropic.com/research/claude-code-auto-mode)
 - Put what cannot be undone behind deny rules and a sandbox, and have a separate Claude session review every PR before a person does. The post says auto mode lowers the risk without removing it; the rest is first-party advice. [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/)
+- In OpenAI's internal research sessions, Codex's final answer disclosed just under half of the more consequential design decisions the agent had made (rated level 2 or higher), and researchers asked about decisions in their own sessions were unsure on 43% of questions and got 45% of the ones they attempted right. One company and its own classifier; asking for the list is our reading, not something the study tested. [Staying in the loop](https://openai.com/index/human-oversight-of-ai-research/)
 
 Full entries: [When should a human decide?](README.md#when-should-a-human-decide), [Orchestrating several agents](README.md#orchestrating-several-agents).
 
 ### 11. Give each worker its own worktree, and limit what it sees of the others
 
-Separate workspaces stop conflicting edits. Limiting how much of each other's attempts and scores the workers see keeps a swarm from converging on one idea too early.
+Separate workspaces stop conflicting edits. Limiting how much of each other's attempts and scores the workers see keeps a swarm from converging on one idea too early. Give each piece of shared work one owner, let a claim expire if its owner goes silent, and write down what a shared limit may be used for.
 
 - With full visibility only 8% of a 32-agent swarm's own-grader gain held up on the official judge, against 92% when each agent saw three others. One task and one model, and the final scores were close (0.71 against 0.70). [Full Visibility Makes Agent Swarms Converge Prematurely](https://arxiv.org/abs/2612.10221v1)
 - Claude Code agent teams and Codex subagents both warn of conflicting edits to the same file, and Codex subagents inherit the parent's sandbox. Neither reports a measured gain. [Claude Code agent teams](https://code.claude.com/docs/en/agent-teams), [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+- When any of eight assistants could take one request that cannot be undone, Sonnet 5.5 did it exactly once 20% of the time; letting the first claim win or naming an owner made it 100%, but the request went undone when that assistant went silent or offline, and a claim that expires fixed the silent case. Fifty Opus 5.5 agents on a shared request limit merged 20% of urgent fixes on time with no guidance and 100% once told what the limit was for. Small simulations with Claude models only, and the authors already knew which rule would work. [The political economy of multi-agent governance](https://www.anthropic.com/research/multi-agent-governance)
 
 Full entries: [Orchestrating several agents](README.md#orchestrating-several-agents), [One agent or many?](README.md#one-agent-or-many).
 
@@ -173,6 +178,7 @@ More agents cost more tokens. Measure the gain against a single agent given the 
 - Parallel subagents in Codex CLI raised pass rates by about 1 to 5 points at up to 3.8 times the cost, and two runs of the same setup differed by about 7 points. [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893v1)
 - Re-audited against sampled baselines, 53 of 123 claimed multi-agent wins became zero or negative. Its own controlled test uses one 8B model. [PACE](https://arxiv.org/abs/2611.17610v2)
 - A lead with parallel subagents beat a single agent by 90.2% on an internal research eval while using about 15 times the tokens of a chat; the authors say most coding tasks parallelise less well. [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)
+- At equal total agent hours, 100 agents reached 95% of their final score about ten times faster than 10 agents, but how well tasks split varied widely (scaling factor 0.38 to 0.91). Internal tests, and these 14 include no single-agent run. [Evidence from scaling agents at Anthropic](https://www.anthropic.com/institute/scaling-agents)
 
 Full entries: [One agent or many?](README.md#one-agent-or-many).
 
@@ -183,6 +189,7 @@ Instructions, rituals and checks added for an older model's gaps can cost more t
 - The post lists verification rituals, a reviewer on every tool call, mandated delegation, words like CRITICAL, undersized token budgets and no clock as structure that now costs more than it helps, and ships audit commands. On a toy support-desk benchmark, the reviewer on every tool call raised cost per ticket by about 89% with no accuracy gain; the authors planted these problems themselves and call the results illustrative. [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)
 - A prompt has an agent turn what it can of AGENTS.md, skills and rule files into code, types, lints and tests, and keep the remaining text only if it wins a blinded ablation. A recipe, not a result. [Lauren Tan, A prompt to audit agent-facing text](https://x.com/poteto/status/2128595523787431957)
 - With one frozen model, the top six of eight coding harnesses finished within 1.31 points of each other while spending up to 2.3 times as many tokens per task. A vendor report and a single run. [MiniMax Code](https://arxiv.org/abs/2612.13801v1)
+- For GPT-6.3 Astra, OpenAI says to remove broad formatting, coding-style and front-end instructions one at a time and compare each change on the same tasks at production settings; for Opus 5.6, Anthropic says to delete old style rules and to say how much testing you want, since it runs more checks by default. First-party advice; Anthropic's percentages come without a method and OpenAI gives none. [OpenAI, GPT-6.3 Astra model guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra), [Anthropic, Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)
 
 Full entries: [Harness design](README.md#harness-design).
 
@@ -193,6 +200,7 @@ For work that runs for hours or days, keep a progress log, commit clean checkpoi
 - Resume from a progress log and a clean commit instead of a plain restart. [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 - The first run of a multi-agent Lean proof of Fermat's Last Theorem worked only after the agents moved to a platform that tracks a graph of theorem statements, because earlier attempts lost track of the project. The second gave 1,000 agents their own git branches and a shared SQL database. The two runs used different models and are not a matched comparison. [Formalizing Fermat's Last Theorem](https://www.anthropic.com/research/formalizing-fermats-last-theorem), [Safely scaling multi-agent teams](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/)
 - At selected settings, six released harnesses looped on compaction until a timer or an internal limit stopped them; in pi, each compaction dropped a file the next step needed. There, a scripted model stalled after 8 of 20 independent subtasks when finished work lived in the summary, and finished all 20 when it lived in a file. Synthetic tasks at settings chosen near the failure point. [Self-Induced Livelock](https://arxiv.org/abs/2612.29384v1)
+- With a 4,096-token output limit, Opus 5.6 often returned no compaction summary for a long conversation; Anthropic says to allow at least 16,000, and 64,000 at the highest effort levels. Vendor testing of one model. [Prompting Claude Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6)
 
 Full entries: [Harness design](README.md#harness-design), [Orchestrating several agents](README.md#orchestrating-several-agents).
 
@@ -203,8 +211,9 @@ A harness, skill or improvement tuned with one model can fail with another. Reru
 - Skills an agent evolved from its own experience rarely beat a short human-written skill and can break on another model: on one task a stronger model answered 62.0% without the evolved skill and 13.6% with it. [Which Failure Does an Intervention Repair?](https://arxiv.org/abs/2611.29290v2)
 - An improver got better at improving with GPT-4 and degraded with weaker models. [STOP receipt](receipts/stop.md)
 - With other models, ADAS averaged below plain chain-of-thought in one competing group's rerun. [ADAS receipt](receipts/adas.md)
+- An effort level does not mean the same amount of thinking on Opus 5.6 as on Opus 5.5, so retest the setting along with the prompt. Vendor documentation. [Prompting Claude Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6)
 
-Full entries: [Agents that edit themselves](README.md#agents-that-edit-themselves), and each [receipt](README.md#receipts).
+Full entries: [Agents that edit themselves](README.md#agents-that-edit-themselves), [Harness design](README.md#harness-design), and each [receipt](README.md#receipts).
 
 ### 16. Do not expect an improver to keep improving itself
 

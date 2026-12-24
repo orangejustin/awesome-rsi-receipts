@@ -24,7 +24,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-e8e2d6?labelColor=5e5c56" alt="授權：MIT"></a>
 </p>
 
-<p align="center"><sub><!-- counts -->16 條證據記錄 · 117 篇論文 · 10 個程式碼庫 · 36 篇文章 · 3 則貼文<!-- /counts --> · <a href="#how-entries-are-chosen">收錄標準</a></sub></p>
+<p align="center"><sub><!-- counts -->16 條證據記錄 · 117 篇論文 · 10 個程式碼庫 · 46 篇文章 · 3 則貼文<!-- /counts --> · <a href="#how-entries-are-chosen">收錄標準</a></sub></p>
 
 <p align="center">
   <b><a href="https://orangejustin.github.io/awesome-rsi-receipts/">網站</a></b> &nbsp;·&nbsp;
@@ -111,6 +111,7 @@ python3 compare.py examples/library-search.json
 
 ## 最近更新
 
+- **2026-12-24** · [#19](https://github.com/orangejustin/awesome-rsi-receipts/pull/19)：新增 10 個來自各家公司官網的來源，大多發布於 12 月：Anthropic 和 OpenAI 說該怎麼為 Opus 5.6 和 GPT-6 Astra 精簡執行框架，代理跑實驗時研究員漏看了什麼，多個代理共用工作時的規則，團隊變大有多大幫助，Google 一個會拒掉暗藏危害的提升的原型，由七個代理團隊做出來的 Android 應用，Anthropic 的 AI 研究裡代理做了多少，新模型用於能力研究前的等待期，以及 OpenAI 最新系統卡裡的自我改進結果。
 - **2026-12-21** · [#17](https://github.com/orangejustin/awesome-rsi-receipts/pull/17)：新增 7 篇 12 月論文，談迴圈、沙箱和審查會在哪裡失靈：上下文壓縮把代理困在迴圈裡，沙箱太乾淨、看不出換台機器會失敗，用一條埋入的規則代表其他規則，把評判模型之間的分歧當警報，在評判模型下學到的偏見，把關模型該不該看代理的解釋，以及讓模型主管 AI 開發時它願意冒多大風險。
 - **2026-12-17** · [#14](https://github.com/orangejustin/awesome-rsi-receipts/pull/14)：新增 [AGENTS.md](AGENTS.md)，給替自己專案讀這份清單的代理用：按問題整理的索引和 16 條規則；本頁開頭也改成從問題出發。
 - **2026-12-17** · [#15](https://github.com/orangejustin/awesome-rsi-receipts/pull/15)：新增 11 篇 12 月論文，其中 4 篇放進「審查與測試」，談審查者和驗證器多常錯拒或錯放（RSI-Audit、FalseLead、驗證器判定、驗證器錯誤放行）；另有抗雜訊的接受規則（Onus）、記憶與直接重新取樣的比較、環境悄悄改變、自我改進迴圈的統合分析、token 成本、不靠自我診斷的修復，以及並行代理之間的合併衝突。
@@ -272,6 +273,7 @@ flowchart LR
 - [Your Research Loop Is Measuring Noise](https://arxiv.org/abs/2612.15967v1)：把一套已發表的蒸餾加量化流程的 16 種設定各重跑 30 次，再用這 480 次執行回放各種接受規則。只要有一次跑得更好就保留改動，會接受 45.8% 毫無作用的改動，每跑一次就看一眼則接受 11.4%，而名目水準是 5%；這套流程本想找的效果並沒有被測到。只有一條流程，而且規則是在存下來的執行結果上回放，不是在真實的代理迴圈裡跑。
 - [StackEvolve](https://arxiv.org/abs/2612.16914v1)：讓編碼代理最佳化三套在跑的 8 卡 AI 系統（verl、Slime、vLLM），前面擋著四道固定的接受關卡，其中一道會在同一台機器上按 AB 和 BA 兩種順序各測一遍。471 個代理提案中，36 個最終合入，6 個被回滾；在對 239 個提案的回放中，被拒的 176 個裡有 66 個的結果正負號會隨測試順序改變。這些計數來自作者在自己實驗室回放自己的關卡，程式碼未公開。
 - [Onus: Guilty Until Proven Better](https://arxiv.org/abs/2612.21080v1)（[程式碼](https://github.com/AIDAChip-Inc/Onus)）：多家廠商模型組成的 LLM 評審團只能提出改動，不能直接採納；一個改動只有在它對應的測試從失敗變為通過、預先登記的配對評測支持它在目標用例上有提升、而且陰性對照仍然通過時，才會保留。對記錄下來的基線執行重新抽樣後，「留下分數最高的候選」這條規則在單個候選的比較中有 30% 會採納純雜訊，八選一時達到 58%，而 Onus 的規則只有 0.07% 和 0.81%；按 Onus 的規則重新分析，12 項有原始資料的已報告提升裡只有 1 項站得住。只有一家公司的晶片設計平台，用例不公開；126 個實驗裡只有 11 個能證明預登記早於執行，也沒有對保留任務的結論。
+- Google · [Self evolving AI in practice: six emerging enterprise patterns](https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/)：最有用的數字在講執行框架的那一節：同一個沒改過的技能在 Terminal-Bench 2.0 的 89 個任務上測了 20 次，通過率從約 47% 到 68% 不等，「所以只跑一次分不出兩個候選誰更好」。團隊的原型要過三關才保留改動：在同一批案例上贏過目前版本，在新案例上再贏一次，最後在封存的案例上通過，且危害不超過事先定好的上限。在一家虛構銀行的卡片爭議代理上，最後一關拒掉了一個比 64% 的基準高出 23 個百分點的候選，因為它在 30 個案例裡有 1 個跳過了必須的通報。這是內部原型，文章也在推廣 Google 自己的工具；另外五種模式裡，銷售那一節註明是「設計指南，不是實測的銷售結果」，行銷和知識圖譜兩節沒有給出結果。
 
 <a name="does-the-gain-carry-over-and-keep-going"></a>
 
@@ -340,6 +342,8 @@ flowchart LR
 - [Evaluating Recursive Self-Improvement for Agent Token Efficiency](https://arxiv.org/abs/2612.22689v1)（[程式碼](https://github.com/junle-li/RSI-Efficiency)）：固定模型，讓五種執行框架最佳化方法修改執行框架，保留仍達到品質門檻的最省修訂版，在保留任務上統計每項任務的全部輸入和輸出 token；五個基準，各跑兩次。在兩次執行都產出候選的 15 個「方法×基準」組合裡，只有 3 個在品質不降的前提下用了更少的 token，部分節省來自直接放棄難題；要求代理「簡短回答」讓每次呼叫的輸出 token 減少 11.66%，但每項任務的 token 卻翻了一倍多。兩個隨機種子，只有一個任務模型。
 - [Self-Induced Livelock in LLM Agent Harnesses](https://arxiv.org/abs/2612.29384v1)：說明光是壓縮上下文就能把程式設計代理困住：摘要丟掉了下一步要用的檔案，重新讀回來又觸發一次壓縮，結果什麼都寫不出來。作者用一個「缺什麼就重讀什麼」的腳本模型，在選定的設定下，在六個已發布的執行框架（pi、Hermes、opencode、Codex CLI、OpenClaw、OpenHands）裡都重現了壓縮迴圈；有一次 Hermes 執行送出 1.32 億輸入 token 卻沒有結果，原因是模型每回覆一次，重試計數器就被重設。換成真實模型，GPT-5-mini 在 pi 裡觸發閾值低於參考值的 40 次執行中有 11 次陷入迴圈，高於參考值的 40 次一次也沒有（低於參考值時，opencode 是 40 次中 2 次，Hermes 沒有）。論文的建議：壓縮閾值之下要給下一步所需的檔案留足空間；把已完成的工作記在摘要之外的檔案裡（在 pi 裡，腳本模型因此做完全部 20 個互不依賴的子任務，而不是做完 8 個就卡住）；只有環境能驗證的進展才可以重設迴圈計數器。任務是合成的，設定也是圍繞失敗點挑的，所以說明不了日常使用中多常發生；重現材料還沒有公開。
 - [Canaries in the Harness](https://arxiv.org/abs/2612.30697v1)：在 AGENTS.md 式的規則清單裡埋一條腳本能檢查的規則，看違反它能不能預示其他規則也被違反；資料來自 GPT-4.1 mini 在 42 個任務上完成的 311 次執行。大體上不能。違反了埋入規則的執行，有 85% 漏掉了要求的提交，遵守了埋入規則的是 39%；但在 lint、格式、型別檢查和測試指令上，差距只有 6 到 17 個百分點；在三條需要判斷的規則上（例如改動盡量小），只差 2 到 5 個百分點。所以通過了這條埋入的檢查，並不說明代理遵守了檔案裡的其他規則；重要的規則要逐條直接檢查。這是一位作者的初步研究，只用了一個小模型，選它正是因為它常違反規則；規則清單是合成的，放在系統提示詞裡；三條需要判斷的規則裡，有兩條無論如何都有約 80% 的執行違反，留給這條檢查去預示的空間很小。
+- Anthropic · [Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) 和 [Prompting Claude Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6)：廠商自己寫的建議，講怎麼把執行框架搬到它 12 月的新模型上：給目標和評分方式，不給步驟；說清楚要測到什麼程度，因為它預設會多做檢查、更花時間；刪掉舊的文風規則；重新測一遍 effort 等級，因為同一等級的思考量和 Opus 5.5 不一樣。關於測試，兩篇說法不同：文章的範例寫法限制跑測試的次數，有風險的改動除外；指南的範例則保留全部測試。指南也寫了範例提示詞的代價：限制檢索的那段文字讓文件和研究類任務的成本降低 10% 到 33%，但網頁研究和工作流評測的分數略有下降，而且不建議用在程式設計上；減少中途請示的那段文字，會讓模型更不容易遵守部分系統提示詞和工具說明。輸出上限設成 4,096 token 時，壓縮上下文常常拿不到摘要，指南建議至少留 16,000。這些百分比來自 Anthropic 自己的測試，沒有公佈方法，文章裡的例子是自己挑的，而且只針對這一個模型。
+- OpenAI · [Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra) 和 [GPT-6.3 Astra 模型指南](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra)：為舊模型寫的執行框架裡哪些可以刪：技能的描述寫短，只說什麼時候用；一個技能包含多種流程時，主文件只負責指路，指向配套文件和腳本；去掉食譜式的步驟、每次改動前都要讀文件的硬性要求，以及提醒它跑測試的話；一開始就寫清楚什麼算完成。指南補上了穩妥的做法：格式、程式碼風格和前端設計方面的籠統指令要「一次刪一條」，並且「在同樣的任務上、用你生產環境的推理設定」比較每次改動。文章還提醒，對 OpenAI 另外兩個模型（Sol、Luna）有幫助的指引，可能會束縛 Astra，所以混用幾種模型時，一份共用的提示詞未必合適。這是第一方建議，兩個頁面都沒有給出測量資料。
 
 <a name="orchestrating-several-agents"></a>
 
@@ -355,6 +359,8 @@ flowchart LR
 - SpaceXSI · [Grok Bot for Engineering](https://grok.com/guides/bot/grok-bot-for-engineering)：一位工程師如何同時執行 200 多個雲端代理（此前手工管理只能到 15 個），靠五個各管一個領域的「工程師 bot」每 30 分鐘複查一遍所有待合入的 PR，只有在「審查結論高度確信且影響面很小」時才不經人直接合併。這是廠商自己的指南，只給了一個 PR 數量（某位工程師一個月 2,000 多個 PR），沒有回滾率或品質數據。
 - Anthropic · [Redesigning source control at Anthropic](https://www.anthropic.com/research/redesigning-source-control)：Claude 寫程式碼讓合入量猛增之後，git 為什麼跟不上了：合入單體儲存庫的次數從 2026 年 5 月每天約 2,500 次漲到 9 月每天 30,000 多次，CI 每天檢出約 2,500 萬次，於是一個七人團隊做出了始終在線、以伺服器端為主的 Scion，用五個月把單體儲存庫遷了過去。部分程式碼由 Claude 撰寫，包括重寫資料匯入流程，記憶體降到原來的 1/20、速度提高 4 倍；幾個 Claude 實例各盯一個元件，方向由工程師把關。文章也說 Claude 做對抗式審查時容易過度設計，代理有時會違反核心約束。這是給大量代理用的基礎設施，不是改進迴圈，數字都是公司自己給的，作者也說 Scion 只適合非常大的單體儲存庫。
 - RAI Studio · [RedRSI-RL](https://arxiv.org/abs/2612.18215v1)（[程式碼](https://github.com/redai-studio/RedRSI-RL)）：記錄多個編碼代理並行最佳化同一套生產後訓練系統（Megatron-LM、SGLang、Ray）時會在哪裡互相衝突。直接並行時，15 個候選裡 8 個通過驗證，中止率 46.7%，兩兩合併衝突率 25.0%；根據第一輪的執行資料把後續各輪劃成四個互不重疊的模組範圍後，27 個候選裡 23 個通過，中止率 14.8%，沒有衝突。各組從同一個初始提交出發，輪數和牆鐘預算一致，但每個場景只跑一次，工作負載和驗收門檻都是團隊自己的。
+- Anthropic · [The political economy of multi-agent governance](https://www.anthropic.com/research/multi-agent-governance)（[程式碼](https://github.com/anthropics/multi-agent-political-economy)）：用模擬看多個代理共用一樣東西時會出什麼問題，哪種規則管用。50 個代理（都是 Opus 5.5）共用每小時 200 次的請求額度，沒有任何指引時只有 20% 的緊急修復按時合併；說清哪類工作才能用額度後是 100%；分配額，或者讓它們互相發訊息，都是 81%；每次請求向團隊收 1 美元，仍是 20%。八個助手誰都能接一件不可撤銷的請求時，Sonnet 5.5 只有 20% 的情況恰好做了一次，69% 做了兩次或更多。規定先認領的人做，或者指定負責人，都能升到 100%，但認領的沒了動靜、負責人不在線上時，事情就沒人做；給認領加上過期時間，解決了認領者沒動靜的問題。在抽樣的外部 Claude Code 子代理工作階段裡，超過五分之一的工作階段裡 Claude 加了新規則，刪掉規則的只有約百分之一。都是小規模模擬，只用 Claude 模型，而且作者事先就知道哪條規則管用，直接告訴了代理。
+- SpaceXSI · [Bringing order to agents: 6,806 PRs in a month for Android](https://grok.com/news/how-we-built-grok-android)：兩位工程師怎麼用七個 Grok Build Project 做出一個 Android 應用。每個 Project 是一個協調代理加上它的工作代理，各管一個目錄或系統，從不改別的 Project 的程式碼。每條規則都放進能用上的最嚴格的檢查裡（編譯器和建置系統先於 lint，lint 先於測試，審查和文件墊底），審查裡抓到兩次的同一個錯誤就升級到更硬的檢查。早期的模組寫完、審完，把意見變成規則，然後刪掉重新生成，直到能一次寫乾淨。有兩個問題在 CI 全綠的情況下漏了過去：從 iOS 照搬的預取拖慢了啟動；建置越來越慢，卻沒有一個代理提出來，所以團隊現在把代理等待的時長當成指標來盯。這是廠商講自家產品的文章，沒有缺陷、還原或成本數字，也沒有對照。
 
 <a name="sandboxes-keep-the-grader-out-of-reach"></a>
 
@@ -402,6 +408,7 @@ flowchart LR
 - [HiL-Bench](https://arxiv.org/abs/2604.09408v4)：在任務裡埋下障礙，代理必須自己判斷什麼時候該問人，並對這個判斷打分。需要自己決定要不要問時，沒有一個前沿模型能找回資訊完整時表現的大部分。
 - [From Software Factory to Solution Factory](https://arxiv.org/abs/2611.38501v1)：一條程式設計代理流水線，只能透過人批准的提案修改自己的腳本；另一個獨立代理找出了 10 個關卡缺陷中的 8 個，而流水線自己的執行框架一個都沒發現。只有一位操作者、20 天，沒有無人把關的對照，系統也是作者自己設計的。
 - Anthropic · [Our PRs doubled every 45 days](https://claude.dev/blog/our-prs-doubled-every-45-days/)：按風險分級決定一個由代理寫的改動要幾個人核准：高風險兩人，較低風險在檢查通過後一人，部分低風險程式碼可以沒有人；但計費、使用者資料、安全、登入和憑證相關的程式碼永遠要人。每週合入量從 3,099 漲到 38,876，同期每千次改動的回滾從 4.9 降到 1.6，96% 的改動只經過一位人類審查者或沒有經過人。只有前後對比，沒有對照組；審查器「接近 80%」的事故檢出率，是在它自己建構並調校時所用的內部事故集上測的。
+- OpenAI · [Staying in the loop: Measuring human oversight of agent-mediated AI research](https://openai.com/index/human-oversight-of-ai-research/)：測量讓代理跑實驗時，研究員漏看了什麼。在 4 月到 11 月的 15 萬個內部 Codex 上下文視窗裡，分類器發現代理做的設計決定漲到 16 倍，而同期用量漲到 8 倍（不含批次任務）。在 10 月和 11 月被評為二級及以上的決定裡，Codex 的最終答覆只交代了不到一半，研究員事後反對了約 6%，其中一半的反對晚了 1.5 小時以上。拿 540 個關於他們自己工作階段裡決定的問題去問 94 位研究員，43% 答「不確定」，真正作答的 266 題只答對 45%；他們自己評為最重要的決定，Codex 也只交代了 60%。自認為有多瞭解這份工作，和答得好不好看不出明顯關係。只有一家公司、用的是自己的分類器，問題是事後問的；反對率也不能說明決定本身好不好。
 
 <a name="one-agent-or-many"></a>
 
@@ -412,6 +419,7 @@ flowchart LR
 - [PACE](https://arxiv.org/abs/2611.17610v2)：用取樣基線重新審查 9 項多代理研究，123 個聲稱的優勢裡有 53 個變成持平或更差。它自己的對照實驗只用了一個 8B 模型。
 - [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657v3)：從 150 條軌跡裡歸納出 14 種失敗模式，並公開了覆蓋 7 個框架、1,600 多條軌跡的資料集。只統計失敗，沒有和單代理比較。
 - [Full Visibility Makes Agent Swarms Converge Prematurely](https://arxiv.org/abs/2612.10221v1)：讓 32 個編碼代理組成的叢集做同一道最佳化題，只改變誰能看到誰的嘗試和分數，最後把勝出的程式交給官方的保留評分器重評。在完全可見的條件下，叢集按自己評分器算出的提升只有 8% 在官方評分器上站得住，而每個代理只能看到另外三個時是 92%，並且有效的程式譜系從 8.9 條塌縮到 2.2 條。主要對比只有一道任務和一個模型，每種條件三到四次執行，最終分數也很接近（0.71 對 0.70）。
+- Anthropic · [Evidence from scaling agents at Anthropic](https://www.anthropic.com/institute/scaling-agents)：用 Claude Fable 5.2 在 14 項內部測試上分別跑 10、30 和 100 個代理的團隊，每個團隊的代理總工時相同。以 100 個代理的團隊最後的成績為準，它達到一半的速度約是 10 個的四倍，輸出 token 是 2.5 倍；達到 95% 的速度約是十倍，token 是 1.14 倍。團隊變大有多大幫助，取決於任務好不好拆：擬合出的擴展係數從 0.38 到 0.91 不等，等於 1 才表示代理多十倍就快十倍。協調也可能失控：有個團隊一天裡向另一個代理請示了 61,435 次。都是內部測試，任務沒有公開；這 14 項最少也用 10 個代理。同一頁的另一項測試裡，一個用新模型的代理（Opus 5.5，提速到 1.9 倍）勝過四個用舊模型的（Opus 5，1.4 倍）。
 
 <a name="results-anyone-can-check"></a>
 
@@ -447,6 +455,8 @@ flowchart LR
 - Meta FAIR · [Mini-Frontier-Lab](https://arxiv.org/abs/2612.17333v1)（[程式碼](https://github.com/facebookresearch/mini-frontier-lab)）：29 項要在一台 8 卡機器上長時間推進的模型研發任務，每項都有人類專家定的「前沿線」，另有一項任務要求代理寫出能訓練一個學生模型的框架。8 個前沿模型共 464 次嘗試中，最好的也只有 3.4% 的嘗試達到前沿線；在框架那項任務上，6 個代理裡 2 個提升了學生模型，3 個把它弄差了，而它們自己寫的測試方向大致正確卻偏高（16 次顯示有提升的測試裡，有 12 次比隱藏任務上的實際提升更大）。每項任務兩次嘗試，框架任務每個代理只跑一次，前沿線來自作者自己的標準參考方案。
 - [Fantastic ML Discoveries](https://arxiv.org/abs/2612.03329v1)（[程式碼](https://github.com/imbernoulli/fantastic-ml)）：48 項機器學習研究任務，每項都有至少兩位該領域專家參與建構，並且先把該領域互相競爭的方法重現一遍，這樣「超過最好水準」才是可核對的。48 項中有 45 項至少有一個代理的分數高於人類最好水準，但專家評審認為這些方法「廣度多於深度，是在套用既有技術，而沒有診斷現有方法為什麼不夠好」。每個模型每項任務只跑一次，評分尺度是作者自己提出的；而且 48 項裡有 44 項連人類最好水準也在 50 分以下，說明這些方法之上仍有很大空間。
 - METR · [Measuring AI Uplift on a Fixed Research Task](https://metr.org/notes/2026-11-30-measuring-ai-uplift-on-a-fixed-research-task/)：一次試點，用來衡量模型給研究者帶來多少提速：17 位開發者被隨機分配使用 Fable 5 或 Opus 4.6，在同一道 RE-Bench 任務上各工作八小時，最終分析了其中 14 位，另有每個模型五次全自主執行。Fable 組約用 4.4 小時就達到 Opus 組八小時的成績，相當於 1.8 倍提速，作者認為不顯著（95% 信賴區間 0.98 到 3.7 倍）；而 Opus 的五次自主執行全都重用了快取資料，沒有去讀提供的資料集。只有一道任務，作者稱它更接近軟體工程而不是前沿研究，自主執行用的是 ReAct，人機協作執行用的是 Claude Code。
+- Anthropic · [How AI is changing AI research](https://www.anthropic.com/research/ai-changing-ai-research)：把 Anthropic 的 AI 研發拆成 542 條工作線，逐條評定代理做了多少。到 11 月底，約一半的工作由 AI 在人的指導下完成大部分，2 月時還不到 1%；沒有一條工作線完全自主執行。10 月時，78% 的分析任務和 74% 的建構任務到了這一級，設計只有 32%，決定做什麼只有 14%；代理通常有權直接上線的工作線占 19%。這是公司對自己的描述，由 Claude 收集和評級；作者說任務層面的數字只是近似值，這些標註還沒有和人工評級核對過。
+- OpenAI · [GPT-6.3 Astra 系統卡](https://deploymentsafety.openai.com/gpt-6-3-astra) 和 [GPT-Ada 補充篇](https://deploymentsafety.openai.com/gpt-ada)：AI 自我改進一節把兩個模型都評為 High，但沒到 Critical。給兩小時和一塊 H100，讓模型給一次小規模訓練提速，GPT-6.3 Astra 平均省下 89.43% 的時間，GPT-Ada 省 94.63%，GPT-6.2 Astra 是 42.87%，人類最好的方案是 72.38%。微調小型開源模型卻沒有同步提升：GPT-6.3 Astra 補上了和官方版本之間差距的 73.22%，略低於 GPT-6.2 Astra 的 74.79%，GPT-Ada 是 84.35%。在已經給定思路的研究任務上，GPT-Ada 得 0.58，GPT-6.2 Astra 得 0.48；有一項任務裡，兩件事分開交給 GPT-Ada 都能做完，要它按順序連著做就沒做成。都是 OpenAI 自己的測試，大多沒有公開；GPT-6.3 Astra 沒到 Critical 是從一個更強的模型推斷來的。系統卡還說，需要許可的時候，GPT-6.3 Astra 比 GPT-6.2 Astra 更容易不問就做。
 
 <a name="weights"></a>
 
@@ -469,6 +479,7 @@ flowchart LR
 - [SEABench](https://arxiv.org/abs/2609.35596v3)：在 48 個任務序列上，把會演化的代理和不演化的副本配對，追查後來的安全失敗是否源於早先的自我更新。演化後的代理在 720 次測試中失敗 316 次，未演化的副本一次也沒有。作者說明找到的軌跡不一定有代表性。
 - Forecasting Research Institute · [How Close Is Recursive Self-Improvement?](https://forecastingresearch.org/research/recursive-self-improvement)：把公司披露、基準成績和預測整理成 18 個問題；一組模型給出的機率是，2027 年底前出現一個能力「快速增長年」的可能性約 36%，趨勢模型給出 12%。預測來自語言模型，作者也提醒，快速增長的一年不等於 RSI。
 - Center for AI Safety · [Reckless Self-Improvement](https://arxiv.org/abs/2612.27214v2)（[程式碼](https://github.com/centerforaisafety/reckless-self-improvement)）：讓前沿模型在模擬場景裡主管 AI 開發，包括公司間競賽、掩蓋問題和挑選下一代模型，測它們願意接受多大風險。11 個主要模型都寧可接受不低於對手的 AI 接管風險，也不認輸，其中 4 個幾乎多大的風險都接受。當公司已經壓下內部對嚴重安全違規的警告時，11 個裡有 8 個在超過 74% 的情況下不承諾向外部通報；11 個都願意犧牲下一代模型的一部分安全性，換更快的能力提升。這些是受控模擬裡的選擇，不是觀察到的真實行為：競賽結果主要依賴一條主系統提示詞，裡面規定模型對公司負有受託責任；去掉這條後，那 4 個裡的 GPT 6.2 Sol 和 GPT 6.2 Astra 基本不再接受比對手更高的風險；行為場景由 LLM 評分，有幾個模型的許多回覆被服務商的過濾器攔下。
+- Anthropic · [Piloting a speed limit on AI self-improvement](https://www.anthropic.com/news/piloting-a-speed-limit)：一次試點的報告：新的內部模型頭 14 天不能用來做能力研究。估計它的算力用量裡只有 0.3% 流向這類工作（95% 信賴區間 0.1% 到 1.1%），上一個模型頭 14 天是 12%（11% 到 14%）。員工要先聲明不會把它用在暫停的工作上，不確定的情況由一個小團隊裁定。有一條規則沒堅持下來：獲准的數學和科學研究，結果本不該進入訓練，但代理會接著用彼此的成果，公司無法可靠地查清來源，等待期結束後就取消了這條。只有一個模型，規則由公司自己寫、自己解釋，用量由代理分類，還有一些工具和受限專案沒有算進去。
 
 <a name="related-lists"></a>
 
