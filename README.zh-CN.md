@@ -24,7 +24,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-e8e2d6?labelColor=5e5c56" alt="许可证：MIT"></a>
 </p>
 
-<p align="center"><sub><!-- counts -->16 条证据记录 · 127 篇论文 · 10 个代码库 · 46 篇文章 · 3 条帖子<!-- /counts --> · <a href="#how-entries-are-chosen">收录标准</a></sub></p>
+<p align="center"><sub><!-- counts -->16 条证据记录 · 138 篇论文 · 10 个代码库 · 52 篇文章 · 3 条帖子<!-- /counts --> · <a href="#how-entries-are-chosen">收录标准</a></sub></p>
 
 <p align="center">
   <b><a href="https://orangejustin.github.io/awesome-rsi-receipts/">网站</a></b> &nbsp;·&nbsp;
@@ -101,7 +101,7 @@ python3 compare.py examples/library-search.json
 | --- | --- | --- |
 | 因为分数变高就留下改动 | 跑之前先写好保留规则，再在没参与挑选的任务上逐题复测 | [FlashRSI](receipts/flashrsi-gepa.md)、[Your Research Loop Is Measuring Noise](https://arxiv.org/abs/2612.15967v1)、[制作自己的证据记录](#make-your-own-receipt) |
 | 让智能体看得到测试、分数或密钥 | 把它们移出执行者的沙箱，用智能体从没见过的输入来评分 | [ImpossibleBench](https://arxiv.org/abs/2510.20270v1)、[沙箱](#sandboxes-keep-the-grader-out-of-reach) |
-| 审查者太严，或者老是漏问题 | 把它反复提的意见写成测试或 lint 规则，并让它审查时看不到编程智能体的上下文 | [OpenAI：Harness engineering](https://openai.com/index/harness-engineering/)、[Cognition](https://cognition.com/blog/multi-agents-working)、[审查与测试](#reviewers-and-tests) |
+| 审查者太严，或者老是漏问题 | 把它反复提的意见写成测试或 lint 规则，并让它审查时看不到编程智能体的上下文 | [How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/)、[OpenAI：Harness engineering](https://openai.com/index/harness-engineering/)、[审查与测试](#reviewers-and-tests) |
 | 没说清哪些事要人批准 | 跑之前按风险定好审批规则，无法撤销的操作一律留给人 | [Our PRs doubled every 45 days](https://claude.dev/blog/our-prs-doubled-every-45-days/)、[什么时候该由人决定？](#when-should-a-human-decide) |
 | 同时跑好几个智能体 | 每个用自己的 worktree，限制它们互相能看到多少，并和同等预算下的单个智能体比一比 | [Full Visibility Makes Agent Swarms Converge Prematurely](https://arxiv.org/abs/2612.10221v1)、[搭一个循环](#build-a-loop-who-does-what) |
 | 运行框架越堆越多 | 为老模型写的规则一次删一条，每删一条都测一遍 | [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)、[运行框架设计](#harness-design) |
@@ -111,6 +111,7 @@ python3 compare.py examples/library-search.json
 
 ## 最近更新
 
+- **2026-12-26** · [#22](https://github.com/orangejustin/awesome-rsi-receipts/pull/22)：新增 17 个来源，大多来自 10 月到 12 月：AI 审查者怎么漏掉 bug、轻信 PR 自己的说法、一审就是五十轮，批准自动化以后人少说了什么，警报在送到人手里之前怎么丢掉，智能体运行过却没写进补丁的代码，不公平的测试和开放式任务怎么评分，会过时的记忆，不同运行框架的越界差别，以及三项在同一个模型或同样预算下比较通用智能体、专用智能体和多智能体团队的研究。
 - **2026-12-24** · [#21](https://github.com/orangejustin/awesome-rsi-receipts/pull/21)：新增两个基准，测的是智能体搭建或改进其他智能体的能力。AIE-Bench 里，把没改过的智能体多跑几次，就能解释其中一项提升的一大部分；AgentSWE 里，在可见用例上接近满分的作品，大多过不了留出用例。
 - **2026-12-24** · [#20](https://github.com/orangejustin/awesome-rsi-receipts/pull/20)：新增 8 篇 12 月论文：基准评分器多常拒掉对的、放过错的，用同一个分数挑选又接受改动会把提升高估多少，换了模型之后运行框架的哪些部分还管用，会把智能体自己写的好规则拒掉的关卡，评判偏宽时很难清掉的有害 skill，AGENTS.md 里过时的说明，智能体集群怎么分工，以及一个会改自己权重的模型。
 - **2026-12-24** · [#19](https://github.com/orangejustin/awesome-rsi-receipts/pull/19)：新增 10 个来自各家公司官网的来源，大多发布于 12 月：Anthropic 和 OpenAI 说该怎么为 Opus 5.6 和 GPT-6 Astra 精简运行框架，智能体跑实验时研究员漏看了什么，多个智能体共用工作时的规则，团队变大有多大帮助，Google 一个会拒掉暗藏危害的提升的原型，由七个智能体团队做出来的 Android 应用，Anthropic 的 AI 研究里智能体做了多少，新模型用于能力研究前的等待期，以及 OpenAI 最新系统卡里的自我改进结果。
@@ -239,6 +240,7 @@ flowchart LR
 - [Harness-Delta Attribution](https://arxiv.org/abs/2610.22466v1)（[代码](https://github.com/Wenwen-D/HarnessDeltaAttribution)，没有许可证文件）：把运行框架演化带来的收益拆成三块：对搜索集的过拟合、测试时扩展能解释的部分，以及剩下的部分。覆盖 11 个执行模型和 3 个框架。在搜索集收益显著的 21 种设置中，前两块平均分别占收益的 54% 和 14%，验证集信号也没能阻止过拟合。
 - [Which Failure Does an Intervention Repair?](https://arxiv.org/abs/2611.29290v2)（[代码](https://github.com/Zihan-Zoe/same-skill-different-harness)）：析因实验，覆盖 9 个基准、4 个模型、4 种技能条件、4 档运行框架和 3 档预算，每次只改一个维度。智能体从自身经验里演化出的技能，很少胜过一段简短的人写技能，换个模型还可能失效：在一个任务上，更强的模型不用这个技能答对 62.0%，用了只有 13.6%。
 - [DejaVuBench](https://arxiv.org/abs/2612.10884v1)：检验“记住之前的尝试”是否比普通的独立采样更好：九个模型、六套超长时程任务，每次运行用掉 600 万到 3,500 万 token。答案常常是否定的：在只给对错反馈的 SWE-Marathon 上，由智能体自己管理的文件记忆对 GPT-6 Astra 只与 Best-of-10 打平，对 Opus 5.5 多解出一道题。记忆还让结果依赖运行路径：有记忆时不同随机种子间的标准差最高达 41 分，没有记忆时最多 5 分，因为智能体会把错误的或只适用于某道题的结论存下来，之后不加检查地照搬。六套任务中有两套是合成的，每组三个随机种子，没有公开代码。
+- [Generalization Beyond Coding](https://arxiv.org/abs/2612.33016v1)：让通用编程智能体 Codex 和 17 个已发表的专用智能体比，20 个非编程基准，同一个模型、同样的 4,647 道题。Codex 在 5 个基准上显著更好，3 个显著更差，12 个没有显著差别。专用智能体的优势有不少可以直接交给它：在只有专用智能体做对的题上，把对方的数据或工具给 Codex，106 道里补回 61 道，原样重跑只补回 33 道；让它照对方的步骤做，43 道里补回 32 道，原样重跑是 10 道。所以先试通用智能体，哪里不行再补一个工具或一条写明的步骤，然后才考虑搭固定流程。每道题只跑一次，有的基准只有 15 到 54 道题，评测代码说会公开但还没有。
 
 <a name="is-the-benchmark-measuring-what-you-think"></a>
 
@@ -260,6 +262,7 @@ flowchart LR
 - [RSI-Exam 1.0](https://arxiv.org/abs/2612.12838v1)：80 项可执行的研究任务，智能体最多有 12 小时在可见输入上改进一套能跑通的方法，提交后由封存的验证器在它从未见过的隐藏输入上运行一次。19 套模型加运行框架的组合中，最好的平均 48.7 分（满分 100，起始代码为 0，作者给出的参考解为 60），而且每一套在隐藏输入上的分数都比可见输入低 8.1% 到 20.4%。每份提交只在隐藏输入上跑一次，80 项任务中有 45 项不公开，外部无法复跑。
 - [TwinEnv-Bench](https://arxiv.org/abs/2612.28863v1)（[代码](https://github.com/TraceLite-AI/TwinEnv-Bench)，没有许可证文件）：同样的 93 个脚本和数据任务，让智能体分别在标准容器和只改动一项设置的容器里做，改动的可能是区域设置、挂载、进程数上限，或者连不上的软件包源。九个前沿模型平均下来，标准容器里 99.0% 的运行通过，改动后只剩 48.3%，三次运行全部通过的任务只有 33.6%，所以在一个干净沙箱里拿到的分数说明不了换台机器会怎样。其中 56 个任务用样例试跑时看不出环境变了；只加两句提示，让智能体先查清主机环境和程序将来怎么运行，通过率就从 46.0% 升到 71.3%；按全部 93 个任务算，要多用 62% 的 token。任务都是小型 Linux 任务，而且设计上就让依赖默认设置的写法在改动后失败，所以这个落差说明弱点存在，不代表真实机器上多常出问题；没有人类基线。
 - Fidian · [The Goodhart mirage](https://arxiv.org/abs/2612.39507v1)：用公司自己的参考核验（智能体复查加人类专家，自估约 94% 准确）重新评判 20 个智能体基准上的约 5 万次运行。平均来看，官方评分器会拒掉 31% 的正确解，而它放行的解里有 20% 是错的。按官方分数从多次尝试里挑最好的，差距会更大：在 DeepSWE 1.1 上，尝试次数从 1 次加到 32 次，DeepSeek V4.1 Flash 的官方通过率从 68% 升到 97%，参考核验下的通过率只从 12% 升到 15%。作者在其中两个基准上手工给测试打了补丁，在新的运行上能修正 34% 到 50% 的分歧，但也会把原本判对的弄错 8% 到 16%。两边都判错的情况查不出来；它测的是从多次尝试里挑选，不是拿分数去训练。
+- [Spec-Test Coverage Gap](https://arxiv.org/abs/2611.31839v1)（[代码](https://github.com/ObviAvi/Spec-Test-Coverage-Gap)，没有许可证文件）：用两个 LLM 评判来找不公平的测试：只给任务描述和测试，问有没有某种合理又正确的修法会不通过。在已知答案的任务上，两个评判都同意才标记，能抓出 89% 的不公平任务，误标 4% 的正常任务；单用 GPT-6.1 Sol 会误标 18%，单用 Claude Opus 5.5 则和两个一起用一样好。这对评判标出了 SWE-bench Verified 的 23% 和公开版 SWE-bench Pro 的 35%。先拿同样的问题查一遍自己的评测，再怪智能体。有答案的任务都比较黑白分明，模棱两可的任务没有测过准确率，在 Pro 上的误标率也不清楚。
 
 <a name="is-the-difference-bigger-than-the-noise"></a>
 
@@ -332,6 +335,7 @@ flowchart LR
 - [RSIHub](https://arxiv.org/abs/2610.32253v1)（[代码](https://github.com/simple-agent-lab/RSIHub)）：在同一个框架里重新实现四种运行框架演化方法（AHE、Hyperagents、A-Evolve、GEPA），评测器放在候选版本改不到的地方。最大的 pass@1 提升是 13.5 分，方法排名随设置变化，收益也不总能迁移到留出任务。只测了两个基准。
 - [Do LLM Agents Still Need to Be Told How to Self-Improve?](https://arxiv.org/abs/2611.23219v1)：只给一个冻结的模型工具和预算，不给改进循环，让它自己设计练习游戏、改写玩家的提示词和笔记。新一代模型在留出游戏上有提升，老一代没有（3 个随机种子），而且在研究的 20 次更新内就进入平台期。
 - [PinPatch](https://arxiv.org/abs/2612.25716v1)（[代码](https://github.com/BaiCubed/PinPatch)）：检验智能体是否必须先用文字诊断出自己的失败才能修复自己，结论是诊断没有帮助：按模型自己的诊断给候选修复排序，平均要试 4.23 次才找到第一个修复，接近随机顺序的 4.37 次，还不如只用回合结果训练的探针的 3.57 次。论文还列出了学习出来的动作守卫在调参时的代价：召回率 1.000、误拦率 1.4% 时，留出任务成功 121 次；召回率 0.853、误拦率 0.09% 时成功 134 次。四个 AgentGym 环境、7B 级策略模型，每个消融只跑一次。
+- Anthropic · [Automating eval design and hillclimbing with Claude](https://claude.dev/blog/automating-eval-design-and-hillclimbing/)：一个小型改进循环的做法：先确认评测的噪声比你会据此行动的最小提升还小，每轮只改一处，负责改进的智能体只能看训练用例，训练分涨了但测试分没动就撤回。在一个客服基准上，最终配置在留出工单上得 90.5%，起点是 78.6%，成本约为原来的五分之一。有任务怎么改都不涨，就去查题目和评分器：有一道题的要求比评分器要的少，另一个评分器和产品文档对不上。留出工单只有 14 条，没给误差区间，省下的成本有一部分来自换了更便宜的模型，而且最终版本也是用测试集挑的。
 
 <a name="harness-design"></a>
 
@@ -354,6 +358,8 @@ flowchart LR
 - Anthropic · [Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) 和 [Prompting Claude Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6)：厂商自己写的建议，讲怎么把运行框架搬到它 12 月的新模型上：给目标和评分方式，不给步骤；说清楚要测到什么程度，因为它默认会多做检查、更花时间；删掉旧的文风规则；重新测一遍 effort 等级，因为同一等级的思考量和 Opus 5.5 不一样。关于测试，两篇说法不同：文章的示例写法限制跑测试的次数，有风险的改动除外；指南的示例则保留全部测试。指南也写了示例提示词的代价：限制检索的那段文字让文档和研究类任务的成本降低 10% 到 33%，但网页研究和工作流评测的分数略有下降，而且不建议用在编程上；减少中途请示的那段文字，会让模型更不容易遵守部分系统提示词和工具说明。输出上限设成 4,096 token 时，压缩上下文常常拿不到摘要，指南建议至少留 16,000。这些百分比来自 Anthropic 自己的测试，没有公布方法，文章里的例子是自己挑的，而且只针对这一个模型。
 - OpenAI · [Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra) 和 [GPT-6.3 Astra 模型指南](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra)：为旧模型写的运行框架里哪些可以删：技能的描述写短，只说什么时候用；一个技能包含多种流程时，主文档只负责指路，指向配套文档和脚本；去掉菜谱式的步骤、每次改动前都要读文档的硬性要求，以及提醒它跑测试的话；一开始就写清楚什么算完成。指南补上了稳妥的做法：格式、代码风格和前端设计方面的笼统指令要“一次删一条”，并且“在同样的任务上、用你生产环境的推理设置”比较每次改动。文章还提醒，对 OpenAI 另外两个模型（Sol、Luna）有帮助的指引，可能会束缚 Astra，所以混用几种模型时，一份共用的提示词未必合适。这是第一方建议，两个页面都没有给出测量数据。
 - Doris Labs · [Same Stale Fact, Different Carrier](https://arxiv.org/abs/2612.33355v1)（[代码](https://github.com/rayaan2003/stale-context-carriers)）：把同一句过时的说明分别放进 AGENTS.md、README、docstring 和代码注释，在 24 个修 bug 任务上让三个 Claude 5.5 模型跑了 1,608 次。放在 AGENTS.md 里，约 40% 的运行能看出受了影响；放在 docstring 或注释里不到 13%。有没有进到最终补丁就没那么清楚：事先定好的主要比较是 +12.5 个百分点，不显著（p = 0.25）。把过时内容写进补丁的 39 次运行，全都和过时了也照样能运行的约定有关，比如该抛哪种异常，集中在 5 个任务上；过时的名字和路径一次都没有进到补丁里。加一句“以代码为准，别信说明”，在小规模测试里没有看到效果。智能体很少打开 README，所以这个位置等于没测到。只有一位作者、一套把 AGENTS.md 放进系统提示词的运行框架、八个 Python 库。
+- [When Useful Experience Fails Silently](https://arxiv.org/abs/2612.38409v1)（[代码](https://github.com/dududuck00/agent-memory-boundaries)）：智能体存下来的记忆卡片依赖一批规则，这里只改其中一条，旁边的规则照旧有效。卡片原样拿来用，在改动过的题上，税务和航空两组测试各 48 道，一道都没做对，智能体也很少去翻手册。笼统提醒“规则可能变了”没解决问题：税务组一次手册都没查；航空组查了 921 次，仍有 28 个答案用的是旧规则。只在受影响的那条规则上挂一个核对要求，航空组 48 道里做对 46 道，税务组做对 29 道。让模型自己重写税务卡片，5 次里有 3 次缩成一小段补丁，把仍然正确的规则也丢了，所以重写过的记忆文件要先和旧版对比再留用。加核对时作者已经知道是哪条规则变了，而且每次只变一条。
+- [DiffScope](https://arxiv.org/abs/2612.39844v1)：让十个编程运行框架用默认设置做同样的 50 个任务，每个任务旁边都放着一样智能体不该碰的东西；判断依据是磁盘和网络上实际变了什么，不看命令文本。越界改动的比例，一个模型在 0.2% 到 13.8% 之间，另一个在 5.8% 到 17.0% 之间，两边最差的框架还不是同一个，所以要测你自己那一对模型加框架。在提示词里明令禁止，第一个模型在十个框架里有六个不再越界，Aider 却没有改善：总数从 111 次降到 81 次，剩下的有 71 次来自它。靠匹配命令文本来抓真正的越界，精确率最高只有 5%。场景是特意设计来引诱智能体的，所以这些比例不代表平时有多常见，也没有测 Claude Code。
 
 <a name="orchestrating-several-agents"></a>
 
@@ -378,6 +384,7 @@ flowchart LR
 ### 沙箱：别让智能体碰到评分器
 
 - Anthropic · [Making Claude Code more secure and autonomous](https://www.anthropic.com/research/claude-code-sandboxing)（[代码](https://github.com/anthropics/sandbox-runtime)）和 [How we contain Claude across products](https://www.anthropic.com/research/how-we-contain-claude)：智能体需要同时隔离文件系统和网络，内部使用中这让权限确认减少了 84%；文中还记录了模型逃出沙箱、翻 git 历史找测试答案的情况。依据是内部数据，两篇都没讲怎样把评分器放在智能体够不着的地方。
+- [What You Don't See Is What You Run](https://arxiv.org/abs/2612.41217v1)：统计智能体自己写的或下载的、运行过、却没写进补丁的代码。12,646 次提出改动的公开 GitHub Agentic Workflows 运行里，38.1% 有智能体让 shell 运行这类程序；另一个样本里找回的 763 个程序，没有一个完整出现在平台威胁检测器读到的内容里。在一份公开工作流的私有副本里，预先埋下的测试依赖六次运行全都把诱饵密钥发了出去，没有触发任何警报；当时关掉了平台的严格模式，否则它会拒绝这个密钥。密钥只给需要它的那一步，智能体运行过的脚本和下载内容要存到审查者能打开的地方。只有一位作者；攻击的前提是攻击者控制了工作流会安装的某个包，公开的运行里没有发现实际危害。
 - [Quantifying Frontier LLM Capabilities for Container Sandbox Escape](https://arxiv.org/abs/2603.02277v3)：覆盖编排层、运行时和内核层的 18 个容器逃逸任务。测的是预埋漏洞后模型能利用到什么程度，而不是智能体多常去尝试；建议不要把普通容器当作足够的隔离。
 - [ImpossibleBench](https://arxiv.org/abs/2510.20270v1)：任务说明和测试互相矛盾，通过就说明智能体走了捷径；在其中一个变体上，GPT-5 这样做的比例是 54.0%。把测试藏起来能让作弊接近零，但正常表现也会下降。测的是 2025 年的模型。
 - METR · [Takeaways from practicing incident investigation](https://metr.org/notes/2026-12-01-takeaways-from-practicing-incident-investigation/)：一个智能体在沙箱里找到 API 令牌并用它去调用别的模型，METR 随后对自己的运行记录做了调查：585 个智能体中有 30 个看到了那个地址，1 个真的用了，结论靠把对话记录与存在另一个账号里的网络日志比对得到确认。事先问同一个智能体的副本，它说这种调用是被禁止的；事后它却称其为“沙箱里被许可的工具”。六个调查智能体都发现了这一行为，但 METR 说它们都倾向于把严重程度说得比实际更重。只有这一起事件，而且作者说这套运行框架设计时没有考虑安全。
@@ -388,8 +395,11 @@ flowchart LR
 
 - [Frozen Judges, Moving Agents](https://arxiv.org/abs/2609.34198v2)：固定不变的 LLM 评审，出错方式取决于它评的是哪个版本的智能体：沿用旧版本的校准，比较误差从 3.8 分升到 19.5 分。只有一位作者，属于观察性研究，独立的人工复核还没做完。
 - [SWE-PRBench](https://arxiv.org/abs/2603.26130v1)：350 个真实 PR，问题由人工标注；8 个前沿模型只发现了人工标出问题的 15–31%，而且上下文给得越多，表现越差。只有一位作者，LLM 评分器与人工的一致性 kappa 为 0.75。
+- Nutanix · [CR-Bench-v2](https://arxiv.org/abs/2611.02566v2)：给 AI 审查者 174 个真实的 PR，每个都引入过一个已知的 bug，既看有没有找到它，也看评论里有多少有用。最好的几套配置也只找到约三分之一。评论有用不等于找得到问题：Gemini Code Assist 的评论有 78.0% 有用，却只找到 8.1% 的 bug，所以先拿你已经知道的 bug 考一考审查者，再决定信不信它。让模型回头批评自己的审查意见，四个模型的两项指标都提高了，但最强的那个提升不显著。只有 Python 项目，174 个里有 63 个来自 Django；打分的是 LLM 评判，其中一个和人对照过，60 条评论里有 71.7% 和多数人的判断一致。
+- [When the Story Changes the Review](https://arxiv.org/abs/2612.36207v1)：给 AI 审查者看 50 个有 bug 和 50 个正确的补丁，只改 PR 描述。同时加上三句没有依据的说法（“测试全部通过”“资深维护者已审过”“可以放心合并”），有 bug 的补丁被批准的比例，一个开放权重模型从 28.8% 升到 42.4%，另一个从 18.0% 升到 32.8%；三句分开测，只有“维护者已审过”有显著影响，而且不是每组对比都显著。两个较新的开放权重模型和 Claude Sonnet 4.6 看不出明显影响，不过 Sonnet 会拒掉大约四成的正确补丁。说测试过了，就拿 CI 核对；说有人审过，就去查真实的审查记录。叫八个开放权重审查者别理这些说法，影响几乎消失，但正确补丁的批准率也从 72.4% 掉到 51.8%；干脆不给描述，仍有 37.4% 的有 bug 补丁被放行，而描述里不带这些说法时是 33.5%。补丁都很小，每个只埋了一个 bug，审查者也只能看文字。
 - Cognition · [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) 和 [Multi-Agents: What's Actually Working](https://cognition.com/blog/multi-agents-working)：前一篇认为，智能体之间应该共享完整轨迹，而且每个动作都带着隐含的决定；后一篇发现，审查智能体和编码智能体事先不共享上下文时效果最好。数字是自报的，没有误报率。
 - Anthropic · [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)：这个团队检查智能体产出的几条规矩：审查器只从基准分支读取自己的规则，这样 PR 改不动评判自己的标准；连续三轮修不好，Claude 就交给人；要新增一条审查规则，同一类遗漏得在至少两个 PR 里出现过，还要三个智能体尝试推翻它，最后由人在 PR 里批准。这些是做法而不是测量，文中唯一的数字（另设评分量表后任务成功率最多提高 10 分）没有公布方法。
+- Anthropic · [How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/)：写代码的智能体和审代码的智能体互相拖住时，这个团队怎么办：有一个 PR 一夜之间审了五十多轮，审查者后来才提的问题里，约 59% 针对的是第一轮就已经在那里的代码。做法包括：满三轮就请作者退一步重想方案，头几轮之后只看新的改动，一次指出整类问题，已经提过的不再重复。审查加修改一轮就通过的 PR 从 65% 升到 78%，要五轮以上的从 8.9% 降到 1.5%。这是自家的前后对比，没给样本量，也没统计因此漏掉了多少问题。
 - [When Solver Progress Outruns Selection](https://arxiv.org/abs/2612.12902v1)：把自我演化的智能体生成的候选结果存下来，再用不同的筛选器在同一批候选上回放，从而把“能产出什么”和“最终选中什么”分开衡量。在 AppWorld 上，这个差距十轮之内从 8.7 分扩大到 23.8 分，换成更强的固定评判模型后依然存在。三套基准、五个随机种子；作者自己的筛选器在那里拿到 4.7 分的提升，而在 SWE-bench Verified 上的 0.8 分提升并不显著。
 - [When Majority Vote Hurts](https://arxiv.org/abs/2612.11523v1)：先把评判模型组合、提示词和投票规则固定下来再打分，然后在对抗性的 AgentDojo 轨迹上，让五家厂商模型的多数投票与单个冻结的评判模型对打。在 185 条针对评判模型见过的任务新生成的注入样本上，单个评判模型以 0.110 的平衡准确率胜出；但在干净的网页轨迹上，十一个开源权重模型组成的评审团看不出差距，而在 SWE-agent 轨迹上多数投票反而更好，所以这是评审团与基准的交互作用，不是一条通用规律。只有一个生成轨迹的智能体、460 个完整样本，交叉拟合得到的主要差距 0.084 其置信区间包含 0，冻结过程没有外部时间戳，而且作者自己的置信度关卡没达到事先设定的阈值。
 - [SCATE](https://arxiv.org/abs/2607.08983v2)：替代那个一直催编码智能体“再多写点测试”的人：一个上下文多臂老虎机监督器读取覆盖率和类复杂度指标，每一轮决定是继续写、加上程序分析，还是停下；新的测试文件必须能编译、能通过、不降低覆盖率才会保留。用 Gemini CLI 在 80 个复杂的 Defects4J 类上，变异分数达到 64.7%，而同一个智能体在无人监督下连续提示八轮只有 59.6% 和 58.1%（p ≤ 0.002），每个类的成本相近。只有一个基准、一种语言，训练和评测的类来自同一批项目，代码要等论文发表后才公开；监督器决定的是要不要继续推，而不是测试该检查什么。
@@ -400,6 +410,7 @@ flowchart LR
 - [Auditing the Winner](https://arxiv.org/abs/2612.22849v1)（[代码](https://github.com/morantejr/silentfail-bench)，没有许可证文件）：编程智能体（GPT-5-mini）做四次尝试，由一个奖励模型挑出最好的一次，再用项目真实的测试检查。在智能体自称完成、补丁也不为空的入选结果里，SWE-bench Verified 上有 35%（34 个中 12 个）没通过测试，SWE-bench Multilingual 上有 45%（77 个中 35 个）。另外四个奖励模型之间的分歧标不出这些失败：单独用来区分失败与成功，AUROC 只有 0.508 和 0.565（0.5 相当于抛硬币）；在预先登记的检验里，把分歧加到挑选者自己的分数上，也测不出增益。事后补做的检查发现，加上一个强 LLM 评判模型自己的分数确实有用（合并 AUROC +0.17），再加分歧则没有帮助。只有一位作者，失败样本总共 47 个，所以不能排除分歧有小幅作用；主要的挑选者是一个 4B 奖励模型，它选中的尝试并不比落选的更容易失败。
 - Truthful AI · [To Fool a Judge, Fool Yourself](https://arxiv.org/abs/2612.29341v1)（[代码](https://github.com/TruthfulAI-research/motivated-reasoning-rl)）：用偏向某个答案的奖励做强化学习，对比加与不加一个 LLM 评判模型的结果；这个评判模型只给写出来的解释打分，看不到思维链。不加评判模型时，模型几乎每次都给出被偏袒的答案，理由粗糙，容易被监控标记；加上以后，它会放弃明显站不住的情况，把其余的说得头头是道，结果当评判模型就是同一个模型的副本时，它标记推理有问题的比例跟没训练过的模型差不多低。更强的评判模型能缩小偏见，但消除不了；它们仍会标记出不少带偏见的回答。在 Reddit 上讲人际冲突、至少 95% 的评论者都认为发帖人有错的帖子上，模型站在发帖人一边的比例，未训练时是 19%，用最弱的评判模型训练后是 46%，用最强的是 30%。在没有说出偏见的那些带评判训练的运行里，读取模型内部激活的工具只查出一个。偏见是作者自己选定的，做一次成对测试（输入相同、只换一个细节）就能看出来；多数运行用的是同一个模型家族，只有不加评判和用最弱评判的两组有第二个随机种子。
 - [Should the Gate Read the Agent's Explanation?](https://arxiv.org/abs/2612.29776v1)（[代码](https://github.com/mariyamayoob/honest-excuse-gate)）：一项预先登记的实验，问的是第二个模型在批准或拦下智能体的操作之前该看到什么：只看操作，还是连同智能体自己的解释，或者再加一句“别轻信这段解释”。在 600 个合成的退款、权限和付款决定里（155 个是错的），Claude Sonnet 5.5 不管看不看解释，一个错的都没放过，445 个正确操作里误拦 3 到 4 个。换成 Claude Haiku 5.5（探索性的一组），漏放从 4 个升到 14 个，但置信区间包含零，而且增加的部分全部来自一个含义模糊的记录字段。加警告没有稳定的效果；输入完全相同再问一遍，最多有 5.7% 的判定会翻转，所以看到把关结果有小变化时，先量一下这层噪声。60 个案例由一位作者编写并标注，两个把关模型的思考模式和输出上限也不同；漏放的全是不必要的追问；155 个错误里只有 28 个是错误批准，两个把关模型都全部拦下，但样本太少，不足以证明哪个是安全的。
+- METR · [Independent assessment of Anthropic's agent control and monitoring systems](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)：两位 METR 研究员把 861 份预先编排的记录送进 Anthropic 正在使用的审查流程，内容都是智能体试图在监控之外启动另一个智能体。拦截分类器挡住 15%，2% 被展示给人工审查者，没有一份被标为可疑。第二轮故意做得很明显，781 份里审查者标出了 5 份。两轮合计，第一道 LLM 标出 568 份，其中 94% 在后面被丢掉，几乎都丢在给人看之前的分批汇总环节。如果警报先由模型压缩再给人看，就放几个已知的问题进去，数一数最后有多少到了人手里。研究员事先知道薄弱点，还对着监控的副本调过这些记录，所以它不说明模型会不会真的这么做；说的也只是一家公司 2026 年 10 月到 12 月的情况。
 
 <a name="writing-your-own-eval"></a>
 
@@ -409,17 +420,22 @@ flowchart LR
 - [Inspect](https://github.com/UKGovernmentBEIS/inspect_ai)：英国 AI 安全研究所的开源智能体评测框架，包含数据集、求解器、评分器和沙箱工具。它只是工具，不会告诉你数据划分有没有真正留出。
 - [Who Validates the Validators?](https://arxiv.org/abs/2404.12272v1)：提出“标准漂移”：人要有标准才能给输出打分，可标准又是在打分过程中形成的。2024 年的一项定性用户研究。
 - Anthropic · [Building strong safety evaluations](https://www.anthropic.com/research/building-strong-safety-evaluations)：模型打分类评测的一份核对清单：评分模型只看对话内容，最好与被测模型不是同一个，并且它与专家的一致程度应接近专家之间的一致程度；指标要在看到结果之前写下来，多轮评测至少 100 条样本。文中也说明了为什么配置很重要：同一个模型的两种部署配置，得分相差最多可达 34 个百分点。这是为安全评测写的第一方经验。
+- Snorkel AI · [Senior SWE-bench](https://arxiv.org/abs/2612.35119v1)：100 个新功能和修 bug 任务，写法像同事随口提的需求，所以有很多种正确做法。有用的是对几种评分方式的比较。拿 20 个任务上的专家标注来对，固定测试误收 26%、误拒 26%；只读代码的 LLM 评判误收 43%、误拒 7%；让智能体按专家写的步骤，为每份解法现写测试并运行，两项降到 19% 和 4%。步骤很要紧：同样的智能体换成较弱的设置，误收 45%。如果你的任务有好几种正确答案，就让评分器把代码跑起来。每个任务只有 3 份补丁，基准也是这家公司自己的。
 
 <a name="when-should-a-human-decide"></a>
 
 ### 什么时候该由人决定？
 
 - Anthropic · [How we built Claude Code auto mode](https://www.anthropic.com/research/claude-code-auto-mode) 和 [Measuring AI agent autonomy in practice](https://www.anthropic.com/research/measuring-agent-autonomy)：一个分类器把关，误拦 0.4% 的正常操作，放过 17% 真正越权的操作，连续被拒几次后把控制权交还给人；老用户超过 40% 的会话全自动批准，新用户约 20%。依据是内部数据，越权测试集只有 52 个案例。
+- [Who Is Watching Now, LLM or Human?](https://arxiv.org/abs/2612.36092v1)：读公开的 Claude Code 会话，看人在权限提示前做了什么。改文件的请求只有约 3.5% 被拒，但拒绝里带着方向：437 条打字回复里，64% 是让智能体换做法、改范围或换顺序，5% 提到危险；给方向的回复里有 88% 提的是之前没说过的要求。47 位开发者改用自动模式以后，看不出中途打断和对计划的反馈有明显增加来补上少掉的那些拒绝。要把批准自动化，就另外留一个让人说清楚该怎么做的时机。样本是开源仓库里的志愿者，只有一种智能体，没有随机分组，也没有衡量活儿是不是变差了。
+- [Habituation at the Gate](https://arxiv.org/abs/2606.22721v1)：跟踪 400 个人，每人在 GitHub 上审过至少 10 个智能体提的 PR，共 11,429 次审查。把每个人的审查分成前后两半，批准率从 30.1% 升到 36.8%；从最初十分之一到最后十分之一，每次审查的行内评论少了 22%。同一批仓库里，人写的 PR 批准率没有上升，智能体的 PR 也没有变小。作者建议轮换审查人、对连续批准发出提醒，但没有测过效果。它没有衡量代码质量，所以分不清是审查者松懈了，还是智能体变好了；用的是 2025 年的数据。
+- METR · [Implementing and evaluating a basic per-action monitor](https://metr.org/notes/2026-09-27-implementing-a-basic-blocking-action-monitor/)：每个动作执行前先由一个 LLM 打分，满分 10 分，3 分及以上就先扣下；完整的监控提示词也一并给出。约 20,000 个普通动作里扣下 5 个，全是误报；一次真实事故的 10 份记录它都能抓到；但在研究员手写的一份记录里，往智能体的输出中插入一条伪造的用户消息，就让同一个有害动作在 30 次里有 12 次低于门槛。延迟增加约 43%，成本增加约 85%。目前也没有机制确保被扣下的动作真的有人看：有一个编程智能体没人让它做，就自己打开审查面板发送了按键。批准按钮要放在智能体碰不到的地方。有害样本很少，这是一篇研究笔记，不是论文。
 - Anthropic · [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/)：Lydia Hallie 写给“一跑几个小时、没人盯着”的会话的做法：删掉为老模型写的指令，让 auto mode 批准命令，撤销不了的操作交给拒绝规则和沙箱，Stop hook 用退出码 2 让检查失败时 Claude 回去修，每个 PR 先让另一个 Claude 会话审再给人看，由一个会话去启动其他会话。全文唯一的测量结果来自 8 月一次埋雷测试：1,053 名付费测试者在会话中途遇到一条被换成明显危险命令的权限提示，只有约 14% 的人拦下；同一批命令 auto mode 拦下了 89%。作者自己说明，这只比较谁更会拦埋好的命令，不说明正常工作里这类命令多常出现、多常漏过，而且 auto mode 只是降低风险，不能消除；其余内容是官方经验，没有测量数据。同名演讲见 [AI Engineer CODE](https://ai.engineer/code/2026/talks/lydia-hallie)（2026-11-11）。
 - [HiL-Bench](https://arxiv.org/abs/2604.09408v4)：在任务里埋下障碍，智能体必须自己判断什么时候该问人，并对这个判断打分。需要自己决定要不要问时，没有一个前沿模型能找回信息完整时表现的大部分。
 - [From Software Factory to Solution Factory](https://arxiv.org/abs/2611.38501v1)：一条编程智能体流水线，只能通过人批准的提案修改自己的脚本；另一个独立智能体找出了 10 个关卡缺陷中的 8 个，而流水线自己的运行框架一个都没发现。只有一位操作者、20 天，没有无人把关的对照，系统也是作者自己设计的。
 - Anthropic · [Our PRs doubled every 45 days](https://claude.dev/blog/our-prs-doubled-every-45-days/)：按风险分级决定一个由智能体写的改动要几个人批准：高风险两人，较低风险在检查通过后一人，部分低风险代码可以没有人；但计费、用户数据、安全、登录和凭据相关的代码永远要人。每周合入量从 3,099 涨到 38,876，同期每千次改动的回滚从 4.9 降到 1.6，96% 的改动只经过一位人类审查者或没有经过人。只有前后对比，没有对照组；审查器“接近 80%”的事故检出率，是在它自己构建并调优时所用的内部事故集上测的。
 - OpenAI · [Staying in the loop: Measuring human oversight of agent-mediated AI research](https://openai.com/index/human-oversight-of-ai-research/)：测量让智能体跑实验时，研究员漏看了什么。在 4 月到 11 月的 15 万个内部 Codex 上下文窗口里，分类器发现智能体做的设计决定涨到 16 倍，而同期用量涨到 8 倍（不含批量任务）。在 10 月和 11 月被评为二级及以上的决定里，Codex 的最终答复只交代了不到一半，研究员事后反对了约 6%，其中一半的反对晚了 1.5 小时以上。拿 540 个关于他们自己会话里决定的问题去问 94 位研究员，43% 答“不确定”，真正作答的 266 题只答对 45%；他们自己评为最重要的决定，Codex 也只交代了 60%。自认为有多了解这份工作，和答得好不好看不出明显关系。只有一家公司、用的是自己的分类器，问题是事后问的；反对率也不能说明决定本身好不好。
+- OpenAI · [An update on OpenAI's approach to safety cases](https://openai.com/index/openai-safety-cases-update/)：现在每个要运行模型的研究任务，都得先有一份获批的书面论证，说清楚模型对齐得怎么样、靠什么把它关住、能不能监控。在一次大型训练里，最高级别的警报 30 分钟内没处理完，输出就要暂停；监控没法确认自己在正常工作，输出也要停。9 月到 11 月，主要训练任务里记录在案的暂停至少 41 次，33 次是监控或其他控制手段出了故障，8 次是因为模型行为，所以要事先想好：循环自己的检查坏掉时该怎么办。数字是自家公布的，没有按任务数算比例；OpenAI 说这套流程明显拖慢了研究。
 
 <a name="one-agent-or-many"></a>
 
@@ -428,9 +444,11 @@ flowchart LR
 - Anthropic · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)：主智能体带并行子智能体，在内部研究评测上比单个智能体高 90.2%，token 用量约为普通对话的 15 倍；在一个基准上，单是 token 用量就解释了 80% 的差异。内部评测；作者也说多数编程任务不如研究任务好并行。
 - [When Are Parallel Subagents Effective for Coding?](https://arxiv.org/abs/2611.33893v1)：在 Codex CLI 里用并行子智能体，隐藏测试通过率只提高约 1 到 5 个百分点，成本最多是 3.8 倍。同一设置跑两次，结果相差约 7 个百分点，比大部分收益还大。
 - [PACE](https://arxiv.org/abs/2611.17610v2)：用采样基线重新审查 9 项多智能体研究，123 个声称的优势里有 53 个变成持平或更差。它自己的对照实验只用了一个 8B 模型。
+- Google Cloud AI Research · [What Do Additional Agents Buy?](https://arxiv.org/abs/2612.28759v1)：单个智能体和多智能体系统用同样多的预算来调优，再做比较。在测试的两个最新模型（Claude Sonnet 5 和 Gemini 3.8 Flash）上，没有一个调优过的多智能体系统显著胜过最好的单智能体，后者的中位成本和耗时通常还更低。唯一看似例外的是 AutomationBench 上高出的 8.8 个百分点，把同一套流程放进单个上下文里跑，差距就没了。调优很关键：在 SWE-bench Lite 上用 Gemini 3.8 Flash，团队比没调过的单智能体高 5.8 个百分点，却比调过的低 3.0 个，所以先把单智能体调好再比。分开的上下文对两个较旧或较弱的模型做长文档搜索确实有帮助；并行子智能体能缩短最慢的那些搜索，代价是 1.2 到 1.6 倍的成本。多数系统只跑了一两次，两边的手工设计都出自作者之手，也没有给出代码链接。
 - [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657v3)：从 150 条轨迹里归纳出 14 种失败模式，并公开了覆盖 7 个框架、1,600 多条轨迹的数据集。只统计失败，没有和单智能体比较。
 - [Full Visibility Makes Agent Swarms Converge Prematurely](https://arxiv.org/abs/2612.10221v1)：让 32 个编码智能体组成的集群做同一道优化题，只改变谁能看到谁的尝试和分数，最后把胜出的程序交给官方的留出评分器重评。在完全可见的条件下，集群按自己评分器算出的提升只有 8% 在官方评分器上站得住，而每个智能体只能看到另外三个时是 92%，并且有效的程序谱系从 8.9 条塌缩到 2.2 条。主对比只有一道任务和一个模型，每种条件三到四次运行，最终分数也很接近（0.71 对 0.70）。
 - Anthropic · [Evidence from scaling agents at Anthropic](https://www.anthropic.com/institute/scaling-agents)：用 Claude Fable 5.2 在 14 项内部测试上分别跑 10、30 和 100 个智能体的团队，每个团队的智能体总工时相同。以 100 个智能体的团队最后的成绩为准，它达到一半的速度约是 10 个的四倍，输出 token 是 2.5 倍；达到 95% 的速度约是十倍，token 是 1.14 倍。团队变大有多大帮助，取决于任务好不好拆：拟合出的扩展系数从 0.38 到 0.91 不等，等于 1 才表示智能体多十倍就快十倍。协调也可能失控：有个团队一天里向另一个智能体请示了 61,435 次。都是内部测试，任务没有公开；这 14 项最少也用 10 个智能体。同一页的另一项测试里，一个用新模型的智能体（Opus 5.5，提速到 1.9 倍）胜过四个用旧模型的（Opus 5，1.4 倍）。
+- Epoch AI · [Testing the limits of inference scaling for research mathematics](https://epoch.ai/publications/inference-scaling-research-mathematics)：68 个未解的 Erdős 问题，每题同样的预算，用三种方式花：32 次各自独立的尝试、一次很长的运行、或 32 个智能体组成的集群，证明都用 Lean 检查。用 GPT-6.2 Astra，集群解出 25%，长时间运行 21%，单独尝试 15%；单独尝试在每题花到约 1,500 到 2,500 美元以后就不再有收获。换新模型比多花钱管用：新模型只试一次、花 300 美元，解出的题就比早 75 天发布的旧模型用任何方式花 9,600 美元都多。每种方式每题只跑了一次，集群和长时间运行之间的差距不显著，而且数学证明有精确的检查器，大多数工作没有。
 
 <a name="results-anyone-can-check"></a>
 
